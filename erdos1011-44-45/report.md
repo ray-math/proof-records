@@ -1,133 +1,337 @@
-# Triangle-free graphs of orders 44 and 45 with chromatic number at least 5: exact maximum edges (Erdős Problem #1011)
+# Triangle-Free Graphs of Orders 44 and 45 with Chromatic Number at Least 5: Exact Maximum Edges (Erdős Problem #1011)
 
-**Author: Kim, Heochang**
+**Heochang Kim**
 
-Date: 2026-12-24
-Status: **The cases n = 44 and n = 45 are formalized in Lean and machine-verified.** Section 5 ("Verification level") states precisely what has and has not been verified. This file replaces the earlier `paper/erdos1011-40-46.md` (2026-12-20), a draft at the computational-certificate level.
+24 December 2026
 
-## 1. Result
+**Abstract.** Let $M_5(n)$ denote the maximum number of edges in a
+triangle-free graph on $n$ vertices with chromatic number at least $5$.
+Equivalently, $M_5(n)+1$ is the smallest number of edges that forces a
+triangle in an $n$-vertex graph with chromatic number at least $5$, in
+the sense of Erdős Problem #1011 with $r=5$. We determine the exact
+values at orders $44$ and $45$:
+$$M_5(44)=366,\qquad M_5(45)=385,$$
+i.e. the thresholds are $367$ and $386$, agreeing with the formula
+$\lfloor (n-6)^2/4\rfloor+5$ known for $n\ge 47$. The lower-bound
+construction is due to Agrawal; the contribution of this note is the
+upper bound. The proof reuses Agrawal's reduction to a residual graph
+of order $s\in\{8,9,10\}$ and closes the remaining numerical gap with
+coupled pricing certificates (order $45$) and a coverage-and-slack
+refinement of the pricing argument (order $44$). Both upper bounds are
+formalized in Lean 4 and checked by the Lean kernel; the two final
+theorems depend only on the standard axioms `propext`,
+`Classical.choice`, and `Quot.sound`. The complete source, together
+with records of four independent reviews, is publicly available.
 
-Let M₅(n) be the maximum number of edges in a triangle-free graph on n vertices with chromatic number χ ≥ 5. Equivalently, the threshold — the smallest number of edges that forces a triangle in an n-vertex graph with χ ≥ 5 — is M₅(n) + 1.
+**Keywords:** Erdős Problem #1011; triangle-free graph; chromatic
+number; extremal graph theory; Lean 4; formal verification.
 
-**Theorem (verified in Lean).**
+**Data and code.** https://github.com/ray-math/proof-records/tree/main/erdos1011-44-45
 
-- M₅(44) = 366, i.e. the threshold is 367 = ⌊(44−6)²/4⌋ + 6.
-- M₅(45) = 385, i.e. the threshold is 386 = ⌊(45−6)²/4⌋ + 6.
+**DOI.** 10.5281/zenodo.25587089 (reserved)
 
-The Lean statements use the `thresholds` definition from Formal Conjectures verbatim.
+## 1. Introduction
+
+Erdős Problem #1011 asks, for fixed $r$ and $n$, for the smallest
+number of edges in an $n$-vertex graph with chromatic number at least
+$r$ that forces a triangle. We write $M_r(n)$ for one less than this
+threshold: the maximum number of edges in a triangle-free $n$-vertex
+graph with chromatic number at least $r$. This note concerns the case
+$r=5$.
+
+The extremal number is governed, for all sufficiently large $n$, by a
+blow-up of the Mycielski graph $M_5$ (23 vertices, 71 edges): blowing
+up the edge $(21,22)$ into a pair of independent sets yields, for
+$n\ge 27$, a triangle-free graph with chromatic number at least $5$
+and exactly $\lfloor (n-6)^2/4\rfloor+5$ edges. This construction,
+already present in Agrawal's formalization, shows that
+$M_5(n)\ge \lfloor (n-6)^2/4\rfloor+5$ for $n\ge 27$, and the question
+is for which $n$ this bound is tight.
+
+Prior to the present work, the known values were as follows.
+Goedgebeur's enumeration determined $M_5(22)=72$, $M_5(23)=80$, and
+$M_5(24)=88$ [4]; for $n\le 21$ no triangle-free $5$-chromatic graph
+exists (Jensen–Royle). At the other end, Kitamura proved in Lean that
+the formula is exact for $n\ge 80$, and Agrawal extended the exact
+range to $n\ge 47$ [2, 3]. The intermediate orders $25\le n\le 46$
+remained open; indeed the formula is false at $n=25,26,27$, where
+edge blow-ups of the 22-vertex extremal graph give
+$M_5(25)\ge 97$, $M_5(26)\ge 106$, and $M_5(27)\ge 116$, against the
+formula values $95$, $105$, and $115$.
+
+For $n=46$ we are not first. Nicolas Fernando Martini submitted a
+result to Erdős Problem a Day on 20 December 2026 (reviewed
+21 December 2026) and registered it with Palomar as
+PALOMAR-2026-12-23-000135 (mechanically verified 23 December 2026)
+[5]. That record gives a sharpness witness at $n=46$ and the
+conditional exact value, assuming the $n=47$ theorem. We claim no
+priority for $n=46$. As of that registration, the range
+$25\le n\le 45$ was still recorded as open: "The orders 25 to 45 for
+$r=5$ remain open."
+
+The present note settles the two largest of those orders.
+
+| $n$ | $M_5(n)$ | Status |
+|---|---|---|
+| 22, 23, 24 | 72, 80, 88 | Goedgebeur (enumeration) |
+| 25–39 | — | open (formula false at 25, 26, 27) |
+| 40 | 294 (claimed) | module build complete; theorem assembly incomplete |
+| 41, 42, 43 | 311, 329, 347 (claimed) | computational-certificate level; Lean incomplete |
+| **44** | **366** | **this note; verified in Lean** |
+| **45** | **385** | **this note; verified in Lean** |
+| 46 | 405 (conditional) | Martini (prior public record) |
+| $\ge 47$ | $\lfloor (n-6)^2/4\rfloor+5$ | Kitamura ($n\ge80$), Agrawal ($n\ge47$) |
+
+A novelty recheck on 24 December 2026 — the Erdős Problem a Day
+submission list, the Palomar registry (math.CO), erdosproblems.ai, and
+general web search — found no public claim settling $n=44$ or $n=45$
+other than Martini's $n=46$ record. Absence from search is not a
+complete guarantee, and the search should be repeated immediately
+before any further external publication.
+
+## 2. Result
+
+**Theorem 1.** $M_5(44)=366$ and $M_5(45)=385$. Equivalently, the
+Erdős #1011 thresholds at $r=5$ are $367$ for $n=44$ and $386$ for
+$n=45$, namely $\lfloor (n-6)^2/4\rfloor+6$ in both cases.
+
+The theorem is formalized in Lean 4 using the `thresholds` definition
+of the Formal Conjectures project verbatim [6]:
 
 ```lean
 theorem erdos1011_exact_45 :
     IsLeast (Erdos1011.thresholds 5 45) ((45 - 6) ^ 2 / 4 + 6)
--- ProofLab/Erdos1011Branches4544.lean
 
 theorem erdos1011_exact_44 :
     IsLeast (Erdos1011.thresholds 5 44) ((44 - 6) ^ 2 / 4 + 6)
--- ProofLab/Erdos1011Hard44.lean
 ```
 
-Both theorems hold without hypotheses. `IsLeast` asserts both the upper bound (at or above the threshold, a triangle is forced) and sharpness (a triangle-free graph with χ ≥ 5 and one fewer edge exists). The sharpness construction is known: blowing up the edge (21,22) of the Mycielski graph M₅ (23 vertices, 71 edges) into a pair of independent sets gives, for n ≥ 27, exactly ⌊(n−6)²/4⌋+5 edges while preserving triangle-freeness and χ ≥ 5. This construction is already in Agrawal's `Lower.lean` and is not our contribution. The content of this note is therefore entirely the proof of the upper bounds M₅(44) ≤ 366 and M₅(45) ≤ 385.
+Both statements are unconditional. `IsLeast` packages the two
+directions: sharpness, i.e. a triangle-free graph with chromatic
+number at least $5$ and one edge fewer than the threshold, and the
+upper bound, i.e. every graph at or above the threshold with
+chromatic number at least $5$ contains a triangle. Sharpness is
+Agrawal's blow-up construction described above and is not our
+contribution. The content of this note is the upper bounds
+$M_5(44)\le 366$ and $M_5(45)\le 385$.
 
-## 2. Novelty disclosure and prior results
+## 3. Proof outline
 
-- The formula M₅(n) = ⌊(n−6)²/4⌋+5 for n ≥ 47 is a prior result. Kitamura proved it in Lean for n ≥ 80, and Agrawal extended it to n ≥ 47 (Palomar registration PALOMAR-2026-11-28-000008; `five_ge_47` in Formal Conjectures cites this external proof).
-- The values 72, 80, 88 for n = 22, 23, 24 come from Goedgebeur's enumeration (J. Graph Theory 93 (2020) 34–48; arXiv:1707.07581). For n ≤ 21 there is no triangle-free 5-chromatic graph (Jensen–Royle).
-- **We are not first for n = 46.** Nicolas Fernando Martini submitted to Erdős Problem a Day on 2026-12-20 (reviewed 2026-12-21) and registered with Palomar as PALOMAR-2026-12-23-000135 (mechanically verified 2026-12-23). That result gives a sharpness witness at n = 46 and the conditional exact value IsLeast (thresholds 5 46) 406, assuming the n = 47 theorem. **We claim no priority for n = 46.** We also completed an n = 46 upper bound in Lean on 2026-12-20, but the public record is Martini's first.
-- As of Martini's registration (2026-12-23), the range 25 ≤ n ≤ 45 was still recorded as: "The orders 25 to 45 for r = 5 remain open."
-- **Novelty recheck (2026-12-24):** We searched again for a public record at n = 44 and n = 45 — the Erdős Problem a Day submission list, the Palomar registry (math.CO), erdosproblems.ai, and general web search — and found no public claim settling n = 44 or n = 45, other than Martini's n = 46 record. Absence from search is not a complete guarantee, so this must be rechecked once more immediately before any external publication (Zenodo, a registry, or a catalogue pull request).
-- **Our contribution is only the determination of the exact values at n = 44 and n = 45.**
+### 3.1. Agrawal's reduction
 
-## 3. Ranges not yet settled (an honest distinction)
+The skeleton of the argument is Agrawal's proof for $n\ge47$ [3],
+whose infrastructure is vendored in the accompanying repository
+(`vendor/erdos1011/`, Apache-2.0, with attribution). The key
+observation is that the hypothesis $n\ge47$ enters that proof only in
+the final numerical inequality, not in the structural steps.
 
-| n | Value / status | Verification level |
-|---|---|---|
-| 40 | M₅(40) = 294 (claimed) | Module build 3,337/3,337 complete, **theorem assembly incomplete** |
-| 41 | M₅(41) = 311 (claimed) | Computational-certificate level, Lean incomplete |
-| 42 | M₅(42) = 329 (claimed) | Computational-certificate level, Lean incomplete |
-| 43 | M₅(43) = 347 (claimed) | Computational-certificate level, Lean incomplete |
-| 44 | **M₅(44) = 366** | **Verified in Lean** |
-| 45 | **M₅(45) = 385** | **Verified in Lean** |
-| 46 | M₅(46) = 405 (conditional) | Martini's prior public record: sharpness witness + conditional exact value assuming the n = 47 theorem (see above) |
-| ≥47 | ⌊(n−6)²/4⌋+5 | Prior result of Kitamura and Agrawal |
+Let $H$ be a hypothetical counterexample: a triangle-free graph on
+$n\in\{44,45\}$ vertices with chromatic number at least $5$ and more
+edges than the formula value. Take an edge $uv$ of maximum degree
+sum, and let $R$ be the residual graph induced by the vertices
+adjacent to neither $u$ nor $v$, of order $s=|R|$. The remaining
+vertices split into two sides according to adjacency to $u$ and $v$;
+let $\mathcal A$ and $\mathcal B$ be the families of $R$-neighborhood
+patterns (supports) occurring on the two sides. A counting argument
+gives
+$$e(H)\le \Big\lfloor\frac{(n-s)^2}{4}\Big\rfloor+e(R)+\mathrm{surplus}(\mathcal A,\mathcal B),$$
+where
+$\mathrm{surplus}(\mathcal A,\mathcal B)
+=\sum_{I\in\mathcal A}|I|+\sum_{J\in\mathcal B}|J|
+-\#\{\text{crossing pairs }(I,J)\}$.
+Hence the formula follows once
+$e(R)+\mathrm{surplus}(\mathcal A,\mathcal B)\le A(n,s)$, where the
+allowance is
+$A(n,s):=\lfloor (n-6)^2/4\rfloor-\lfloor (n-s)^2/4\rfloor+5$.
 
-The range n = 25–39 remains open. Note that the formula is false at n = 25, 26, 27 (edge blow-ups of the 22-vertex extremal graph give M₅(25) ≥ 97, M₅(26) ≥ 106, M₅(27) ≥ 116, against formula values 95, 105, 115). For n = 28–39 the lower-bound construction meets the formula value, but there is no upper bound yet. The values at n = 40–43 must not be cited as established theorems.
+Most values of $s$ are already excluded. The case $s\le5$
+contradicts the chromatic-number hypothesis; $s=6$ is closed for all
+$n$ by the classification of $R$; $s\ge11$ is excluded for $n\le46$
+by a degree-averaging argument; and $s=7$ is closed by Agrawal's
+coupled bound $e(R)+\mathrm{surplus}\le21$. The new work is therefore
+the three cases $s=8,9,10$, with allowances:
 
-## 4. Outline of the method
-
-### 4.1 Reusing Agrawal's reduction
-
-The skeleton of the upper-bound proof is taken from Agrawal's n ≥ 47 proof (the infrastructure is vendored in `vendor/erdos1011/` with its Apache-2.0 license and attribution). The key observation is that the condition n ≥ 47 is used only in the final numerical inequality, not in the structural steps. In a counterexample H (an extremal graph exceeding the formula value), take an edge uv of maximum degree sum, let R be the set of residual vertices adjacent to neither u nor v (s = |R|), and let A and B be the families of R-neighborhood patterns (supports) of the side vertices on each side. Then
-
-  e(H) ≤ ⌊(n−s)²/4⌋ + e(R) + surplus(A, B),
-
-where surplus = Σ|I| (I ∈ A) + Σ|J| (J ∈ B) − #{crossing (I, J) pairs}. For the formula to hold one needs e(R) + surplus ≤ A(n, s) := ⌊(n−6)²/4⌋ − ⌊(n−s)²/4⌋ + 5. The case s ≤ 5 contradicts χ ≥ 5; s = 6 is closed for all n by the classification of R; s ≥ 11 is excluded for n ≤ 46 by a degree-averaging argument; and s = 7 is closed by Agrawal's existing coupled bound e(R) + surplus ≤ 21. The new work is therefore to show e(R) + surplus ≤ A(n, s) for s = 8, 9, 10.
-
-| n | A(n,8) | A(n,9) | A(n,10) |
+| $n$ | $A(n,8)$ | $A(n,9)$ | $A(n,10)$ |
 |---|---|---|---|
 | 45 | 43 | 61 | 79 |
 | 44 | 42 | 60 | 77 |
 
-The residual graph R is triangle-free and non-bipartite, so it has an odd cycle of length ℓ ∈ {5, 7, 9}; cases are split using bounds on the independence number α(R) and the edge count e(R) (pentagon bound, outer bipartition, enumeration of absent models).
+The residual graph $R$ is triangle-free and non-bipartite, so it
+contains an odd cycle of length $\ell\in\{5,7,9\}$. The case analysis
+splits further according to the independence number $\alpha(R)$ and
+the edge count $e(R)$, using a pentagon bound, the outer bipartition
+of the odd cycle, and enumeration of labeled models of $R$ up to
+isomorphism-orbit representatives.
 
-### 4.2 Coupled pricing certificates
+### 3.2. Coupled pricing certificates
 
-The bound on surplus comes from Agrawal's pricing lemma. Given a family U ⊇ A, B of independent sets and integer prices (a, b), one computes row values value(U, R, J, a, b); if every row is below 2(q+1), then surplus ≤ q. The n ≥ 47 proof takes U to be a universe determined by the cycle type alone and maximizes e(R) and surplus separately. We tighten two things.
+The surplus is bounded by Agrawal's pricing lemma. Given a family
+$\mathcal U\supseteq\mathcal A,\mathcal B$ of independent sets of $R$
+and integer prices $(a,b)$, one computes a row value
+$\mathrm{value}(\mathcal U,R,J,a,b)$ for each $J\in\mathcal B$; if
+every row value is below $2(q+1)$, then
+$\mathrm{surplus}(\mathcal A,\mathcal B)\le q$. In the $n\ge47$
+proof, $\mathcal U$ is a universe determined by the cycle type alone,
+and $e(R)$ and the surplus are maximized separately. We tighten the
+argument in two ways.
 
-1. **Coupled bound**: take U to be the family of independent sets of the actual residual graph R. The larger e(R) is, the smaller U becomes and the lower the pricing bound drops, so the loss from maximizing e(R) and surplus separately disappears. In the dense branches, the labeled models of R are enumerated (reduced to isomorphism-orbit representatives) and the pricing check is performed for each model.
-2. **Per-row price optimization**: instead of a fixed binomial price table, the integer prices (a, b) are optimized row by row.
+First, the bound is *coupled*: $\mathcal U$ is taken to be the family
+of independent sets of the actual residual graph $R$. The denser $R$
+is, the smaller $\mathcal U$ becomes and the lower the pricing bound
+drops, so the loss from maximizing $e(R)$ and the surplus separately
+disappears. In the dense branches the labeled models of $R$ are
+enumerated, reduced to orbit representatives, and the pricing check
+is performed for each model. Second, the integer prices $(a,b)$ are
+optimized row by row, rather than taken from a fixed binomial price
+table. These two improvements close the case $n=45$ in all three
+branches $s=8,9,10$.
 
-These two improvements close n = 45.
+### 3.3. Coverage and slack at order 44
 
-### 4.3 Coverage + slack
+Order $44$ requires one further idea, extracted from the internal
+structure of the pricing lemma's proof. For a minimal representing
+family $\mathcal P$ dominating $\mathcal B$, one has
+$\mathrm{surplus}\le\mathrm{weight}(\mathcal P)
+-\mathrm{slack}(\mathcal P,\mathcal B)$,
+and $\mathrm{weight}(\mathcal P)$ is bounded by the row value of the
+tight union. Since $H$ may be taken edge-maximal triangle-free,
+*coverage* holds: every residual vertex lies in some
+$\mathcal B$-support. If the tight union is not all of $R$, coverage
+forces $\mathrm{slack}\ge1$, so non-full rows need only be checked
+against a criterion relaxed by one step. The worst rows are all
+non-full, and consequently every general branch bound drops by $1$,
+which is exactly the margin needed at $n=44$. Three subcases of the
+$s=10$ branch survive this argument — $\ell=7$ with no outer edges
+and $e(R)=19$; $\ell=5$ with no outer edges and $e(R)=15$; and
+$\ell=5$ with cap at most $5$ and $e(R)=20$ — and are discharged
+separately in `ProofLab/Erdos1011Hard44.lean`.
 
-For n = 44 we use the internal structure of the pricing lemma's proof. For a minimal representing family P dominating B, surplus ≤ weight(P) − slack(P, B), and weight(P) is bounded by the row value of the tight union. Since the extremal graph H is edge-maximal triangle-free (mtf), coverage holds: every residual vertex lies in some B support. If the tight union is not all of R, coverage forces slack ≥ 1, so non-full rows only need to be checked against a criterion relaxed by one step. The worst rows are all non-full, so every general branch bound drops by 1. This closes n = 44. Three subcases of the s = 10 branch at n = 44 remain (ℓ = 7 with no outer edges and e = 19; ℓ = 5 with no outer edges and e = 15; ℓ = 5 with cap ≤ 5 and e = 20) and are handled separately in `ProofLab/Erdos1011Hard44.lean`.
+Tools needed at smaller orders — the rainbow condition coming from
+$\chi\ge5$, parity refinements, exact rainbow covers, and structured
+mixed-integer programming with Farkas certificates — play no role at
+$n=44,45$. Detailed per-branch numerics and records of failed
+approaches are kept in the working notes accompanying the source.
 
-The rainbow condition (from χ ≥ 5: for every proper 3-coloring of R there is a rainbow support on each side) and structured MILP are tools needed at n ≤ 43; they are not used in the n = 44, 45 proof. Detailed records are in `notes/erdos1011.md`.
+## 4. Formal verification
 
-## 5. Verification level
+Both upper bounds are formalized in Lean 4.37.1 with Mathlib
+v4.37.1. The full dependency closure of the final theorem
+`erdos1011_exact_44` comprises 2,201 modules; it was built to
+completion on a single machine on 24 December 2026 (2,201/2,201,
+no failures). The pricing row checks and model enumerations enter as
+finite checks inside generated Lean modules, discharged by
+`decide +kernel`, i.e. rechecked directly by the Lean kernel; no
+external solver needs to be trusted, and no compiler-trust axiom is
+introduced.
 
-- **n = 44, 45: formalization in Lean complete.** The full dependency closure of 2,201 modules finished building on a single machine (Mac mini) on 2026-12-24 at 11:12 KST (2,201/2,201, failed = 0). The final files are `ProofLab/Erdos1011Branches4544.lean` and `ProofLab/Erdos1011Hard44.lean`, pushed in commit `20e4561`.
-- Axiom check: both `erdos1011_exact_44` and `erdos1011_exact_45` depend only on the standard three axioms (propext, Classical.choice, Quot.sound), with no `sorryAx`. In the Lean sources there are zero uses of `sorry`, `admit`, or `native_decide` and zero new `axiom` declarations (excluding mentions of the words in comments and strings; reproduced by the grep checks in reviews 3 and 4). An honest caveat: the axiom output was obtained from a cloud build, and in that build 1,736 batch modules had been replaced by empty stubs. Checking the batch modules themselves is the job of the Mac mini full build (2,201/2,201). In other words, there is as yet no single record that obtains the full build and the axiom output together on one machine, and no independent reproduction yet. The computational checks are of the `decide +kernel` kind, rechecked directly by the kernel, and add no compiler-trust axiom.
-- The pricing row checks and model enumerations enter as finite checks inside the generated Lean modules, so there is no need to trust an external solver (such as HiGHS). MILP infeasibility was used only at n = 41 and n = 40 and is unrelated to n = 44, 45.
-- Limitations: (i) The working repository (proof-lab) is private, and records inside it carry no authority by themselves. The public record is kept in the dedicated public repository https://github.com/ray-math/proof-records, in the `erdos1011-44-45/` folder. Trust comes from the fact that anyone can build and check it, and from subsequent external registration and catalogue submissions. (ii) The CI workflow `.github/workflows/ci.yml` exists in the repository and runs, but recent runs failed at the `check_sources.py` step (the two final files are not imported from `ProofLab.lean` and sit outside the namespace). That is, CI is not verifying this proof. (iii) The novelty claim rests on the search of 2026-12-24 and needs rechecking immediately before publication. (iv) For n = 40–43 we claim only the levels shown in the table above.
+An axiom audit gives, for both final theorems, dependence only on
+the standard three axioms:
+```
+'erdos1011_exact_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos1011_exact_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+```
+In particular there is no `sorryAx`. The sources contain no use of
+`sorry`, `admit`, or `native_decide`, and no new `axiom` declarations
+(mentions of the words in comments and strings excepted), as
+reproduced by the grep checks in the independent reviews below.
 
-## 6. Reproduction
+One caveat should be stated plainly. The axiom output above was
+obtained from a cloud build in which 1,736 batch modules had been
+replaced by empty stubs; checking the batch modules themselves is
+the job of the single-machine full build. There is therefore as yet
+no single record that obtains the full build and the axiom output
+together on one machine, and the axiom output has not been
+independently reproduced (see §5). The author's records are kept,
+clearly distinguished, in `axioms.txt` in the repository.
 
-Lean 4.37.1 (`lean-toolchain`: `leanprover/lean4:v4.37.1`), Mathlib v4.37.1.
+The result can be reproduced from the public repository as follows.
+A full build takes on the order of hours (seconds to tens of minutes
+per module); already-built modules are skipped, so rerunning after an
+interruption resumes.
 
 ```bash
 lake exe cache get
 lake build ProofModules
-python3 scripts/erdos1011/build_closure_parallel.py Erdos1011Hard44 4 12 farkas44-build.log
+python3 scripts/erdos1011/build_closure_parallel.py \
+    Erdos1011Hard44 4 12 farkas44-build.log
 ```
 
-The closure has 2,201 modules, some of them heavy, so a full build takes on the order of hours (seconds to tens of minutes per module). Already-built modules are skipped, so rerunning after an interruption resumes where it left off. After the build, the axiom check is the `#print axioms` output at the ends of the two files.
+The axiom check is the `#print axioms` output at the ends of
+`ProofLab/Erdos1011Branches4544.lean` and
+`ProofLab/Erdos1011Hard44.lean`. The underlying numerics can be
+reproduced independently of Lean by `scripts/erdos1011/pricing45.py`
+(about two minutes) and `scripts/erdos1011/pricing44.py` (about
+fifty seconds); the lower-bound construction is checked by
+`scripts/erdos1011/constructions.py`.
 
-Computational-certificate scripts (for reproducing the numerics, separate from the Lean build):
+## 5. Independent review
 
-- Lower-bound construction check: `scripts/erdos1011/constructions.py`
-- n = 45: `scripts/erdos1011/pricing45.py` (about 2 minutes)
-- n = 44: `scripts/erdos1011/pricing44.py` (about 50 seconds)
+Four independent reviews were commissioned from two different agent
+systems (Claude Code and OpenAI Codex), in two rounds; the full
+records are in the repository (`review-result-1.md` through
+`review-result-4.md`).
 
-Detailed records (per-branch numerics, failed approaches, build history) are in `notes/erdos1011.md` and `STATUS.md`.
+In the first round, both reviewers found the theorem statements and
+the threshold conversion ($367/386$ versus $366/385$) correct, but
+both returned a verdict of "hold publication": the dependency
+sources were not yet in the repository, so third-party verification
+was impossible, and access to external novelty sites was limited.
+The missing sources — the full 2,201-module closure, the vendor
+tree, and the scripts — were then uploaded to the public repository.
 
-## 7. References
+In the second round, both reviewers confirmed that the dependency
+sources are complete with no missing modules, that the grep for
+`sorry`/`admit`/`native_decide`/new `axiom` passes, and (review 3)
+that the `thresholds` definition matches Formal Conjectures character
+for character. Neither could independently execute `#print axioms`,
+as that requires a full build. The disclosure at the present stage
+is therefore: the axiom output is the author's record and has not
+been independently reproduced. On novelty, all reviews are at the
+level of "no record found in search," which is not proof that no
+prior record exists.
 
-- Erdős Problem #1011: https://www.erdosproblems.com/1011
-- Martini, prior record at n = 46: Palomar PALOMAR-2026-12-23-000135, https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000135&version=1 and the Erdős Problem a Day submission (2026-12-20, reviewed 2026-12-21), https://www.erdosproblemaday.com/submission/st3vwc
-- Agrawal, extension to n ≥ 47: Palomar PALOMAR-2026-11-28-000008, https://github.com/prabhavag/erdos-1011-five-colour
-- Kitamura, Lean proofs for r = 4 and for r = 5 with n ≥ 80: https://github.com/KitaKen1/erdos-1011-lean
-- Goedgebeur, enumeration of (5,n)-graphs: arXiv:1707.07581, J. Graph Theory 93 (2020) 34–48
-- Formal Conjectures, Erdős #1011: https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/«1011»/
+## 6. Limitations and the open range
 
-## 8. Independent review
+The claims of this note are exactly Theorem 1 and nothing more. The
+values $M_5(40)=294$ and $M_5(41)=311$, $M_5(42)=329$,
+$M_5(43)=347$ are at present supported only at the levels shown in
+the table of §1 — a completed module build without theorem assembly
+at $n=40$, and computational certificates without complete Lean
+formalization at $n=41,42,43$ — and must not be cited as established
+theorems. The range $25\le n\le39$ remains open, and the formula
+itself fails at $n=25,26,27$, so the remaining interval will require
+additional structure beyond the method used here.
 
-Independent review was commissioned from two different agents (see the review request summary). Results are included in this section as they arrive.
+Two further limitations concern the record rather than the
+mathematics. The continuous-integration workflow in the working
+repository runs but currently fails at a source-checking step (the
+two final files are not imported from the library root and sit
+outside its namespace); CI is therefore not verifying this proof.
+And the novelty claim rests on the search of 24 December 2026
+described in §1.
 
-- Reviewer 1 (Claude Code, 2026-12-24): `review-result-1.md`. Summary of the verdict: theorem statements and numbers pass; the lower bounds 366/385 were reproduced independently; for novelty, no record was found on Palomar (two sites were inaccessible and could not be checked). The biggest problem was that the dependency sources were not in the repository, making third-party verification impossible; this was resolved by uploading the 2,201-module closure, the vendor tree, and the scripts. See the result file for the full verdict.
-- Reviewer 2 (OpenAI Codex, 2026-12-24): `review-result-2.md`. Summary of the verdict: the two final statements and the number conversion (367/386 ↔ 366/385) are correct. The overall verdict was to hold publication — because of the missing dependency sources, the axioms and the identity of the definition could not be independently verified, and access to external novelty sites was limited.
-- Comparison: both reviews found the theorem statements and the number conversion correct. Both identified the missing dependency sources as the core problem, and that has been resolved by uploading the full 2,201-module closure, vendor tree, and scripts to this public repository. Anyone can now obtain the sources and independently re-verify the rebuild and the axiom check. On novelty, both reviews are at the level of "no record found in search"; absence from search is not proof that no prior record exists.
+## References
 
-- Reviewer 3 (Claude Code, re-review, 2026-12-24): `review-result-3.md`. Summary of the verdict: dependency sources complete (closure of 2,201 + vendor, zero missing modules); grep for `sorry`/`admit`/`native_decide`/new `axiom` passes; the `thresholds` definition matches Formal Conjectures character for character. Running `#print axioms` directly could not be checked, as it requires a full build.
-- Reviewer 4 (OpenAI Codex, 2026-12-24): `review-result-4.md`. Summary of the verdict: source grep passes. The axiom list of the two final theorems built from the full sources could not be checked (no full-build axiom output secured).
-- Final comparison: the core objection of reviews 1 and 2 (missing dependency sources) was resolved by the public-repository upload, and reviews 3 and 4 independently confirmed source completeness and a clean grep. The theorem statements, the number conversion, and the identity of the `thresholds` definition have been confirmed. What remains is only an independent reproduction of the `#print axioms` run, which requires a full build (hours). The author's own axiom-output record is kept, clearly distinguished, in `axioms.txt`. The disclosure at the present stage is therefore: "the axiom output is the author's record and has not been independently reproduced."
+[1] Erdős Problem #1011. https://www.erdosproblems.com/1011
+
+[2] K. Kitamura, Lean proofs for $r=4$ and for $r=5$, $n\ge80$.
+https://github.com/KitaKen1/erdos-1011-lean
+
+[3] P. Agrawal, extension to $n\ge47$. Palomar
+PALOMAR-2026-11-28-000008.
+https://github.com/prabhavag/erdos-1011-five-colour
+
+[4] J. Goedgebeur, enumeration of $(5,n)$-graphs. *Journal of Graph
+Theory* 93 (2020), 34–48. arXiv:1707.07581.
+
+[5] N. F. Martini, order-46 record. Palomar
+PALOMAR-2026-12-23-000135;
+Erdős Problem a Day submission, 20 December 2026.
+https://www.erdosproblemaday.com/submission/st3vwc
+
+[6] Formal Conjectures, Erdős Problem #1011.
+https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/1011/
+
+[7] Source code, build scripts, axiom records, and independent
+review records for this note.
+https://github.com/ray-math/proof-records/tree/main/erdos1011-44-45
