@@ -1,0 +1,31 @@
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part0
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part1
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part2
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part3
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part4
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part5
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part6
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part7
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part8
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part9
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part10
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part11
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part12
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part13
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part14
+import ProofLab.Erdos1011U8L5Q32HitBatch7Part15
+import ProofLab.Erdos1011CheckRangeSplit
+
+/- s=8, ℓ=5 hit 마스크 배치 8/16
+(마스크 구간 114688..131071). -/
+/- 구간 분할 조립 (2026-12-21): 파트 파일들의 검사를 합친다. 정리 이름·명제는 원래 그대로. -/
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0 in
+theorem erdos1011_hitU8L5Q32_mask_114688 :
+    erdos1011CheckHitMaskTriRange
+      erdos1011BadDataU8L5Q32 8 32
+      erdos1011ExtPairsU8L5Q32 erdos1011TriangleFree8 5
+     
+      114688 16384 = true :=
+  (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_0 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_1 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_2 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_3 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_4 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_5 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_6 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_7 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_8 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_9 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_10 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_11 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_12 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_13 (erdos1011_checkHitMaskTriRange_append erdos1011_hitU8L5Q32_mask_114688_part_14 erdos1011_hitU8L5Q32_mask_114688_part_15)))))))))))))))
