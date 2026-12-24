@@ -1,0 +1,15 @@
+import ProofLab.Erdos1011U10L5Q62Common
+
+/- s=10, ℓ=5 hit 배정 배치 4/20
+(코드 구간 24576..32767). -/
+/- 구간 분할 파트 10 (2026-12-21): 메모리 누적을 피하려 파트별 파일로 분리. -/
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0 in
+theorem erdos1011_hitU10L5Q62_assign_24576_part_10 :
+    erdos1011CheckAssignRange
+      erdos1011BadDataU10L5Q62 10 62
+      erdos1011OptsU10L5Q62 5 5 10
+     
+      29696 512 = true := by
+  decide +kernel
