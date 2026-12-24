@@ -1,4 +1,4 @@
-# Triangle-free 5-chromatic graphs of orders 44 and 45: exact maximum edges (Erdős Problem #1011)
+# Triangle-free graphs of orders 44 and 45 with chromatic number at least 5: exact maximum edges (Erdős Problem #1011)
 
 작성일: 2026-12-24
 상태: **n=44, 45는 Lean 형식화 완료·기계 검증됨.** 아래 "검증 수준" 절에
@@ -73,7 +73,7 @@ theorem erdos1011_exact_44 :
 | 43 | M₅(43) = 347 (주장) | 계산 인증서 수준, Lean 미완 |
 | 44 | **M₅(44) = 366** | **Lean 검증 완료** |
 | 45 | **M₅(45) = 385** | **Lean 검증 완료** |
-| 46 | M₅(46) = 405 | Martini 선행 공개 기록 (위 참조) |
+| 46 | M₅(46) = 405 (조건부) | Martini 선행 공개 기록: sharpness witness + n=47 정리를 가정한 조건부 exact (위 참조) |
 | ≥47 | ⌊(n−6)²/4⌋+5 | Kitamura·Agrawal 기존 결과 |
 
 n=25~39는 여전히 열려 있다. 참고로 공식은 n=25, 26, 27에서 거짓이다
@@ -157,7 +157,7 @@ rainbow support가 존재한다는 조건)과 structured MILP는 n=43 이하에�
   `ProofLab/Erdos1011Hard44.lean`이며 커밋 `20e4561`로 푸시됐다.
 - 공리 확인: `erdos1011_exact_44`, `erdos1011_exact_45` 모두 표준
   3개(propext, Classical.choice, Quot.sound)만 의존하고 `sorryAx`가
-  없다. 소스에 `sorry`/`admit`/`native_decide`가 없다(grep 0건).
+  없다. Lean 소스에서 `sorry`·`admit`·`native_decide` 사용 및 새 `axiom` 선언 발견 0건이다(주석·문자열의 단어 언급 제외, 검증 3·4번 grep 재현).
   정직한 사정: 공리 출력은 클라우드 빌드에서 얻었고, 그 빌드는 배치
   모듈 1,736개를 빈 스텁으로 바꾼 상태였다. 배치 모듈 자체의 검사는
   Mac mini 전체 빌드(2,201/2,201)가 담당한다. 즉 단일 기계에서
@@ -224,9 +224,9 @@ python3 scripts/erdos1011/build_closure_parallel.py Erdos1011Hard44 4 12 farkas4
 ## 8. 독립 검증
 
 서로 다른 에이전트 2개에게 독립 검증을 맡겼다
-(`paper/review-request-44-45.md`). 결과가 나오면 이 절에 포함한다.
+(검증 요청 정리). 결과가 나오면 이 절에 포함한다.
 
-- 1번 에이전트 (Claude Code, 2026-12-24): `paper/review-result-1.md`.
+- 1번 에이전트 (Claude Code, 2026-12-24): `review-result-1.md`.
   판정 요약: 정리 진술·숫자 통과, 하한 366/385 독립 재현, 신규성은
   Palomar에서 기록 없음(두 사이트는 접속 불가로 확인 불가). 가장 큰
   문제는 의존 소스가 레포에 없어 제3자 검증이 불가능하다는 것이었고,
@@ -242,3 +242,19 @@ python3 scripts/erdos1011/build_closure_parallel.py Erdos1011Hard44 4 12 farkas4
   이제 누구나 소스를 받아 재빌드·공리 확인을 독립적으로 재검증할 수
   있다. 신규성은 두 검증 모두 "검색에서 기록을 찾지 못함" 수준이며,
   검색 부재가 선행 기록 부재의 증명은 아니다.
+
+- 3번 에이전트 (Claude Code 재검증, 2026-12-24): `review-result-3.md`.
+  판정 요약: 의존 소스 완비(폐포 2,201 + vendor, 빠진 모듈 0),
+  `sorry`/`admit`/`native_decide`/새 `axiom` grep 통과,
+  `thresholds` 정의가 Formal Conjectures와 글자 단위 일치.
+  `#print axioms` 직접 실행은 전체 빌드가 필요해 확인 불가.
+- 4번 에이전트 (OpenAI Codex, 2026-12-24): `review-result-4.md`.
+  판정 요약: 소스 검색(grep) 통과. 전체 소스로 빌드한 두 최종 정리의
+  공리 목록은 확인 불가(전체 빌드 공리 출력 미확보).
+- 최종 대조: 검증 1·2번의 핵심 지적(의존 소스 누락)은 공개 레포
+  업로드로 해소됐고, 3·4번이 소스 완비와 grep 통과를 독립 확인했다.
+  정리 진술·수치 변환·`thresholds` 정의 일치는 확인됐다. 남은 것은
+  `#print axioms` 실행의 독립 재현뿐이며, 이는 전체 빌드(수 시간)가
+  필요하다. 작성자 측 공리 출력 기록은 `axioms.txt`에 구분해 남겼다.
+  따라서 현 상태의 고지는 "공리 출력은 작성자 기록이며 독립
+  재현되지 않음"이다.

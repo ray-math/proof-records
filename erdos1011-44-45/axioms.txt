@@ -1,0 +1,31 @@
+Erdos #1011 n=44,45 axiom records (2026-12-24)
+
+[1] Cloud build axiom output (author record, STATUS.md 2026-12-24 10:28 KST)
+Branches4544 and Hard44 were built in the cloud with the 1,736 batch
+modules replaced by empty stub oleans; the batch proofs themselves were
+verified by the Mac mini build (see [2]). In that cloud build:
+
+'erdos1011_exact_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos1011_exact_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+No sorryAx. (Also eight/nine/ten_labelled, exact_44_of_hard, and
+hard44_case1/2/3 were standard-three only in the same build.)
+
+[2] Mac mini single-machine full build (2026-12-24 11:12 KST)
+Final Branches4544+Hard44 applied on the Mac mini; closure rerun:
+OK 2200/2201 Erdos1011Branches4544
+OK 2201/2201 Erdos1011Hard44
+END done=2 skipped=0 failed=0
+Single-machine 2,201/2,201 build complete. The build script does not
+capture stdout on success, so no #print axioms output was preserved
+from this run.
+
+[3] Honest status
+No single run has yet produced both the full stub-free build and the
+#print axioms output together, and independent reproduction of the
+axiom output (reviews 3 and 4) has not been done because it requires
+the full multi-hour build. To reproduce: build the closure as in
+report.md section 6, then run
+  import ProofLab.Erdos1011Hard44
+  #print axioms erdos1011_exact_44
+  #print axioms erdos1011_exact_45
