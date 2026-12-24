@@ -1,0 +1,31 @@
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part0
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part1
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part2
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part3
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part4
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part5
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part6
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part7
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part8
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part9
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part10
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part11
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part12
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part13
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part14
+import ProofLab.Erdos1011U10L5Q62HitBatch1Part15
+import ProofLab.Erdos1011CheckRangeSplit
+
+/- s=10, ℓ=5 hit 배정 배치 2/20
+(코드 구간 8192..16383). -/
+/- 구간 분할 조립 (2026-12-21): 파트 파일들의 검사를 합친다. 정리 이름·명제는 원래 그대로. -/
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0 in
+theorem erdos1011_hitU10L5Q62_assign_8192 :
+    erdos1011CheckAssignRange
+      erdos1011BadDataU10L5Q62 10 62
+      erdos1011OptsU10L5Q62 5 5 10
+     
+      8192 8192 = true :=
+  (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_0 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_1 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_2 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_3 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_4 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_5 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_6 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_7 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_8 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_9 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_10 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_11 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_12 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_13 (erdos1011_checkAssignRange_append erdos1011_hitU10L5Q62_assign_8192_part_14 erdos1011_hitU10L5Q62_assign_8192_part_15)))))))))))))))

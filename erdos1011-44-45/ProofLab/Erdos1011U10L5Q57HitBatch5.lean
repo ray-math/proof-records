@@ -1,0 +1,31 @@
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part0
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part1
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part2
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part3
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part4
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part5
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part6
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part7
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part8
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part9
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part10
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part11
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part12
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part13
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part14
+import ProofLab.Erdos1011U10L5Q57HitBatch5Part15
+import ProofLab.Erdos1011CheckRangeSplit
+
+/- s=10, ℓ=5 hit 배정 배치 6/20
+(코드 구간 40960..49151). -/
+/- 구간 분할 조립 (2026-12-21): 파트 파일들의 검사를 합친다. 정리 이름·명제는 원래 그대로. -/
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0 in
+theorem erdos1011_hitU10L5Q57_assign_40960 :
+    erdos1011CheckAssignDisjointRange
+      erdos1011BadDataU10L5Q57 10 57
+      erdos1011OptsU10L5Q57 5 5 10
+     
+      40960 8192 = true :=
+  (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_0 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_1 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_2 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_3 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_4 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_5 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_6 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_7 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_8 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_9 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_10 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_11 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_12 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_13 (erdos1011_checkAssignDisjointRange_append erdos1011_hitU10L5Q57_assign_40960_part_14 erdos1011_hitU10L5Q57_assign_40960_part_15)))))))))))))))
