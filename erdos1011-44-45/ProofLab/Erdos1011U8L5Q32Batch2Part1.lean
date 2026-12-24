@@ -1,0 +1,15 @@
+import ProofLab.Erdos1011U8L5Q32Common
+
+/- s=8, ℓ=5 universe 완전성 배치 3/4
+(r 구간 206..238). -/
+/- 구간 분할 파트 1 (2026-12-21): 메모리 누적을 피하려 파트별 파일로 분리. -/
+
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0 in
+theorem erdos1011_univU8L5Q32_complete_206_part_1 :
+    erdos1011CheckUnivRange erdos1011UnivU8L5Q32 erdos1011CodesU8L5Q32
+      erdos1011PricesU8L5Q32 8 32 erdos1011ClassesU8L5Q32
+      erdos1011BadU8L5Q32
+     
+      229 10 = true := by
+  decide +kernel
