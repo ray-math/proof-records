@@ -1,0 +1,55 @@
+name = "proof-lab"
+version = "0.1.0"
+allowNonModules = true
+keywords = ["math"]
+defaultTargets = ["ProofLab"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "ProofLab"
+
+# Vendored Erdős #1011 reduction infrastructure (Apache-2.0).
+# Source: prabhavag/erdos-1011-five-colour @ 0eb5c08, which vendors
+# KitaKen1/erdos-1011-lean @ c1a089d and Formal Conjectures @ 2cc4aad.
+# See vendor/erdos1011/NOTICE and vendor/erdos1011/LICENSE.
+# Files copied verbatim; only lakefile wiring is ours.
+
+
+[[lean_lib]]
+name = "FormalConjecturesForMathlib"
+srcDir = "vendor/erdos1011/Vendor"
+roots = ["FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Mycielski"]
+
+[[lean_lib]]
+name = "ProofModules"
+srcDir = "vendor/erdos1011/Proof"
+roots = [
+  "BinomialCertificate", "BinomialPacking", "BinomialRows",
+  "CycleExterior", "CycleExteriorTwo", "CycleIncidence",
+  "CycleIndependent", "EightDenseCatalogue", "EightHeptagon",
+  "EightModelEdges", "EightModels", "EightRepresentation",
+  "EightSparse", "ExteriorBudget", "From47", "Lower", "Packing",
+  "PackingMasks", "PackingSurplus", "PullSupports", "RainbowFamilies",
+  "RainbowPull", "ResidualColoring", "ResidualPricing",
+  "SevenConclusion", "SevenDense", "SevenModels", "SevenPentagon",
+  "SevenRainbow", "SevenRainbowData", "SevenReduction", "TenPentagon",
+  "Thresholds", "Uniform8C7", "Uniform8C7Checked", "UniformEightFive",
+  "UniformEightFiveGraph", "UniformMasks", "UniformPacking",
+  "UniformRows", "UpperInterval", "UpperOddCycle", "UpperReduction"
+]
+
+[[lean_lib]]
+name = "R5Kernel"
+srcDir = "vendor/erdos1011/Vendor"
+globs = ["R5Kernel.+"]
+

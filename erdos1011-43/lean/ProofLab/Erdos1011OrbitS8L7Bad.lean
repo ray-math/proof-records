@@ -1,0 +1,15 @@
+import ProofLab.Erdos1011OrbitS8L7R55J21
+import ProofLab.Erdos1011OrbitS8L7R87J21
+import ProofLab.Erdos1011OrbitS8L7R117J21
+import ProofLab.Erdos1011OrbitS8L7R63J21
+import ProofLab.Erdos1011OrbitS8L7R119J21
+import ProofLab.Erdos1011OrbitS8L7R215J21
+import ProofLab.Erdos1011OrbitS8L7R127J21
+import ProofLab.Erdos1011OrbitS8L7R159J149
+import ProofLab.Erdos1011OrbitS8L7R215J149
+import ProofLab.Erdos1011OrbitS8L7R245J149
+import ProofLab.Erdos1011OrbitS8L7R191J149
+import ProofLab.Erdos1011OrbitS8L7R247J149
+import ProofLab.Erdos1011OrbitS8L7R255J149
+
+/- All literal bad-orbit witness modules; no exhaustiveness theorem yet. -/

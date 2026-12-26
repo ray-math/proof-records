@@ -1,0 +1,17 @@
+import ProofLab.Erdos1011SparseS9A5L5B3R127J101T3Sparse2
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_s9a5l5_R127J101t3_leaf8 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 9 5 5 57 16 0 127 101 3 ++ [⟨[(325, (1 : Int))], none, some (0 : Int)⟩],
+      r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 9 5 5 57 16 0 127 101 3 ++ [⟨[(325, (1 : Int))], none, some (0 : Int)⟩],
+      ∀ p ∈ r.coeffs, p.1 < 4096) :
+    False := by
+  apply erdos1011_lp_leaf_infeasible_subset (sparse := erdos1011LP_s9a5l5_R127J101t3_sparse2)
+    (cert := [(0, true, 30), (1, true, 30), (2, true, 30), (3, true, 30), (4, true, 30), (5, true, 30), (6, true, 30), (7, true, 15), (8, true, 15), (9, true, 15), (10, true, 30), (11, true, 30), (12, true, 30), (13, true, 25), (14, true, 15), (15, true, 15), (16, true, 15), (17, true, 10), (18, true, 15), (19, true, 18), (20, true, 18), (21, true, 9), (22, true, 15), (23, true, 15), (24, true, 15), (25, true, 30), (26, true, 18), (27, true, 18), (28, true, 9), (29, true, 3), (30, true, 33), (31, true, 20), (32, true, 5), (33, true, 25), (34, true, 10), (35, true, 15), (36, true, 5), (37, true, 20), (38, true, 10), (39, true, 5), (40, true, 30), (41, true, 30), (42, true, 30), (43, true, 90)])
+    (bcert := []) ?_ (by decide +kernel) x hrows hbounds hidx
+  intro r hr
+  rw [erdos1011LP_s9a5l5_R127J101t3_sparse2_eq] at hr
+  exact erdos1011_lp_selectRows_mem _ _ hr
+

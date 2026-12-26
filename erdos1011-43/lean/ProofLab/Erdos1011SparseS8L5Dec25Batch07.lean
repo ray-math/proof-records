@@ -1,0 +1,17 @@
+import ProofLab.Erdos1011SparseS8L5KeyR125J37T3
+import ProofLab.Erdos1011SparseS8L5KeyR125J101T2
+import ProofLab.Erdos1011SparseS8L5KeyR125J101T3
+import ProofLab.Erdos1011SparseS8L5KeyR127J101T4
+import ProofLab.Erdos1011SparseS8L5KeyR63J37T5
+import ProofLab.Erdos1011SparseS8L5KeyR127J37T2
+import ProofLab.Erdos1011SparseS8L5KeyR125J37T2
+import ProofLab.Erdos1011SparseS8L5KeyR63J37T4
+
+#print axioms erdos1011_lp_s8l5_R125J37t3_infeasible
+#print axioms erdos1011_lp_s8l5_R125J101t2_infeasible
+#print axioms erdos1011_lp_s8l5_R125J101t3_infeasible
+#print axioms erdos1011_lp_s8l5_R127J101t4_infeasible
+#print axioms erdos1011_lp_s8l5_R63J37t5_infeasible
+#print axioms erdos1011_lp_s8l5_R127J37t2_infeasible
+#print axioms erdos1011_lp_s8l5_R125J37t2_infeasible
+#print axioms erdos1011_lp_s8l5_R63J37t4_infeasible

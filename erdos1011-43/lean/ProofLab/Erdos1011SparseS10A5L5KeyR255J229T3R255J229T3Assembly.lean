@@ -1,0 +1,9 @@
+import ProofLab.Erdos1011SparseS10A5L5KeyR255J229T3R255J229T3Tree4
+
+theorem erdos1011_lp_s10a5l5_R255J229t3_infeasible (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 73 21 0 255 229 3, r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 73 21 0 255 229 3, ∀ p ∈ r.coeffs, p.1 < 4096) : False :=
+  erdos1011_lp_s10a5l5_R255J229t3_node32 x hrows hbounds hidx
+
+#print axioms erdos1011_lp_s10a5l5_R255J229t3_infeasible

@@ -1,0 +1,3 @@
+import ProofLab.Erdos1011SparseS8L5KeyR127J101T3
+
+#print axioms erdos1011_lp_s8l5_R127J101t3_infeasible

@@ -1,0 +1,49 @@
+{
+  "package_root": "lean/",
+  "verification_completed_kst": "2026-12-26T16:16:11+09:00",
+  "configuration_frozen_kst": "2026-12-26T13:19:28.130200+09:00",
+  "system": "macOS 27.2.1, Apple Silicon (arm64)",
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "mathlib_revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "lake_configuration": "allowNonModules = true",
+  "lean_num_threads": 4,
+  "frozen_sha256_relative_to_lean": {
+    "lakefile.toml": "1450aae039b67cfc4b298455f501463b263b59b3eb3014313e4c0207009f1e75",
+    "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "lake-manifest.json": "7a7577db6b7ff0b5704e009e04fe0e699b4e20a1eafefd78c5372191905a8dee",
+    "source-manifest.json": "2e4c9969a2bd97d60000bbd05ba160fd22d7ab8ea5965ba6e7e5a06c45af100e",
+    "check_proof_sources.py": "11620b541451b745bc1c234a8c3f3e290282d8ea4b88f7dd66ba379bb19e8e0f",
+    "../Verify.lean": "f0c9f0df09dda42338ce96ce515b9911fedeb4d197c40965f2dee7b26644b249"
+  },
+  "notes": "Local incremental/cached build. The final Verify command used the byte-identical Verify.lean at its local draft path, represented above by the repository-relative command. Output files are verbatim. No independent clean-checkout reproduction or peer review is asserted.",
+  "runs": [
+    {
+      "command": "lake --log-level=error build +ProofLab.Erdos1011Exact43",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 909.1,
+      "output_file": "final-target.log",
+      "sha256": "4ea735571c99a4d1373c49c9d35b6596207dd5a2912c70292adc499ec328fc02"
+    },
+    {
+      "command": "lake --log-level=error build",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 926.7,
+      "output_file": "final-default.log",
+      "sha256": "1b5077af3b21bd4e3b3df95156baa6df7a2858b0ce6653f1cf92308fc40c1342"
+    },
+    {
+      "command": "python3 check_proof_sources.py",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 13.3,
+      "output_file": "final-source.log",
+      "sha256": "cff1e807d20d3e57cf49ca13194670e20177c7fe248cd162580b3f04c3eee3a8"
+    },
+    {
+      "command": "lake env lean ../Verify.lean",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 3.5,
+      "output_file": "final-verify.log",
+      "sha256": "b83f8cc39fbcea842519d5daf7b85ecdd41e71d788d34cddeeabeeb65cc27a14"
+    }
+  ]
+}
