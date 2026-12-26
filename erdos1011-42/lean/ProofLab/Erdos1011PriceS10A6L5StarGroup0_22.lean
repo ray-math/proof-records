@@ -1,0 +1,31 @@
+import ProofLab.Erdos1011PriceS10A6L5StarRange462
+import ProofLab.Erdos1011PriceS10A6L5StarRange463
+import ProofLab.Erdos1011PriceS10A6L5StarRange465
+import ProofLab.Erdos1011PriceS10A6L5StarRange467
+import ProofLab.Erdos1011PriceS10A6L5StarRange469
+import ProofLab.Erdos1011PriceS10A6L5StarRange470
+
+theorem erdos1011PriceS10A6L5StarGroup0_22 {R J : Nat}
+    (hR : 462 ≤ R ∧ R < 471) (hJ : J ∈ erdos1011CapUniverse 10 5 6)
+    (hsub : J &&& R = J) :
+    ∃ a b bound : Nat, a < 11 ∧ b < 21 ∧
+      erdos1011Row (erdos1011CapUniverse 10 5 6) R J a b ≤ bound ∧
+      (bound ≤ erdos1011PriceS10A6L5StarLimit R ∨ (R,J) ∈ erdos1011PriceS10A6L5StarBad) := by
+  by_cases h : R < 463
+  · exact erdos1011PriceS10A6L5StarRange462 (by omega) hJ hsub
+  ·
+    by_cases h : R < 465
+    · exact erdos1011PriceS10A6L5StarRange463 (by omega) hJ hsub
+    ·
+      by_cases h : R < 467
+      · exact erdos1011PriceS10A6L5StarRange465 (by omega) hJ hsub
+      ·
+        by_cases h : R < 469
+        · exact erdos1011PriceS10A6L5StarRange467 (by omega) hJ hsub
+        ·
+          by_cases h : R < 470
+          · exact erdos1011PriceS10A6L5StarRange469 (by omega) hJ hsub
+          ·
+            exact erdos1011PriceS10A6L5StarRange470 (by omega) hJ hsub
+
+#print axioms erdos1011PriceS10A6L5StarGroup0_22

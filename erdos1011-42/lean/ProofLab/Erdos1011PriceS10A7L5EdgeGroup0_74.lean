@@ -1,0 +1,31 @@
+import ProofLab.Erdos1011PriceS10A7L5EdgeRange994
+import ProofLab.Erdos1011PriceS10A7L5EdgeRange995
+import ProofLab.Erdos1011PriceS10A7L5EdgeRange996
+import ProofLab.Erdos1011PriceS10A7L5EdgeRange997
+import ProofLab.Erdos1011PriceS10A7L5EdgeRange998
+import ProofLab.Erdos1011PriceS10A7L5EdgeRange999
+
+theorem erdos1011PriceS10A7L5EdgeGroup0_74 {R J : Nat}
+    (hR : 994 ≤ R ∧ R < 1000) (hJ : J ∈ erdos1011CapUniverse 10 5 7)
+    (hsub : J &&& R = J) :
+    ∃ a b bound : Nat, a < 11 ∧ b < 21 ∧
+      erdos1011Row (erdos1011CapUniverse 10 5 7) R J a b ≤ bound ∧
+      (bound ≤ erdos1011PriceS10A7L5EdgeLimit R ∨ (R,J) ∈ erdos1011PriceS10A7L5EdgeBad) := by
+  by_cases h : R < 995
+  · exact erdos1011PriceS10A7L5EdgeRange994 (by omega) hJ hsub
+  ·
+    by_cases h : R < 996
+    · exact erdos1011PriceS10A7L5EdgeRange995 (by omega) hJ hsub
+    ·
+      by_cases h : R < 997
+      · exact erdos1011PriceS10A7L5EdgeRange996 (by omega) hJ hsub
+      ·
+        by_cases h : R < 998
+        · exact erdos1011PriceS10A7L5EdgeRange997 (by omega) hJ hsub
+        ·
+          by_cases h : R < 999
+          · exact erdos1011PriceS10A7L5EdgeRange998 (by omega) hJ hsub
+          ·
+            exact erdos1011PriceS10A7L5EdgeRange999 (by omega) hJ hsub
+
+#print axioms erdos1011PriceS10A7L5EdgeGroup0_74

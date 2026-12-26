@@ -1,0 +1,16 @@
+import ProofLab.Erdos1011PriceS10A4L5Range986J0
+import ProofLab.Erdos1011PriceS10A4L5Range986J1
+
+theorem erdos1011PriceS10A4L5Range986 {R J : Nat}
+    (hR : 986 ≤ R ∧ R < 987) (hJ : J ∈ erdos1011CapUniverse 10 5 4)
+    (hsub : J &&& R = J) :
+    ∃ a b bound : Nat, a < 11 ∧ b < 21 ∧
+      erdos1011Row (erdos1011CapUniverse 10 5 4) R J a b ≤ bound ∧
+      (bound ≤ erdos1011PriceS10A4L5Limit R ∨ (R,J) ∈ erdos1011PriceS10A4L5Bad) := by
+  have hjlt : J < 1024 := (erdos1011_mem_capUniverse hJ).1
+  by_cases hj : J < 912
+  · exact erdos1011PriceS10A4L5Range986J0 hR hJ (by omega) hsub
+  ·
+    exact erdos1011PriceS10A4L5Range986J1 hR hJ (by omega) hsub
+
+#print axioms erdos1011PriceS10A4L5Range986

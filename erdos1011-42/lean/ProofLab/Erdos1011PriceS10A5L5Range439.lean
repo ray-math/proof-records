@@ -1,0 +1,87 @@
+import ProofLab.Erdos1011PriceS10A5L5Base
+
+def erdos1011PriceS10A5L5Range439Domain : List Nat := (erdos1011CapUniverse 10 5 5).filter (fun J => decide (0 ≤ J ∧ J < 1024))
+def erdos1011PriceS10A5L5Range439Table : List Erdos1011PriceWitness := [
+  ⟨439, 1, 6, 6, 52⟩,
+  ⟨439, 2, 6, 6, 52⟩,
+  ⟨439, 4, 6, 4, 52⟩,
+  ⟨439, 5, 6, 6, 84⟩,
+  ⟨439, 16, 6, 4, 52⟩,
+  ⟨439, 18, 6, 6, 84⟩,
+  ⟨439, 20, 6, 6, 84⟩,
+  ⟨439, 32, 6, 6, 52⟩,
+  ⟨439, 33, 6, 8, 84⟩,
+  ⟨439, 34, 6, 8, 84⟩,
+  ⟨439, 36, 6, 6, 84⟩,
+  ⟨439, 37, 6, 8, 106⟩,
+  ⟨439, 48, 6, 6, 84⟩,
+  ⟨439, 50, 6, 8, 106⟩,
+  ⟨439, 52, 6, 8, 106⟩,
+  ⟨439, 128, 6, 6, 52⟩,
+  ⟨439, 129, 6, 8, 84⟩,
+  ⟨439, 130, 6, 8, 84⟩,
+  ⟨439, 132, 6, 6, 84⟩,
+  ⟨439, 133, 6, 8, 106⟩,
+  ⟨439, 144, 6, 6, 84⟩,
+  ⟨439, 146, 6, 8, 106⟩,
+  ⟨439, 148, 6, 8, 106⟩,
+  ⟨439, 160, 6, 8, 84⟩,
+  ⟨439, 161, 4, 10, 104⟩,
+  ⟨439, 162, 4, 10, 104⟩,
+  ⟨439, 164, 6, 8, 106⟩,
+  ⟨439, 165, 4, 10, 112⟩,
+  ⟨439, 176, 6, 8, 106⟩,
+  ⟨439, 178, 4, 10, 112⟩,
+  ⟨439, 180, 5, 10, 118⟩,
+  ⟨439, 256, 6, 6, 52⟩,
+  ⟨439, 257, 6, 8, 84⟩,
+  ⟨439, 258, 6, 8, 84⟩,
+  ⟨439, 260, 6, 6, 84⟩,
+  ⟨439, 261, 6, 8, 106⟩,
+  ⟨439, 272, 6, 6, 84⟩,
+  ⟨439, 274, 6, 8, 106⟩,
+  ⟨439, 276, 6, 8, 106⟩,
+  ⟨439, 288, 6, 8, 84⟩,
+  ⟨439, 289, 4, 10, 104⟩,
+  ⟨439, 290, 4, 10, 104⟩,
+  ⟨439, 292, 6, 8, 106⟩,
+  ⟨439, 293, 4, 10, 112⟩,
+  ⟨439, 304, 6, 8, 106⟩,
+  ⟨439, 306, 4, 10, 112⟩,
+  ⟨439, 308, 5, 10, 118⟩,
+  ⟨439, 384, 6, 8, 84⟩,
+  ⟨439, 385, 4, 10, 104⟩,
+  ⟨439, 386, 4, 10, 104⟩,
+  ⟨439, 388, 6, 8, 106⟩,
+  ⟨439, 389, 4, 10, 112⟩,
+  ⟨439, 400, 6, 8, 106⟩,
+  ⟨439, 402, 4, 10, 112⟩,
+  ⟨439, 404, 5, 10, 118⟩,
+  ⟨439, 416, 4, 10, 102⟩,
+  ⟨439, 417, 4, 10, 102⟩,
+  ⟨439, 418, 4, 10, 102⟩,
+  ⟨439, 420, 4, 10, 110⟩,
+  ⟨439, 421, 4, 10, 102⟩,
+  ⟨439, 432, 4, 10, 110⟩,
+  ⟨439, 434, 4, 10, 102⟩,
+  ⟨439, 436, 4, 10, 110⟩]
+
+theorem erdos1011PriceS10A5L5Range439Keys : erdos1011PriceS10A5L5Range439Table.map (fun w => (w.R,w.J)) =
+    erdos1011PriceDomainRange erdos1011PriceS10A5L5Range439Domain 439 1 := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 600000 in
+theorem erdos1011PriceS10A5L5Range439Check : erdos1011PriceCheckWitnesses (erdos1011CapUniverse 10 5 5) erdos1011PriceS10A5L5Limit erdos1011PriceS10A5L5Bad erdos1011PriceS10A5L5Range439Table = true := by
+  decide +kernel
+
+theorem erdos1011PriceS10A5L5Range439 {R J : Nat}
+    (hR : 439 ≤ R ∧ R < 440) (hJ : J ∈ erdos1011CapUniverse 10 5 5)
+    (hsub : J &&& R = J) :
+    ∃ a b bound : Nat, a < 11 ∧ b < 21 ∧
+      erdos1011Row (erdos1011CapUniverse 10 5 5) R J a b ≤ bound ∧
+      (bound ≤ erdos1011PriceS10A5L5Limit R ∨ (R,J) ∈ erdos1011PriceS10A5L5Bad) := by
+  have hJrange : 0 ≤ J ∧ J < 1024 := ⟨Nat.zero_le _,(erdos1011_mem_capUniverse hJ).1⟩
+  have hJdom : J ∈ erdos1011PriceS10A5L5Range439Domain := List.mem_filter.mpr ⟨hJ,by simpa only [decide_eq_true_eq] using hJrange⟩
+  exact erdos1011_price_witness_of_domain_range erdos1011PriceS10A5L5Range439Keys erdos1011PriceS10A5L5Range439Check hR hJdom hsub
+
+#print axioms erdos1011PriceS10A5L5Range439

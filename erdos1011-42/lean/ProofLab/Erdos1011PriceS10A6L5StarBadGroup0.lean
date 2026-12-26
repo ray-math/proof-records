@@ -1,0 +1,29 @@
+import ProofLab.Erdos1011PriceS10A6L5StarReps
+import ProofLab.Erdos1011OrbitS10A6L5StarR63J37P0
+import ProofLab.Erdos1011OrbitS10A6L5StarR63J37P1
+import ProofLab.Erdos1011OrbitS10A6L5StarR127J37P0
+import ProofLab.Erdos1011OrbitS10A6L5StarR127J37P1
+import ProofLab.Erdos1011OrbitS10A6L5StarR127J37P2
+import ProofLab.Erdos1011OrbitS10A6L5StarR127J37P3
+import ProofLab.Erdos1011OrbitS10A6L5StarR127J37P4
+import ProofLab.Erdos1011OrbitS10A6L5StarR127J97P0
+
+def erdos1011PriceS10A6L5StarBadGroup0Members : List (Nat × Nat) := erdos1011OrbitS10A6L5StarR63J37P0Members ++ (erdos1011OrbitS10A6L5StarR63J37P1Members ++ (erdos1011OrbitS10A6L5StarR127J37P0Members ++ (erdos1011OrbitS10A6L5StarR127J37P1Members ++ (erdos1011OrbitS10A6L5StarR127J37P2Members ++ (erdos1011OrbitS10A6L5StarR127J37P3Members ++ (erdos1011OrbitS10A6L5StarR127J37P4Members ++ (erdos1011OrbitS10A6L5StarR127J97P0Members)))))))
+
+theorem erdos1011PriceS10A6L5StarBadGroup0Witness (p : Nat × Nat) (h : p ∈ erdos1011PriceS10A6L5StarBadGroup0Members) :
+    ∃ q : Nat × Nat, q ∈ erdos1011PriceS10A6L5StarReps ∧ ∃ π : Equiv.Perm (Fin 10),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 10) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 10) ∧
+      erdos1011RelabelMask 10 π p.1 = q.1 ∧ erdos1011RelabelMask 10 π p.2 = q.2 := by
+  simp only [erdos1011PriceS10A6L5StarBadGroup0Members,List.mem_append] at h
+  rcases h with h | h | h | h | h | h | h | h
+  · exact ⟨(63,37),by decide,erdos1011OrbitS10A6L5StarR63J37P0Witness p h⟩
+  · exact ⟨(63,37),by decide,erdos1011OrbitS10A6L5StarR63J37P1Witness p h⟩
+  · exact ⟨(127,37),by decide,erdos1011OrbitS10A6L5StarR127J37P0Witness p h⟩
+  · exact ⟨(127,37),by decide,erdos1011OrbitS10A6L5StarR127J37P1Witness p h⟩
+  · exact ⟨(127,37),by decide,erdos1011OrbitS10A6L5StarR127J37P2Witness p h⟩
+  · exact ⟨(127,37),by decide,erdos1011OrbitS10A6L5StarR127J37P3Witness p h⟩
+  · exact ⟨(127,37),by decide,erdos1011OrbitS10A6L5StarR127J37P4Witness p h⟩
+  · exact ⟨(127,97),by decide,erdos1011OrbitS10A6L5StarR127J97P0Witness p h⟩
+
+#print axioms erdos1011PriceS10A6L5StarBadGroup0Witness

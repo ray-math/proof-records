@@ -1,0 +1,45 @@
+import ProofLab.Erdos1011PricingLPSparse
+set_option maxRecDepth 65536 in
+def erdos1011LP_s10a5l5_R127J101t2_sparse13_chunk0 : List Erdos1011Row :=
+  [⟨[(2, (1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(2, (1 : Int)), (3, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(13, (1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(24, (1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(36, (1 : Int)), (46, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(45, (1 : Int)), (150, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(16, (1 : Int)), (182, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(2, (1 : Int)), (201, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(16, (1 : Int)), (214, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(27, (1 : Int)), (265, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(7, (1 : Int)), (297, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(57, (1 : Int)), (325, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(57, (1 : Int)), (328, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(27, (1 : Int)), (329, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(57, (1 : Int)), (329, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(67, (1 : Int)), (329, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(28, (1 : Int)), (393, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(8, (1 : Int)), (425, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(58, (1 : Int)), (453, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(68, (1 : Int)), (456, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(28, (1 : Int)), (457, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(68, (1 : Int)), (457, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(18, (1 : Int)), (486, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(28, (1 : Int)), (489, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(37, (1 : Int)), (492, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(48, (1 : Int)), (500, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(57, (1 : Int)), (517, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(57, (1 : Int)), (520, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(27, (1 : Int)), (521, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(58, (1 : Int)), (521, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(57, (1 : Int)), (534, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(8, (1 : Int)), (549, (-1 : Int))], none, some (0 : Int)⟩]
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 600000 in
+theorem erdos1011LP_s10a5l5_R127J101t2_sparse13_chunk0_eq : erdos1011LP_s10a5l5_R127J101t2_sparse13_chunk0 = erdos1011LPSelectRows (erdos1011LPRows 10 5 5 73 21 0 127 101 2) [0, 8, 36, 64, 86, 192, 222, 243, 274, 335, 390, 439, 453, 462, 464, 465, 574, 629, 678, 693, 701, 704, 771, 782, 785, 804, 828, 842, 851, 854, 900, 921] := by
+  decide +kernel
+
+theorem erdos1011LP_s10a5l5_R127J101t2_sparse13_chunk0_subset (r : Erdos1011Row) (hr : r ∈ erdos1011LP_s10a5l5_R127J101t2_sparse13_chunk0) :
+    r ∈ erdos1011LPRows 10 5 5 73 21 0 127 101 2 := by
+  rw [erdos1011LP_s10a5l5_R127J101t2_sparse13_chunk0_eq] at hr
+  exact erdos1011_lp_selectRows_mem _ _ hr

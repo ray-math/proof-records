@@ -1,0 +1,208 @@
+import ProofLab.Erdos1011ConcreteRelabel
+
+/- Literal orbit members; concrete proof witnesses checked by Lean. -/
+
+def erdos1011OrbitS8L5R109J37P2Perm0 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![2,1,0,4,3,7,5,6] ![2,1,0,4,3,6,7,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness0 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 213 = 109 ∧
+      erdos1011RelabelMask 8 π 69 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm0, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm1 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![3,4,0,1,2,7,5,6] ![2,3,4,0,1,6,7,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness1 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 213 = 109 ∧
+      erdos1011RelabelMask 8 π 84 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm1, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm2 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![2,1,0,4,3,7,6,5] ![2,1,0,4,3,7,6,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness2 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 213 = 109 ∧
+      erdos1011RelabelMask 8 π 133 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm2, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm3 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![3,4,0,1,2,7,6,5] ![2,3,4,0,1,7,6,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness3 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 213 = 109 ∧
+      erdos1011RelabelMask 8 π 148 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm3, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm4 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![1,2,3,4,0,7,5,6] ![4,0,1,2,3,6,7,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness4 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 214 = 109 ∧
+      erdos1011RelabelMask 8 π 82 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm4, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm5 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![4,3,2,1,0,7,5,6] ![4,3,2,1,0,6,7,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness5 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 214 = 109 ∧
+      erdos1011RelabelMask 8 π 84 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm5, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm6 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![1,2,3,4,0,7,6,5] ![4,0,1,2,3,7,6,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness6 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 214 = 109 ∧
+      erdos1011RelabelMask 8 π 146 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm6, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm7 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![4,3,2,1,0,7,6,5] ![4,3,2,1,0,7,6,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness7 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 214 = 109 ∧
+      erdos1011RelabelMask 8 π 148 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm7, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm8 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![4,0,1,2,3,7,5,6] ![1,2,3,4,0,6,7,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness8 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 218 = 109 ∧
+      erdos1011RelabelMask 8 π 74 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm8, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm9 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![1,0,4,3,2,7,5,6] ![1,0,4,3,2,6,7,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness9 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 218 = 109 ∧
+      erdos1011RelabelMask 8 π 82 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm9, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm10 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![4,0,1,2,3,7,6,5] ![1,2,3,4,0,7,6,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness10 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 218 = 109 ∧
+      erdos1011RelabelMask 8 π 138 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm10, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Perm11 : Equiv.Perm (Fin 8) :=
+  erdos1011ExplicitPerm ![1,0,4,3,2,7,6,5] ![1,0,4,3,2,7,6,5] (by decide) (by decide)
+
+theorem erdos1011OrbitS8L5R109J37P2Witness11 : ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π 218 = 109 ∧
+      erdos1011RelabelMask 8 π 146 = 37 := by
+  refine ⟨erdos1011OrbitS8L5R109J37P2Perm11, by decide, by decide, ?_, ?_⟩
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+  · apply erdos1011_relabel_eq_of_bits _ (by decide)
+    decide
+
+def erdos1011OrbitS8L5R109J37P2Members : List (Nat × Nat) := [(213, 69), (213, 84), (213, 133), (213, 148), (214, 82), (214, 84), (214, 146), (214, 148), (218, 74), (218, 82), (218, 138), (218, 146)]
+
+theorem erdos1011OrbitS8L5R109J37P2Witness (p : Nat × Nat) (h : p ∈ erdos1011OrbitS8L5R109J37P2Members) :
+    ∃ π : Equiv.Perm (Fin 8),
+      Erdos1011CyclePullback π (by decide : 5 ≤ 8) ∧
+      Erdos1011CyclePullback π.symm (by decide : 5 ≤ 8) ∧
+      erdos1011RelabelMask 8 π p.1 = 109 ∧
+      erdos1011RelabelMask 8 π p.2 = 37 := by
+  simp only [erdos1011OrbitS8L5R109J37P2Members, List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with h | h | h | h | h | h | h | h | h | h | h | h
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness0
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness1
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness2
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness3
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness4
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness5
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness6
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness7
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness8
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness9
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness10
+  · subst p
+    exact erdos1011OrbitS8L5R109J37P2Witness11
+
+#print axioms erdos1011OrbitS8L5R109J37P2Witness

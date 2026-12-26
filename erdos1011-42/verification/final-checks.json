@@ -1,0 +1,59 @@
+{
+  "package_root": "lean/",
+  "verification_completed_kst": "2026-12-26T17:04:38+09:00",
+  "configuration_frozen_kst": "2026-12-26T16:33:52.295332+09:00",
+  "system": "macOS 27.2.1, Apple Silicon (arm64)",
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "mathlib_revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "lake_configuration": "allowNonModules = true",
+  "lean_num_threads": 4,
+  "shared_source_records_with_n43": 12222,
+  "prior_public_cache_evidence": "https://github.com/ray-math/proof-records/blob/ba2ed6ab487bb9f8cbadfef1fd8754ea97de8ad3/erdos1011-43/verification/final-checks.json",
+  "frozen_sha256_relative_to_lean": {
+    "lakefile.toml": "1450aae039b67cfc4b298455f501463b263b59b3eb3014313e4c0207009f1e75",
+    "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "lake-manifest.json": "7a7577db6b7ff0b5704e009e04fe0e699b4e20a1eafefd78c5372191905a8dee",
+    "source-manifest.json": "def98c764c4a7b54758a1dd09263814ea69929c087b96de0abea7ee02602a8ac",
+    "check_proof_sources.py": "11620b541451b745bc1c234a8c3f3e290282d8ea4b88f7dd66ba379bb19e8e0f",
+    "ProofLab.lean": "ba43a050c937b92d68b0b3627b34beff508acd0e2367453c27e3d75ec4542e0b",
+    "../Verify.lean": "89f58e077e4e9ca042cde79f9d8c11917cbb1fedb8bb9adf8234f837e8e30231"
+  },
+  "notes": "Local incremental/cached build using a distinct copy of verified order-43 cache. The order-42 target itself was built and its numeric theorem and axioms checked. The final Verify command used the byte-identical Verify.lean at its local draft path, represented above by the repository-relative command. Output files are verbatim. No independent clean-checkout reproduction or peer review is asserted.",
+  "runs": [
+    {
+      "command": "lake --log-level=error build +ProofLab.Erdos1011PriceS8L7Range183",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 7.6,
+      "output_file": "pilot.log",
+      "sha256": "ce85ecfba5a26f9e556cfb6b55e39b3762a1db6dd0256c95bd4bae03580da5e4"
+    },
+    {
+      "command": "lake --log-level=error build +ProofLab.Erdos1011Exact42",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 906.8,
+      "output_file": "final-target.log",
+      "sha256": "aba2f9d8cb5ee78cb97b9ebdd9e51bff0a08626c6300cf406512deac085235ec"
+    },
+    {
+      "command": "lake --log-level=error build",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 916.1,
+      "output_file": "final-default.log",
+      "sha256": "57957211ac69d015db12cc97f71cfa1aefaa49ac6bba7a025f226bd7a210b26b"
+    },
+    {
+      "command": "python3 check_proof_sources.py",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 13.0,
+      "output_file": "final-source.log",
+      "sha256": "cff1e807d20d3e57cf49ca13194670e20177c7fe248cd162580b3f04c3eee3a8"
+    },
+    {
+      "command": "lake env lean ../Verify.lean",
+      "actual_exit_code": 0,
+      "elapsed_seconds": 3.2,
+      "output_file": "final-verify.log",
+      "sha256": "63c5a0b917afc6f787f68c4bcb3a7b953232971648fec0a4cfd72d0aec424618"
+    }
+  ]
+}

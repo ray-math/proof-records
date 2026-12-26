@@ -1,0 +1,45 @@
+import ProofLab.Erdos1011PricingLPSparse
+
+/- Semantic subset: 35/1220 literal base rows. -/
+
+set_option maxRecDepth 65536 in
+def erdos1011LP_s9a4l7_R245J149t2_sparse0 : List Erdos1011Row :=
+  [⟨[(2, (1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(5, (1 : Int)), (6, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(24, (1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(27, (1 : Int)), (37, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(25, (1 : Int)), (26, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(35, (1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(46, (1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(57, (1 : Int)), (67, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(15, (1 : Int)), (142, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(35, (1 : Int)), (142, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(16, (1 : Int)), (174, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(36, (1 : Int)), (174, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(47, (1 : Int)), (249, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(48, (1 : Int)), (377, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(15, (1 : Int)), (390, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(58, (1 : Int)), (390, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(58, (1 : Int)), (396, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(18, (1 : Int)), (398, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(38, (1 : Int)), (398, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(68, (1 : Int)), (422, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(36, (1 : Int)), (428, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(68, (1 : Int)), (428, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(13, (1 : Int)), (430, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(16, (1 : Int)), (430, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(18, (1 : Int)), (430, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(28, (1 : Int)), (489, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(3, (1 : Int)), (493, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(17, (1 : Int)), (494, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(8, (1 : Int)), (501, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(14, (1 : Int)), (502, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(78, (1 : Int)), (504, (-1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(142, (2 : Int)), (174, (2 : Int)), (249, (2 : Int)), (377, (2 : Int)), (390, (2 : Int)), (396, (2 : Int)), (398, (4 : Int)), (422, (2 : Int)), (428, (2 : Int)), (430, (4 : Int)), (489, (2 : Int)), (493, (2 : Int)), (494, (2 : Int)), (501, (2 : Int)), (502, (2 : Int)), (504, (2 : Int)), (2, (-2 : Int)), (3, (-2 : Int)), (4, (-2 : Int)), (5, (-2 : Int)), (6, (-2 : Int)), (7, (-2 : Int)), (8, (-2 : Int)), (13, (-2 : Int)), (14, (-2 : Int)), (15, (-2 : Int)), (16, (-2 : Int)), (17, (-2 : Int)), (18, (-2 : Int)), (24, (-2 : Int)), (25, (-2 : Int)), (26, (-2 : Int)), (27, (-2 : Int)), (28, (-2 : Int)), (35, (-2 : Int)), (36, (-2 : Int)), (37, (-2 : Int)), (38, (-2 : Int)), (46, (-2 : Int)), (47, (-2 : Int)), (48, (-2 : Int)), (57, (-2 : Int)), (58, (-2 : Int)), (67, (-2 : Int)), (68, (-2 : Int)), (78, (-2 : Int))], none, some (-12 : Int)⟩,
+    ⟨[(249, (2 : Int)), (377, (2 : Int)), (398, (2 : Int)), (430, (2 : Int)), (489, (2 : Int)), (493, (2 : Int)), (494, (2 : Int)), (501, (2 : Int)), (502, (2 : Int)), (504, (2 : Int)), (2, (-2 : Int)), (3, (-2 : Int)), (4, (-2 : Int)), (5, (-2 : Int)), (6, (-2 : Int)), (7, (-2 : Int)), (8, (-2 : Int)), (13, (-2 : Int)), (14, (-2 : Int)), (15, (-2 : Int)), (16, (-2 : Int)), (17, (-2 : Int)), (18, (-2 : Int)), (24, (-2 : Int)), (25, (-2 : Int)), (26, (-2 : Int)), (27, (-2 : Int)), (28, (-2 : Int)), (35, (-2 : Int)), (36, (-2 : Int)), (37, (-2 : Int)), (38, (-2 : Int)), (46, (-2 : Int)), (47, (-2 : Int)), (48, (-2 : Int)), (57, (-2 : Int)), (58, (-2 : Int)), (67, (-2 : Int)), (68, (-2 : Int)), (78, (-2 : Int))], none, some (-12 : Int)⟩,
+    ⟨[(4, (1 : Int))], none, some (0 : Int)⟩,
+    ⟨[(7, (1 : Int))], none, some (0 : Int)⟩]
+
+set_option maxRecDepth 65536 in
+theorem erdos1011LP_s9a4l7_R245J149t2_sparse0_eq : erdos1011LP_s9a4l7_R245J149t2_sparse0 = erdos1011LPSelectRows (erdos1011LPRows 9 7 4 57 17 0 245 149 2) [0, 22, 49, 52, 58, 64, 74, 80, 132, 133, 143, 144, 196, 316, 324, 326, 341, 352, 354, 361, 367, 369, 371, 372, 373, 414, 421, 429, 441, 446, 458, 613, 655, 755, 756] := by
+  decide +kernel

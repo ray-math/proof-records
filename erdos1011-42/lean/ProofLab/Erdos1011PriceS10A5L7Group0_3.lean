@@ -1,0 +1,31 @@
+import ProofLab.Erdos1011PriceS10A5L7Range165
+import ProofLab.Erdos1011PriceS10A5L7Range170
+import ProofLab.Erdos1011PriceS10A5L7Range174
+import ProofLab.Erdos1011PriceS10A5L7Range179
+import ProofLab.Erdos1011PriceS10A5L7Range183
+import ProofLab.Erdos1011PriceS10A5L7Range187
+
+theorem erdos1011PriceS10A5L7Group0_3 {R J : Nat}
+    (hR : 165 ≤ R ∧ R < 190) (hJ : J ∈ erdos1011CapUniverse 10 7 5)
+    (hsub : J &&& R = J) :
+    ∃ a b bound : Nat, a < 11 ∧ b < 21 ∧
+      erdos1011Row (erdos1011CapUniverse 10 7 5) R J a b ≤ bound ∧
+      (bound ≤ erdos1011PriceS10A5L7Limit R ∨ (R,J) ∈ erdos1011PriceS10A5L7Bad) := by
+  by_cases h : R < 170
+  · exact erdos1011PriceS10A5L7Range165 (by omega) hJ hsub
+  ·
+    by_cases h : R < 174
+    · exact erdos1011PriceS10A5L7Range170 (by omega) hJ hsub
+    ·
+      by_cases h : R < 179
+      · exact erdos1011PriceS10A5L7Range174 (by omega) hJ hsub
+      ·
+        by_cases h : R < 183
+        · exact erdos1011PriceS10A5L7Range179 (by omega) hJ hsub
+        ·
+          by_cases h : R < 187
+          · exact erdos1011PriceS10A5L7Range183 (by omega) hJ hsub
+          ·
+            exact erdos1011PriceS10A5L7Range187 (by omega) hJ hsub
+
+#print axioms erdos1011PriceS10A5L7Group0_3

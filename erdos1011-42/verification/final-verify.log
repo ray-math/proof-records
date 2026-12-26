@@ -1,0 +1,3 @@
+erdos1011_exact_42 : IsLeast (Erdos1011.thresholds 5 42) ((42 - 6) ^ 2 / 4 + 6)
+'erdos1011_exact_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'erdos1011_exact_42_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
