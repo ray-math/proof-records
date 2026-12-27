@@ -1,41 +1,39 @@
 # proof-records
 
-Mathematical preprints and verified results on open problems.
+Mathematical preprints and Lean proof records by Hoechang Ray Kim. Earlier reports retain their original bylines.
 
-## Preprints
+## Preprint and companion note
 
-| Paper | Author | Date | Format |
-|---|---|---|---|
-| [Sharp matching bounds for completions of triangle-free graphs](sharp-matching/) | Hoechang Ray Kim | 2026-12-27 | [PDF](sharp-matching/sharp-matching.pdf) · v1 · CC BY-NC 4.0 |
+**[Sharp matching bounds for completions of triangle-free graphs](sharp-matching/README.md)**
 
-[Companion note with proofs](sharp-matching/deletion-counts.md) · A sharp deletion bound for graphs requiring five colors and the interval of optimal deletion counts.
+[Paper · PDF, 17 pages](sharp-matching/sharp-matching.pdf) · [Results, citation and verification scope](sharp-matching/README.md#main-results) · v1 · 27 December 2026
 
-## Formal proof records
+How can edges be added to a triangle-free graph without creating a triangle? If the graph is close to maximizing a score that combines edges and vertex deletions, the paper bounds how many added edges must be discarded to leave a matching.
 
-Each record below includes a report, Lean sources and reproduction instructions.
+**[Two results on deleting vertices from triangle-free graphs](sharp-matching/deletion-counts.md)**
 
-| Problem | Result | Date | Verification level |
-|---|---|---|---|
-| Erdős #1011, r=5 | Max edges of triangle-free 5-chromatic graphs: n=44 → 366, n=45 → 385 | 2026-12-24 | Lean 4 formalization, full build 2,201/2,201 modules, standard axioms only |
-| [Erdős Problem #1011, r=5, n=43](erdos1011-43/) | Max edges for triangle-free graphs with chromatic number ≥5: 347; forcing threshold 348 | 2026-12-26 | Lean 4, 12,223 reachable local targets, final builds and standard-axiom audit passed; local cached verification |
-| [Erdős Problem #1011, r=5, n=42](erdos1011-42/) | Max edges for triangle-free graphs with chromatic number ≥5: 329; forcing threshold 330 | 2026-12-26 | Lean 4, 12,223 reachable local targets, final builds and standard-axiom audit passed; shared cached verification |
+For a triangle-free graph on at least 50 vertices requiring at least five colors, let $D$ count how many edges it falls short of the maximum in this class at the same order. Deleting at most $11+D$ vertices leaves an induced complete bipartite graph, possibly with an empty part. The bound is attained whenever $n\ge\max(50,49+2D)$. The note also shows that for each fixed color requirement $k\ge3$ and all sufficiently large orders, the minimum deletion counts among graphs maximizing the sum of edges and minimum deletions form an integer interval.
 
-## Layout
+The preprint has not undergone external peer review. It makes no priority claim. Page 16 maps results to Lean declarations. The paper and note are available here, with the Lean development kept separately.
 
-- erdos1011-42/ — separately developed Lean kernel proof, mathematical report, exact source package and order-specific verification receipts. Shared cache with the order-43 proof; prior computer-assisted result attributed.
+## Erdős problem #1011 · Lean proof records
 
-- erdos1011-43/ — separately developed Lean kernel proof, mathematical report, exact source package and verification receipts. A prior computer-assisted result is attributed in the report.
+How many edges can a triangle-free graph have if it needs at least five colors? The next edge count forces a triangle in every graph of that order requiring at least five colors.
 
-- `erdos1011-44-45/` — report (`report.md`), Lean sources
-  (`ProofLab/`, `vendor/`), certificate scripts (`scripts/`),
-  `lakefile.toml`, `lean-toolchain`, reproduction README.
+| Vertices | Maximum edges | First count forcing a triangle | Report | Reproduce | Verification record |
+|---:|---:|---:|---|---|---|
+| 42 | 329 | 330 | [26 Dec 2026](erdos1011-42/report.md) | [Instructions](erdos1011-42/report.md#reproduce-the-exact-published-result) | [Build logs and hashes](erdos1011-42/verification/) |
+| 43 | 347 | 348 | [26 Dec 2026](erdos1011-43/report.md) | [Instructions](erdos1011-43/report.md#reproduce-the-exact-published-result) | [Build logs and hashes](erdos1011-43/verification/) |
+| 44 | 366 | 367 | [24 Dec 2026](erdos1011-44-45/report.md) | [Instructions](erdos1011-44-45/README.md#reproduce) | [Axiom records](erdos1011-44-45/axioms.txt) |
+| 45 | 385 | 386 | [24 Dec 2026](erdos1011-44-45/report.md) | [Instructions](erdos1011-44-45/README.md#reproduce) | [Axiom records](erdos1011-44-45/axioms.txt) |
 
-## License
+- **[42](erdos1011-42/README.md) and [43](erdos1011-43/README.md)** each have 12,223 reachable local modules. The local builds used caches and the packages share 12,222 source records. Both record standard axioms only. The reports credit prior computer-assisted work and explain what an independent rebuild would require.
+- **[44 and 45](erdos1011-44-45/README.md)** share a 2,201-module build. The full build on one machine did not retain axiom output. The recorded axiom output comes from a separate cloud run that used placeholders for 1,736 batch modules. The full build and axiom output have yet to be captured together.
 
-The [sharp-matching preprint and accompanying notes](sharp-matching/)
-are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+## Checking the files
 
-Code and reports in the formal proof records are MIT licensed (see `LICENSE`),
-except vendored third-party sources, which keep their original licenses.
-In particular, `erdos1011-44-45/vendor/erdos1011/` (Agrawal's Erdős #1011
-infrastructure) is Apache-2.0; see the `LICENSE` and `NOTICE` files there.
+Run `python3 scripts/check_records.py` from the repository root with Python 3. The [script](scripts/check_records.py) checks local links in this index, the paper's PDF checksum, and the files and logs listed by hash in the [42](erdos1011-42/verification/final-checks.json) and [43](erdos1011-43/verification/final-checks.json) records. For Lean builds and axiom checks, follow the reproduction links above.
+
+## Licenses
+
+The [preprint and accompanying notes](sharp-matching/README.md#citation-and-license) use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Repository code and formal proof reports use the [MIT license](LICENSE). Vendored sources retain their own terms, including the [Apache-2.0 license](erdos1011-44-45/vendor/erdos1011/LICENSE) and [notice](erdos1011-44-45/vendor/erdos1011/NOTICE) for Agrawal's Erdős #1011 infrastructure.
