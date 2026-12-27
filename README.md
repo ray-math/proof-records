@@ -8,6 +8,8 @@ Mathematical preprints and verified results on open problems.
 |---|---|---|---|
 | [Sharp matching bounds for completions of triangle-free graphs](sharp-matching/) | Hoechang Ray Kim | 2026-12-27 | [PDF](sharp-matching/sharp-matching.pdf) · v1 · CC BY-NC 4.0 |
 
+[Companion note with proofs](sharp-matching/deletion-counts.md) · A sharp deletion bound for graphs requiring five colors and the interval of optimal deletion counts.
+
 ## Formal proof records
 
 Each record below includes a report, Lean sources and reproduction instructions.
@@ -30,7 +32,7 @@ Each record below includes a report, Lean sources and reproduction instructions.
 
 ## License
 
-The [sharp-matching preprint and its accompanying note](sharp-matching/)
+The [sharp-matching preprint and accompanying notes](sharp-matching/)
 are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 
 Code and reports in the formal proof records are MIT licensed (see `LICENSE`),
