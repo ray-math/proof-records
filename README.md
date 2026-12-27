@@ -1,9 +1,16 @@
 # proof-records
 
-Verified results on open math problems. Each result lives in its own
-folder with a report, the full Lean formalization sources, and
-reproduction instructions. New results are added as new folders and
-new rows in the table below.
+Mathematical preprints and verified results on open problems.
+
+## Preprints
+
+| Paper | Author | Date | Format |
+|---|---|---|---|
+| [Sharp matching bounds for completions of triangle-free graphs](sharp-matching/) | Hoechang Ray Kim | 2026-12-27 | [PDF](sharp-matching/sharp-matching.pdf) · v1 · CC BY-NC 4.0 |
+
+## Formal proof records
+
+Each record below includes a report, Lean sources and reproduction instructions.
 
 | Problem | Result | Date | Verification level |
 |---|---|---|---|
@@ -23,7 +30,10 @@ new rows in the table below.
 
 ## License
 
-Code and reports in this repository are MIT licensed (see `LICENSE`),
+The [sharp-matching preprint and its accompanying note](sharp-matching/)
+are licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+Code and reports in the formal proof records are MIT licensed (see `LICENSE`),
 except vendored third-party sources, which keep their original licenses.
 In particular, `erdos1011-44-45/vendor/erdos1011/` (Agrawal's Erdős #1011
 infrastructure) is Apache-2.0; see the `LICENSE` and `NOTICE` files there.

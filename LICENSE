@@ -26,3 +26,9 @@ Exception: vendored third-party sources keep their original licenses.
 In particular, `erdos1011-44-45/vendor/erdos1011/` is redistributed under
 the Apache License, Version 2.0; see the LICENSE and NOTICE files in that
 directory. The MIT license above does not apply to those files.
+
+The MIT license above excludes the preprint and accompanying note in
+sharp-matching/. Copyright (c) 2026 Hoechang Ray Kim. Those two files
+are licensed under Creative Commons Attribution-NonCommercial 4.0
+International (CC BY-NC 4.0).
+https://creativecommons.org/licenses/by-nc/4.0/
