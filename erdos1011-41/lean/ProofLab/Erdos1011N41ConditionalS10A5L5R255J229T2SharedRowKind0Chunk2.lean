@@ -1,0 +1,77 @@
+import ProofLab.Erdos1011N41HybridSubsetHelper
+import ProofLab.Erdos1011N41ConditionalS10A5L5R255J229T2Rows
+namespace ProofLab.Erdos1011N41
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row57 : Erdos1011Row := ⟨[(15, (1 : Int)), (19, (1 : Int)), (59, (1 : Int))], none, some (2 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row59 : Erdos1011Row := ⟨[(16, (1 : Int)), (18, (1 : Int)), (68, (1 : Int))], none, some (2 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row60 : Erdos1011Row := ⟨[(16, (1 : Int)), (19, (1 : Int)), (69, (1 : Int))], none, some (2 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row62 : Erdos1011Row := ⟨[(17, (1 : Int)), (19, (1 : Int)), (79, (1 : Int))], none, some (2 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row64 : Erdos1011Row := ⟨[(24, (1 : Int))], none, some (0 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row65 : Erdos1011Row := ⟨[(25, (1 : Int)), (35, (1 : Int))], none, some (1 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row68 : Erdos1011Row := ⟨[(28, (1 : Int)), (38, (1 : Int))], none, some (1 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row69 : Erdos1011Row := ⟨[(29, (1 : Int)), (39, (1 : Int))], none, some (1 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row80 : Erdos1011Row := ⟨[(26, (1 : Int)), (28, (1 : Int)), (68, (1 : Int))], none, some (2 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row85 : Erdos1011Row := ⟨[(35, (1 : Int)), (45, (1 : Int))], none, some (1 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row86 : Erdos1011Row := ⟨[(36, (1 : Int)), (46, (1 : Int))], none, some (1 : Int)⟩
+def n41SharedConditionalS10A5L5R255J229T2Kind0Row87 : Erdos1011Row := ⟨[(37, (1 : Int)), (47, (1 : Int))], none, some (1 : Int)⟩
+set_option maxRecDepth 65536 in
+def n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2 : List Erdos1011Row := [n41SharedConditionalS10A5L5R255J229T2Kind0Row57,n41SharedConditionalS10A5L5R255J229T2Kind0Row59,n41SharedConditionalS10A5L5R255J229T2Kind0Row60,n41SharedConditionalS10A5L5R255J229T2Kind0Row62,n41SharedConditionalS10A5L5R255J229T2Kind0Row64,n41SharedConditionalS10A5L5R255J229T2Kind0Row65,n41SharedConditionalS10A5L5R255J229T2Kind0Row68,n41SharedConditionalS10A5L5R255J229T2Kind0Row69,n41SharedConditionalS10A5L5R255J229T2Kind0Row80,n41SharedConditionalS10A5L5R255J229T2Kind0Row85,n41SharedConditionalS10A5L5R255J229T2Kind0Row86,n41SharedConditionalS10A5L5R255J229T2Kind0Row87]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 600000 in
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_eq : n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2 = erdos1011LPSelectRows (preColourRows 10 5 5 71 21 0 255 229 2) [57, 59, 60, 62, 64, 65, 68, 69, 80, 85, 86, 87] := by
+  decide +kernel
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub : ∀ r ∈ n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2, r ∈ n41ConditionalR255Rows := by
+  intro r hr
+  rw [n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_eq] at hr
+  unfold n41ConditionalR255Rows
+  apply List.mem_append_left
+  apply pre_into_rows
+  exact erdos1011_lp_selectRows_mem _ _ hr
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row57_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row57 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact List.mem_cons_self
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row57_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row59_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row59 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ List.mem_cons_self)
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row59_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row60_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row60 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row60_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row62_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row62 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row62_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row64_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row64 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row64_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row65_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row65 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))))
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row65_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row68_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row68 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))))
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row68_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row69_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row69 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))))))
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row69_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row80_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row80 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))))))
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row80_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row85_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row85 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))))))))
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row85_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row86_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row86 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))))))))
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row86_sub
+theorem n41SharedConditionalS10A5L5R255J229T2Kind0Row87_sub : n41SharedConditionalS10A5L5R255J229T2Kind0Row87 ∈ n41ConditionalR255Rows := by
+  apply n41SharedConditionalS10A5L5R255J229T2Kind0Chunk2_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))))))))))
+#print axioms n41SharedConditionalS10A5L5R255J229T2Kind0Row87_sub
+end ProofLab.Erdos1011N41

@@ -1,0 +1,27 @@
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk0
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk1
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk2
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk3
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk4
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk5
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk6
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk7
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk8
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk9
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk10
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk11
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk12
+import ProofLab.Erdos1011S8EqN41l7r255j149t1RowsChunk13
+
+namespace ProofLab.Erdos1011N41
+
+/- 자동 생성 (s8eq_leaf_emit.py): n41_l7_R255J149T1 리터럴 행이 Lean 행 생성식과 같음 (타입당 decide 1회). -/
+
+def erdos1011S8EqN41l7r255j149t1Rows : List Erdos1011Row := erdos1011S8EqN41l7r255j149t1RowsChunk0 ++ erdos1011S8EqN41l7r255j149t1RowsChunk1 ++ erdos1011S8EqN41l7r255j149t1RowsChunk2 ++ erdos1011S8EqN41l7r255j149t1RowsChunk3 ++ erdos1011S8EqN41l7r255j149t1RowsChunk4 ++ erdos1011S8EqN41l7r255j149t1RowsChunk5 ++ erdos1011S8EqN41l7r255j149t1RowsChunk6 ++ erdos1011S8EqN41l7r255j149t1RowsChunk7 ++ erdos1011S8EqN41l7r255j149t1RowsChunk8 ++ erdos1011S8EqN41l7r255j149t1RowsChunk9 ++ erdos1011S8EqN41l7r255j149t1RowsChunk10 ++ erdos1011S8EqN41l7r255j149t1RowsChunk11 ++ erdos1011S8EqN41l7r255j149t1RowsChunk12 ++ erdos1011S8EqN41l7r255j149t1RowsChunk13
+
+set_option maxRecDepth 65536 in
+theorem erdos1011S8EqN41l7r255j149t1Rows_eq :
+    erdos1011S8EqN41l7r255j149t1Rows = erdos1011S8EqRows 7 4 39 13 255 149 1 29 2 := by
+  decide +kernel
+
+end ProofLab.Erdos1011N41

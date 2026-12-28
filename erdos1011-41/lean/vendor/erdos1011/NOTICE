@@ -1,0 +1,30 @@
+Erdős problem 1011, five colours and orders at least 47
+
+The following sources are redistributed under the Apache License, Version 2.0.
+The full license is included in LICENSE. The local Proof/ and Vendor/ paths
+below are relative to results/erdos-1011-five-colour/lean/.
+
+Kenta Kitamura, erdos-1011-lean
+https://github.com/KitaKen1/erdos-1011-lean
+Source revision c1a089df40579aa3cb1dc3f22c588834691d7176.
+Vendor/R5Kernel adapts the modules of lean-r5/R5Kernel needed for this
+proof. The port introduces Lean module headers and visibility declarations,
+adapts lemmas to Lean 4.37.0-rc1 and its Mathlib, and retains the parts used
+here. Vendor/Erdos1011R5KernelLean4Web.lean re-exports the selected modules.
+The original project proves the threshold from order 80. Its extremal
+reduction and support lemmas are used in this extension.
+
+The Formal Conjectures Authors, Formal Conjectures
+https://github.com/google-deepmind/formal-conjectures/pull/8398
+Source revision 2cc4aad62c1a126b69d5b652439d2e538fca5b92.
+https://github.com/prabhavag/formal-conjectures/tree/2cc4aad62c1a126b69d5b652439d2e538fca5b92
+Vendor/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Mycielski.lean is
+adapted from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Mycielski.lean
+with import and proof adjustments for this Mathlib release.
+Proof/Thresholds.lean reproduces only the definition Erdos1011.thresholds and
+its docstring from FormalConjectures/ErdosProblems/1011.lean at that revision.
+Its imports and surrounding module documentation are adapted for this package.
+
+Mathlib is supplied by Lake under Mathlib’s own license. The pinned Mathlib
+revision is e62b985f6c61653ebb17cb81d85565022fb1103d.
+https://github.com/leanprover-community/mathlib4

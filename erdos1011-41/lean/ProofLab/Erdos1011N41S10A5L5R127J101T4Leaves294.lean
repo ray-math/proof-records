@@ -1,0 +1,34 @@
+import ProofLab.Erdos1011N41S10A5L5R127J101T4Sparse294
+
+namespace ProofLab.Erdos1011N41
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_s10a5l5_R127J101t4_leaf588 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 127 101 4 ++ [⟨[(596, (1 : Int))], some (1 : Int), none⟩, ⟨[(613, (1 : Int))], some (1 : Int), none⟩, ⟨[(616, (1 : Int))], some (1 : Int), none⟩, ⟨[(644, (1 : Int))], none, some (0 : Int)⟩, ⟨[(652, (1 : Int))], some (1 : Int), none⟩, ⟨[(684, (1 : Int))], some (1 : Int), none⟩, ⟨[(812, (1 : Int))], some (1 : Int), none⟩, ⟨[(940, (1 : Int))], some (1 : Int), none⟩, ⟨[(1068, (1 : Int))], some (1 : Int), none⟩, ⟨[(676, (1 : Int))], none, some (0 : Int)⟩, ⟨[(772, (1 : Int))], some (1 : Int), none⟩, ⟨[(628, (1 : Int))], none, some (0 : Int)⟩, ⟨[(630, (1 : Int))], some (1 : Int), none⟩, ⟨[(804, (1 : Int))], some (1 : Int), none⟩, ⟨[(900, (1 : Int))], some (1 : Int), none⟩, ⟨[(740, (1 : Int))], some (1 : Int), none⟩],
+      r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 127 101 4 ++ [⟨[(596, (1 : Int))], some (1 : Int), none⟩, ⟨[(613, (1 : Int))], some (1 : Int), none⟩, ⟨[(616, (1 : Int))], some (1 : Int), none⟩, ⟨[(644, (1 : Int))], none, some (0 : Int)⟩, ⟨[(652, (1 : Int))], some (1 : Int), none⟩, ⟨[(684, (1 : Int))], some (1 : Int), none⟩, ⟨[(812, (1 : Int))], some (1 : Int), none⟩, ⟨[(940, (1 : Int))], some (1 : Int), none⟩, ⟨[(1068, (1 : Int))], some (1 : Int), none⟩, ⟨[(676, (1 : Int))], none, some (0 : Int)⟩, ⟨[(772, (1 : Int))], some (1 : Int), none⟩, ⟨[(628, (1 : Int))], none, some (0 : Int)⟩, ⟨[(630, (1 : Int))], some (1 : Int), none⟩, ⟨[(804, (1 : Int))], some (1 : Int), none⟩, ⟨[(900, (1 : Int))], some (1 : Int), none⟩, ⟨[(740, (1 : Int))], some (1 : Int), none⟩],
+      ∀ p ∈ r.coeffs, p.1 < 4096) :
+    False := by
+  apply erdos1011_lp_leaf_infeasible_subset (sparse := erdos1011LP_n41_s10a5l5_R127J101t4_sparse294)
+    (cert := [(0, true, 40), (1, true, 40), (2, true, 40), (3, true, 40), (5, true, 40), (8, true, 40), (10, true, 40), (11, true, 40), (12, true, 40), (13, true, 50), (20, true, 12), (28, true, 12), (29, true, 40), (30, true, 40), (31, true, 10), (34, true, 40), (35, true, 30), (36, true, 20), (37, true, 40), (38, true, 40), (39, true, 10), (42, true, 8), (44, true, 4), (47, true, 12), (50, true, 12), (52, true, 4), (53, true, 8), (55, true, 12), (58, true, 50), (59, true, 40), (61, true, 40), (65, true, 12), (66, true, 940), (69, true, 90), (72, true, 90), (74, true, 90), (79, true, 12), (84, true, 12), (87, true, 12), (89, true, 8), (90, true, 4), (92, true, 90), (94, true, 10), (95, true, 40), (96, true, 40), (97, true, 90), (103, true, 12), (106, true, 8), (108, true, 4), (111, true, 12), (112, true, 12), (115, true, 180), (118, true, 12), (120, true, 180), (122, true, 90), (123, true, 180), (125, true, 90), (128, true, 12), (129, true, 12), (133, true, 12), (135, true, 12), (136, true, 12), (138, true, 12), (139, true, 33), (141, true, 40), (142, true, 40), (143, true, 40), (144, true, 40), (146, false, 12), (148, true, 40), (154, true, 40), (157, false, 50), (160, false, 940)])
+    (bcert := []) ?_ (by decide +kernel) x hrows hbounds hidx
+  intro r hr
+  exact erdos1011LP_n41_s10a5l5_R127J101t4_sparse294_subset r hr
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_s10a5l5_R127J101t4_leaf589 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 127 101 4 ++ [⟨[(596, (1 : Int))], some (1 : Int), none⟩, ⟨[(613, (1 : Int))], some (1 : Int), none⟩, ⟨[(616, (1 : Int))], some (1 : Int), none⟩, ⟨[(644, (1 : Int))], none, some (0 : Int)⟩, ⟨[(652, (1 : Int))], some (1 : Int), none⟩, ⟨[(684, (1 : Int))], some (1 : Int), none⟩, ⟨[(812, (1 : Int))], some (1 : Int), none⟩, ⟨[(940, (1 : Int))], some (1 : Int), none⟩, ⟨[(1068, (1 : Int))], some (1 : Int), none⟩, ⟨[(676, (1 : Int))], none, some (0 : Int)⟩, ⟨[(772, (1 : Int))], some (1 : Int), none⟩, ⟨[(628, (1 : Int))], none, some (0 : Int)⟩, ⟨[(630, (1 : Int))], some (1 : Int), none⟩, ⟨[(804, (1 : Int))], some (1 : Int), none⟩, ⟨[(900, (1 : Int))], some (1 : Int), none⟩, ⟨[(740, (1 : Int))], none, some (0 : Int)⟩],
+      r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 127 101 4 ++ [⟨[(596, (1 : Int))], some (1 : Int), none⟩, ⟨[(613, (1 : Int))], some (1 : Int), none⟩, ⟨[(616, (1 : Int))], some (1 : Int), none⟩, ⟨[(644, (1 : Int))], none, some (0 : Int)⟩, ⟨[(652, (1 : Int))], some (1 : Int), none⟩, ⟨[(684, (1 : Int))], some (1 : Int), none⟩, ⟨[(812, (1 : Int))], some (1 : Int), none⟩, ⟨[(940, (1 : Int))], some (1 : Int), none⟩, ⟨[(1068, (1 : Int))], some (1 : Int), none⟩, ⟨[(676, (1 : Int))], none, some (0 : Int)⟩, ⟨[(772, (1 : Int))], some (1 : Int), none⟩, ⟨[(628, (1 : Int))], none, some (0 : Int)⟩, ⟨[(630, (1 : Int))], some (1 : Int), none⟩, ⟨[(804, (1 : Int))], some (1 : Int), none⟩, ⟨[(900, (1 : Int))], some (1 : Int), none⟩, ⟨[(740, (1 : Int))], none, some (0 : Int)⟩],
+      ∀ p ∈ r.coeffs, p.1 < 4096) :
+    False := by
+  apply erdos1011_lp_leaf_infeasible_subset (sparse := erdos1011LP_n41_s10a5l5_R127J101t4_sparse294)
+    (cert := [(1, true, 1), (2, true, 1), (4, true, 1), (6, true, 1), (7, true, 1), (9, true, 1), (11, true, 1), (12, true, 1), (13, true, 1), (14, true, 1), (15, true, 1), (16, true, 2), (17, true, 2), (18, true, 2), (19, true, 2), (20, true, 4), (21, true, 2), (22, true, 1), (23, true, 1), (24, true, 1), (25, true, 1), (26, true, 2), (27, true, 4), (31, true, 1), (32, true, 1), (33, true, 1), (35, true, 1), (38, true, 1), (40, true, 2), (41, true, 2), (43, true, 4), (45, true, 2), (46, true, 2), (48, true, 4), (49, true, 2), (51, true, 4), (54, true, 4), (55, true, 56), (56, true, 32), (57, true, 1), (59, true, 22), (60, true, 2), (61, true, 36), (62, true, 2), (63, true, 2), (64, true, 2), (65, true, 4), (67, true, 47), (68, true, 1), (70, true, 2), (71, true, 1), (73, true, 1), (75, true, 11), (76, true, 2), (77, true, 2), (78, true, 4), (80, true, 35), (81, true, 2), (82, true, 2), (83, true, 4), (85, true, 2), (86, true, 4), (88, true, 4), (91, true, 1), (93, true, 2), (96, true, 1), (98, true, 1), (99, true, 10), (100, true, 2), (101, true, 2), (102, true, 4), (104, true, 2), (105, true, 2), (107, true, 4), (109, true, 2), (110, true, 4), (113, true, 4), (114, true, 2), (116, true, 3), (117, true, 2), (119, true, 4), (121, true, 3), (124, true, 3), (126, true, 2), (127, true, 4), (130, true, 4), (131, true, 2), (132, true, 4), (134, true, 4), (137, true, 4), (140, true, 1), (141, true, 1), (143, true, 1), (144, true, 1), (146, false, 56), (147, false, 32), (148, true, 22), (154, true, 36), (155, false, 11), (156, true, 1), (158, false, 35), (159, false, 10), (160, true, 47)])
+    (bcert := []) ?_ (by decide +kernel) x hrows hbounds hidx
+  intro r hr
+  exact erdos1011LP_n41_s10a5l5_R127J101t4_sparse294_subset r hr
+
+
+end ProofLab.Erdos1011N41

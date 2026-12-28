@@ -1,0 +1,78 @@
+import ProofLab.Erdos1011PriceS10A5L5Base
+
+def erdos1011PriceS10A5L5Range721Domain : List Nat := (erdos1011CapUniverse 10 5 5).filter (fun J => decide (0 ≤ J ∧ J < 1024))
+def erdos1011PriceS10A5L5Range721Table : List Erdos1011PriceWitness := [
+  ⟨721, 1, 8, 8, 46⟩,
+  ⟨721, 16, 8, 8, 46⟩,
+  ⟨721, 64, 8, 8, 46⟩,
+  ⟨721, 65, 8, 10, 72⟩,
+  ⟨721, 80, 8, 10, 72⟩,
+  ⟨721, 128, 8, 8, 46⟩,
+  ⟨721, 129, 8, 10, 72⟩,
+  ⟨721, 144, 8, 10, 72⟩,
+  ⟨721, 192, 8, 10, 70⟩,
+  ⟨721, 193, 8, 10, 80⟩,
+  ⟨721, 208, 8, 10, 80⟩,
+  ⟨721, 512, 8, 8, 46⟩,
+  ⟨721, 513, 8, 10, 72⟩,
+  ⟨721, 528, 8, 10, 72⟩,
+  ⟨721, 576, 8, 10, 70⟩,
+  ⟨721, 577, 8, 10, 80⟩,
+  ⟨721, 592, 8, 10, 80⟩,
+  ⟨721, 640, 8, 10, 70⟩,
+  ⟨721, 641, 8, 10, 80⟩,
+  ⟨721, 656, 8, 10, 80⟩,
+  ⟨721, 704, 6, 10, 74⟩,
+  ⟨721, 705, 6, 10, 68⟩,
+  ⟨721, 720, 6, 10, 68⟩,
+  ⟨722, 2, 10, 6, 48⟩,
+  ⟨722, 16, 10, 6, 48⟩,
+  ⟨722, 18, 8, 8, 76⟩,
+  ⟨722, 64, 8, 10, 50⟩,
+  ⟨722, 66, 8, 10, 76⟩,
+  ⟨722, 80, 8, 10, 76⟩,
+  ⟨722, 82, 8, 10, 86⟩,
+  ⟨722, 128, 8, 10, 50⟩,
+  ⟨722, 130, 8, 10, 76⟩,
+  ⟨722, 144, 8, 10, 76⟩,
+  ⟨722, 146, 8, 10, 86⟩,
+  ⟨722, 192, 8, 10, 72⟩,
+  ⟨722, 194, 8, 10, 82⟩,
+  ⟨722, 208, 8, 10, 82⟩,
+  ⟨722, 210, 8, 10, 76⟩,
+  ⟨722, 512, 8, 10, 50⟩,
+  ⟨722, 514, 8, 10, 76⟩,
+  ⟨722, 528, 8, 10, 76⟩,
+  ⟨722, 530, 8, 10, 86⟩,
+  ⟨722, 576, 8, 10, 72⟩,
+  ⟨722, 578, 8, 10, 82⟩,
+  ⟨722, 592, 8, 10, 82⟩,
+  ⟨722, 594, 8, 10, 76⟩,
+  ⟨722, 640, 8, 10, 72⟩,
+  ⟨722, 642, 8, 10, 82⟩,
+  ⟨722, 656, 8, 10, 82⟩,
+  ⟨722, 658, 8, 10, 76⟩,
+  ⟨722, 704, 6, 10, 70⟩,
+  ⟨722, 706, 4, 10, 66⟩,
+  ⟨722, 720, 4, 10, 66⟩,
+  ⟨722, 722, 0, 10, 50⟩]
+
+theorem erdos1011PriceS10A5L5Range721Keys : erdos1011PriceS10A5L5Range721Table.map (fun w => (w.R,w.J)) =
+    erdos1011PriceDomainRange erdos1011PriceS10A5L5Range721Domain 721 2 := by decide +kernel
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 600000 in
+theorem erdos1011PriceS10A5L5Range721Check : erdos1011PriceCheckWitnesses (erdos1011CapUniverse 10 5 5) erdos1011PriceS10A5L5Limit erdos1011PriceS10A5L5Bad erdos1011PriceS10A5L5Range721Table = true := by
+  decide +kernel
+
+theorem erdos1011PriceS10A5L5Range721 {R J : Nat}
+    (hR : 721 ≤ R ∧ R < 723) (hJ : J ∈ erdos1011CapUniverse 10 5 5)
+    (hsub : J &&& R = J) :
+    ∃ a b bound : Nat, a < 11 ∧ b < 21 ∧
+      erdos1011Row (erdos1011CapUniverse 10 5 5) R J a b ≤ bound ∧
+      (bound ≤ erdos1011PriceS10A5L5Limit R ∨ (R,J) ∈ erdos1011PriceS10A5L5Bad) := by
+  have hJrange : 0 ≤ J ∧ J < 1024 := ⟨Nat.zero_le _,(erdos1011_mem_capUniverse hJ).1⟩
+  have hJdom : J ∈ erdos1011PriceS10A5L5Range721Domain := List.mem_filter.mpr ⟨hJ,by simpa only [decide_eq_true_eq] using hJrange⟩
+  exact erdos1011_price_witness_of_domain_range erdos1011PriceS10A5L5Range721Keys erdos1011PriceS10A5L5Range721Check hR hJdom hsub
+
+#print axioms erdos1011PriceS10A5L5Range721

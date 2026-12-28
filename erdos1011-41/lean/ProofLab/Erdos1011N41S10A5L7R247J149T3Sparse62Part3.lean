@@ -1,0 +1,87 @@
+import ProofLab.Erdos1011N41HybridSubsetHelper
+namespace ProofLab.Erdos1011N41
+set_option maxRecDepth 65536 in
+def erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part12 : List Erdos1011Row := [⟨[(1517, (1 : Int)), (493, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1518, (1 : Int)), (494, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1541, (1 : Int)), (517, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1545, (1 : Int)), (521, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1548, (1 : Int)), (524, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1549, (1 : Int)), (525, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1550, (1 : Int)), (526, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1574, (1 : Int)), (550, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1580, (1 : Int)), (556, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1582, (1 : Int)), (558, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1590, (1 : Int)), (566, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1673, (1 : Int)), (649, (1 : Int))], none, some (1 : Int)⟩]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 600000 in
+theorem erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part12_eq : erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part12 = erdos1011LPSelectRows (coverPreRows 10 7 247 3 (erdos1011CapUniverse 10 7 5) (erdos1011CandPairs 10 7) (erdos1011CoverCandidates 10 7 5 247)) [52, 53, 60, 63, 64, 65, 66, 68, 70, 71, 73, 92] := by
+  decide +kernel
+theorem erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part12_sub : ∀ r ∈ erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part12, r ∈ erdos1011LPRows 10 7 5 71 21 0 247 149 3 := by
+  intro r hr
+  rw [erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part12_eq] at hr
+  apply cover_into_rows (k := 1)
+  apply cover_pre_into_rows
+  exact erdos1011_lp_selectRows_mem _ _ hr
+set_option maxRecDepth 65536 in
+def erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part13 : List Erdos1011Row := [⟨[(1677, (1 : Int)), (653, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1718, (1 : Int)), (694, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1773, (1 : Int)), (749, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1774, (1 : Int)), (750, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1797, (1 : Int)), (773, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1801, (1 : Int)), (777, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1804, (1 : Int)), (780, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1805, (1 : Int)), (781, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1806, (1 : Int)), (782, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1830, (1 : Int)), (806, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1836, (1 : Int)), (812, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1838, (1 : Int)), (814, (1 : Int))], none, some (1 : Int)⟩]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 600000 in
+theorem erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part13_eq : erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part13 = erdos1011LPSelectRows (coverPreRows 10 7 247 3 (erdos1011CapUniverse 10 7 5) (erdos1011CandPairs 10 7) (erdos1011CoverCandidates 10 7 5 247)) [94, 102, 110, 111, 118, 121, 122, 123, 124, 126, 128, 129] := by
+  decide +kernel
+theorem erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part13_sub : ∀ r ∈ erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part13, r ∈ erdos1011LPRows 10 7 5 71 21 0 247 149 3 := by
+  intro r hr
+  rw [erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part13_eq] at hr
+  apply cover_into_rows (k := 1)
+  apply cover_pre_into_rows
+  exact erdos1011_lp_selectRows_mem _ _ hr
+set_option maxRecDepth 65536 in
+def erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part14 : List Erdos1011Row := [⟨[(1846, (1 : Int)), (822, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1929, (1 : Int)), (905, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1933, (1 : Int)), (909, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1974, (1 : Int)), (950, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(2029, (1 : Int)), (1005, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(2030, (1 : Int)), (1006, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(2053, (1 : Int)), (1029, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(2060, (1 : Int)), (1036, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(2086, (1 : Int)), (1062, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(2092, (1 : Int)), (1068, (1 : Int))], none, some (1 : Int)⟩,
+    ⟨[(1132, (-1 : Int)), (1133, (-1 : Int)), (1134, (-1 : Int)), (1164, (-1 : Int)), (1165, (-1 : Int)), (1166, (-1 : Int)), (1196, (-1 : Int)), (1198, (-1 : Int)), (1260, (-1 : Int)), (1261, (-1 : Int)), (1262, (-1 : Int)), (1292, (-1 : Int)), (1293, (-1 : Int)), (1294, (-1 : Int)), (1324, (-1 : Int)), (1326, (-1 : Int)), (1388, (-1 : Int)), (1389, (-1 : Int)), (1390, (-1 : Int)), (1420, (-1 : Int)), (1421, (-1 : Int)), (1422, (-1 : Int)), (1452, (-1 : Int)), (1454, (-1 : Int)), (1516, (-1 : Int)), (1517, (-1 : Int)), (1518, (-1 : Int)), (1548, (-1 : Int)), (1549, (-1 : Int)), (1550, (-1 : Int)), (1580, (-1 : Int)), (1582, (-1 : Int)), (1644, (-1 : Int)), (1645, (-1 : Int)), (1646, (-1 : Int)), (1676, (-1 : Int)), (1677, (-1 : Int)), (1678, (-1 : Int)), (1708, (-1 : Int)), (1710, (-1 : Int)), (1772, (-1 : Int)), (1773, (-1 : Int)), (1774, (-1 : Int)), (1804, (-1 : Int)), (1805, (-1 : Int)), (1806, (-1 : Int)), (1836, (-1 : Int)), (1838, (-1 : Int)), (1900, (-1 : Int)), (1901, (-1 : Int)), (1902, (-1 : Int)), (1932, (-1 : Int)), (1933, (-1 : Int)), (1934, (-1 : Int)), (1964, (-1 : Int)), (1966, (-1 : Int)), (2028, (-1 : Int)), (2029, (-1 : Int)), (2030, (-1 : Int)), (2060, (-1 : Int)), (2092, (-1 : Int))], none, some (-1 : Int)⟩]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 600000 in
+theorem erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part14_eq : erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part14 = erdos1011LPSelectRows (coverPreRows 10 7 247 3 (erdos1011CapUniverse 10 7 5) (erdos1011CandPairs 10 7) (erdos1011CoverCandidates 10 7 5 247)) [131, 150, 152, 160, 168, 169, 175, 178, 180, 182, 184] := by
+  decide +kernel
+theorem erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part14_sub : ∀ r ∈ erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part14, r ∈ erdos1011LPRows 10 7 5 71 21 0 247 149 3 := by
+  intro r hr
+  rw [erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part14_eq] at hr
+  apply cover_into_rows (k := 1)
+  apply cover_pre_into_rows
+  exact erdos1011_lp_selectRows_mem _ _ hr
+set_option maxRecDepth 65536 in
+def erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part15 : List Erdos1011Row := [⟨[(1324, (-1 : Int)), (1326, (-1 : Int)), (1448, (-1 : Int)), (1460, (-1 : Int)), (1462, (-1 : Int)), (1464, (-1 : Int)), (1572, (-1 : Int)), (1574, (-1 : Int)), (1576, (-1 : Int)), (1580, (-1 : Int)), (1582, (-1 : Int)), (1588, (-1 : Int)), (1590, (-1 : Int)), (1592, (-1 : Int)), (1704, (-1 : Int)), (1716, (-1 : Int)), (1718, (-1 : Int)), (1720, (-1 : Int)), (1828, (-1 : Int)), (1830, (-1 : Int)), (1832, (-1 : Int)), (1836, (-1 : Int)), (1838, (-1 : Int)), (1844, (-1 : Int)), (1846, (-1 : Int)), (1848, (-1 : Int)), (1960, (-1 : Int)), (1972, (-1 : Int)), (1974, (-1 : Int)), (1976, (-1 : Int)), (2084, (-1 : Int)), (2086, (-1 : Int)), (2088, (-1 : Int)), (2092, (-1 : Int)), (2100, (-1 : Int)), (2, (-1 : Int)), (4, (-1 : Int)), (7, (-1 : Int)), (13, (-1 : Int)), (15, (-1 : Int)), (18, (-1 : Int)), (19, (-1 : Int)), (24, (-1 : Int)), (27, (-1 : Int)), (35, (-1 : Int)), (38, (-1 : Int)), (39, (-1 : Int)), (47, (-1 : Int)), (58, (-1 : Int)), (59, (-1 : Int)), (89, (-1 : Int)), (182, (1 : Int)), (294, (1 : Int)), (310, (1 : Int))], none, some (2 : Int)⟩]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 600000 in
+theorem erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part15_sub : ∀ r ∈ erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part15, r ∈ erdos1011LPRows 10 7 5 71 21 0 247 149 3 := by
+  intro r hr
+  simp only [erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part15,List.mem_cons,List.not_mem_nil,or_false] at hr
+  subst r
+  apply cover_into_rows (k := 1)
+  apply cover_colour_mem (col := [0, 1, 0, 1, 0, 1, 2, 0, 1, 1])
+  · exact (colouring_append (colouring_append (colouring_append (colouring_append (colouring_append (colouring_append (colouring_append (colouring_append (colouring_append (colouring_append (by decide : ([] : List Nat) ∈ erdos1011ColouringLists 0) (by decide : 0 ∈ ([0,1,2] : List Nat))) (by decide : 1 ∈ ([0,1,2] : List Nat))) (by decide : 0 ∈ ([0,1,2] : List Nat))) (by decide : 1 ∈ ([0,1,2] : List Nat))) (by decide : 0 ∈ ([0,1,2] : List Nat))) (by decide : 1 ∈ ([0,1,2] : List Nat))) (by decide : 2 ∈ ([0,1,2] : List Nat))) (by decide : 0 ∈ ([0,1,2] : List Nat))) (by decide : 1 ∈ ([0,1,2] : List Nat))) (by decide : 1 ∈ ([0,1,2] : List Nat)))
+  · decide +kernel
+#print axioms erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part12_sub
+#print axioms erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part13_sub
+#print axioms erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part14_sub
+#print axioms erdos1011LP_n41_s10a5l7_R247J149t3_sparse62_part15_sub
+end ProofLab.Erdos1011N41

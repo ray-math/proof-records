@@ -1,0 +1,52 @@
+{
+  "package_root": "lean/",
+  "verification_completed_kst": "2026-12-28T13:10:18+09:00",
+  "final_root_checked_kst": "2026-12-28T13:05:36+09:00",
+  "system": "macOS, Apple Silicon (arm64)",
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "mathlib_revision": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "lake_configuration": "allowNonModules = true (same packaging configuration as order 42, not a rerun)",
+  "reachable_local_modules": 38970,
+  "external_direct_imports": 36,
+  "matched_retained_module_receipts": 9361,
+  "byte_identical_source_records_with_order_42": 6066,
+  "root_statement": "IsLeast (Erdos1011.thresholds 5 41) ((41 - 6)^2 / 4 + 6)",
+  "numeric_threshold": 312,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "frozen_sha256_relative_to_lean": {
+    "lakefile.toml": "1450aae039b67cfc4b298455f501463b263b59b3eb3014313e4c0207009f1e75",
+    "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "lake-manifest.json": "7a7577db6b7ff0b5704e009e04fe0e699b4e20a1eafefd78c5372191905a8dee",
+    "source-manifest.json": "03ed46b7b52a514f8a8e74f9382cd96eb0d18bea557909c0fa5b87732f32f076",
+    "check_proof_sources.py": "11620b541451b745bc1c234a8c3f3e290282d8ea4b88f7dd66ba379bb19e8e0f",
+    "ProofLab.lean": "bafc52f1770e673e463ac988fecfbf5ecfa8fb2fe90c58a113e761addf16a22e",
+    "../Verify.lean": "fd68d51cd5afcf3e2d095f8f4083a932b2798c867cbc3c5d8d0dcbe0f6a7be60",
+    "../verification/retained-module-receipts.json": "4d3721e0a78aad47d996bcdd73549fd53a4ce0fbe01d46148f5315170394064f",
+    "ProofLab/Erdos1011N41ExactActual.lean": "c170a845f411384a6e5118e175aed0b14f2e2423b6f69b329e1c3c819a8f1ef4"
+  },
+  "runs": [
+    {
+      "command": "lean -o <actual output object> ProofLab/Erdos1011N41ExactActual.lean (existing verified local LEAN_PATH)",
+      "actual_exit_code": 0,
+      "output_file": "final-root.log",
+      "sha256": "e973669f969c495e13b57a9715b5acb1e86d0bdeb9ed78e094beabffd3e3f427"
+    },
+    {
+      "command": "lean Verify.lean (same existing local LEAN_PATH, public source file)",
+      "actual_exit_code": 0,
+      "output_file": "final-verify.log",
+      "sha256": "484826593a9cde2621bacc095632339ce513e72078fc7ee90bee9260543a565d"
+    },
+    {
+      "command": "python3 check_proof_sources.py",
+      "actual_exit_code": 0,
+      "output_file": "final-source.log",
+      "sha256": "0478e81f6b79e1d2a65bceb90c0ce89e4eb287c66133bc95b2d3211f8a5e419a"
+    }
+  ],
+  "notes": "Actual local incremental root checked against existing real dependency objects, matching final theorem source; numeric theorem checked directly from the published Verify.lean byte-for-byte. Source closure fully audited. Retained module receipts and byte-identical prior package records provide partial dependency-level evidence; no new standalone Lake build, complete per-dependency CI log, independent fresh-checkout reproduction, or peer review is claimed."
+}

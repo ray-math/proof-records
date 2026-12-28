@@ -1,0 +1,37 @@
+import ProofLab.Erdos1011S8EqN41l7r247j149t3RowsEq
+import ProofLab.Erdos1011S8EqLeaf
+
+namespace ProofLab.Erdos1011N41
+
+/- 자동 생성 (s8eq_leaf_emit.py): n41_l7_R247J149T3 잎 2개 (파트 5). -/
+
+set_option maxRecDepth 65536 in
+theorem erdos1011S8EqN41l7r247j149t3_leaf10 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011S8EqRows 7 4 39 13 247 149 3 30 3 ++ [⟨[(17, (1 : Int))], none, some (0 : Int)⟩, ⟨[(16, (1 : Int))], none, some (0 : Int)⟩, ⟨[(36, (1 : Int))], none, some (0 : Int)⟩, ⟨[(25, (1 : Int))], none, some (0 : Int)⟩, ⟨[(57, (1 : Int))], none, some (0 : Int)⟩, ⟨[(5, (1 : Int))], some (1 : Int), none⟩, ⟨[(14, (1 : Int))], some (1 : Int), none⟩, ⟨[(26, (1 : Int))], some (1 : Int), none⟩],
+      r.Satisfies x)
+    (hbounds : ∀ j, j < 3428 → 0 ≤ x j ∧ x j ≤ (if 2916 ≤ j ∧ j < 3172 then (3 : Int) else 1))
+    (hidx : ∀ r ∈ erdos1011S8EqRows 7 4 39 13 247 149 3 30 3 ++ [⟨[(17, (1 : Int))], none, some (0 : Int)⟩, ⟨[(16, (1 : Int))], none, some (0 : Int)⟩, ⟨[(36, (1 : Int))], none, some (0 : Int)⟩, ⟨[(25, (1 : Int))], none, some (0 : Int)⟩, ⟨[(57, (1 : Int))], none, some (0 : Int)⟩, ⟨[(5, (1 : Int))], some (1 : Int), none⟩, ⟨[(14, (1 : Int))], some (1 : Int), none⟩, ⟨[(26, (1 : Int))], some (1 : Int), none⟩],
+      ∀ p ∈ r.coeffs, p.1 < 4096) :
+    False := by
+  rw [← erdos1011S8EqN41l7r247j149t3Rows_eq] at hrows hidx
+  exact erdos1011_s8eq_leaf_infeasible_rows erdos1011S8EqN41l7r247j149t3Rows [⟨[(17, (1 : Int))], none, some (0 : Int)⟩, ⟨[(16, (1 : Int))], none, some (0 : Int)⟩, ⟨[(36, (1 : Int))], none, some (0 : Int)⟩, ⟨[(25, (1 : Int))], none, some (0 : Int)⟩, ⟨[(57, (1 : Int))], none, some (0 : Int)⟩, ⟨[(5, (1 : Int))], some (1 : Int), none⟩, ⟨[(14, (1 : Int))], some (1 : Int), none⟩, ⟨[(26, (1 : Int))], some (1 : Int), none⟩]
+    [(0, true, 574), (21, true, 224), (36, true, 576), (52, true, 348), (61, true, 2), (64, true, 2), (66, true, 348), (76, true, 2), (82, true, 2), (87, true, 2), (90, true, 348), (93, true, 578), (96, true, 4), (97, true, 346), (105, true, 348), (107, true, 348), (118, true, 350), (134, true, 346), (136, true, 116), (148, true, 462), (161, true, 348), (178, true, 2), (185, true, 114), (189, true, 578), (199, true, 116), (208, true, 114), (220, true, 2), (225, true, 348), (227, true, 464), (235, true, 464), (288, true, 173), (472, true, 922), (473, true, 462), (475, true, 810), (476, true, 114), (477, true, 348), (531, true, 348), (628, true, 2), (632, true, 2), (634, true, 2), (644, true, 2), (650, true, 2), (654, true, 2), (656, true, 2), (658, true, 2), (659, true, 228), (660, true, 4), (668, true, 2), (670, true, 2), (676, true, 2), (691, true, 114), (699, true, 114), (702, true, 2), (712, true, 2), (715, true, 114), (716, true, 2), (717, true, 228), (718, true, 2), (719, true, 114), (725, true, 114), (728, true, 2), (732, true, 2), (733, true, 114), (734, true, 2), (735, true, 114), (873, false, 114), (877, false, 114), (995, true, 2), (997, true, 2), (998, true, 2), (1003, true, 2), (1006, true, 2), (1008, true, 2), (1009, true, 2), (1010, true, 2), (1011, true, 4), (1015, true, 2), (1016, true, 2), (1019, true, 2), (1032, true, 2), (1037, true, 2), (1039, true, 2), (1040, true, 2), (1045, true, 2), (1047, true, 2), (1048, true, 2), (1110, false, 2), (1172, true, 1), (1173, true, 3), (1177, true, 1), (1178, true, 3), (1182, true, 1), (1183, true, 3), (1187, true, 1), (1188, true, 3), (1193, true, 2), (1199, true, 2), (1205, true, 2), (1210, true, 1), (1211, true, 3), (1215, true, 1), (1216, true, 3), (1220, true, 1), (1221, true, 3), (1225, true, 1), (1226, true, 3), (1230, true, 1), (1231, true, 3), (1235, true, 1), (1236, true, 3), (1240, true, 1), (1241, true, 3), (1245, true, 1), (1246, true, 3), (1250, true, 1), (1251, true, 3), (1255, true, 1), (1256, true, 3), (1261, true, 2), (1267, true, 2), (1273, true, 2), (1278, true, 1), (1279, true, 3), (1283, true, 1), (1284, true, 3), (1288, true, 1), (1289, true, 3), (1294, true, 2), (1300, true, 2), (1305, true, 1), (1306, true, 3), (1310, true, 1), (1311, true, 3), (1315, true, 1), (1316, true, 3), (1320, true, 1), (1321, true, 3), (1325, true, 1), (1326, true, 3), (1330, true, 1), (1331, true, 3), (1335, true, 1), (1336, true, 3), (1340, true, 1), (1341, true, 3), (1346, true, 2), (1352, true, 2), (1358, true, 2), (1363, true, 1), (1364, true, 3), (1368, true, 1), (1369, true, 3), (1373, true, 1), (1374, true, 3), (1378, true, 1), (1379, true, 3), (1381, false, 2), (1388, true, 1), (1389, true, 3), (1393, true, 1), (1394, true, 3), (1396, false, 2), (1403, true, 1), (1404, true, 3), (1408, true, 1), (1409, true, 3), (1414, true, 2), (1420, true, 2), (1426, true, 2), (1431, true, 1), (1432, true, 3), (1436, true, 1), (1437, true, 3), (1441, true, 1), (1442, true, 3), (1447, true, 2), (1453, true, 2), (1456, false, 2), (1463, true, 1), (1464, true, 3), (1468, true, 1), (1469, true, 3), (1471, false, 2), (1474, false, 2), (1475, false, 114), (1487, true, 348), (1488, true, 924), (1489, true, 576), (1490, true, 696), (1491, true, 810), (1492, false, 812), (1493, false, 578), (1494, false, 580)]
+    [(2676, false, 2), (2678, false, 2), (2788, false, 4), (2789, false, 2), (2790, false, 2), (2792, false, 2), (2796, false, 2), (2804, false, 2), (2820, false, 2), (2852, false, 2)] (by decide +kernel) x
+    hrows hbounds hidx
+
+set_option maxRecDepth 65536 in
+theorem erdos1011S8EqN41l7r247j149t3_leaf11 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011S8EqRows 7 4 39 13 247 149 3 30 3 ++ [⟨[(17, (1 : Int))], none, some (0 : Int)⟩, ⟨[(16, (1 : Int))], none, some (0 : Int)⟩, ⟨[(36, (1 : Int))], none, some (0 : Int)⟩, ⟨[(25, (1 : Int))], none, some (0 : Int)⟩, ⟨[(57, (1 : Int))], none, some (0 : Int)⟩, ⟨[(5, (1 : Int))], some (1 : Int), none⟩, ⟨[(14, (1 : Int))], some (1 : Int), none⟩, ⟨[(26, (1 : Int))], none, some (0 : Int)⟩],
+      r.Satisfies x)
+    (hbounds : ∀ j, j < 3428 → 0 ≤ x j ∧ x j ≤ (if 2916 ≤ j ∧ j < 3172 then (3 : Int) else 1))
+    (hidx : ∀ r ∈ erdos1011S8EqRows 7 4 39 13 247 149 3 30 3 ++ [⟨[(17, (1 : Int))], none, some (0 : Int)⟩, ⟨[(16, (1 : Int))], none, some (0 : Int)⟩, ⟨[(36, (1 : Int))], none, some (0 : Int)⟩, ⟨[(25, (1 : Int))], none, some (0 : Int)⟩, ⟨[(57, (1 : Int))], none, some (0 : Int)⟩, ⟨[(5, (1 : Int))], some (1 : Int), none⟩, ⟨[(14, (1 : Int))], some (1 : Int), none⟩, ⟨[(26, (1 : Int))], none, some (0 : Int)⟩],
+      ∀ p ∈ r.coeffs, p.1 < 4096) :
+    False := by
+  rw [← erdos1011S8EqN41l7r247j149t3Rows_eq] at hrows hidx
+  exact erdos1011_s8eq_leaf_infeasible_rows erdos1011S8EqN41l7r247j149t3Rows [⟨[(17, (1 : Int))], none, some (0 : Int)⟩, ⟨[(16, (1 : Int))], none, some (0 : Int)⟩, ⟨[(36, (1 : Int))], none, some (0 : Int)⟩, ⟨[(25, (1 : Int))], none, some (0 : Int)⟩, ⟨[(57, (1 : Int))], none, some (0 : Int)⟩, ⟨[(5, (1 : Int))], some (1 : Int), none⟩, ⟨[(14, (1 : Int))], some (1 : Int), none⟩, ⟨[(26, (1 : Int))], none, some (0 : Int)⟩]
+    [(0, true, 4), (3, true, 4), (6, true, 6), (18, true, 2), (36, true, 6), (46, true, 4), (52, true, 10), (66, true, 6), (90, true, 6), (97, true, 6), (105, true, 6), (107, true, 4), (108, true, 2), (148, true, 4), (161, true, 6), (206, true, 4), (213, true, 2), (214, true, 2), (220, true, 4), (227, true, 4), (288, true, 3), (472, true, 6), (473, true, 10), (475, true, 10), (477, true, 4), (490, true, 4), (1487, true, 6), (1488, true, 4), (1490, true, 6), (1491, true, 6), (1493, false, 2), (1494, true, 6)]
+    [] (by decide +kernel) x
+    hrows hbounds hidx
+
+
+end ProofLab.Erdos1011N41

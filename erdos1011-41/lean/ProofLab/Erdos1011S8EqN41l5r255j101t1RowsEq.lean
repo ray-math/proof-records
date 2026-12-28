@@ -1,0 +1,35 @@
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk0
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk1
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk2
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk3
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk4
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk5
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk6
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk7
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk8
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk9
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk10
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk11
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk12
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk13
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk14
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk15
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk16
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk17
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk18
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk19
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk20
+import ProofLab.Erdos1011S8EqN41l5r255j101t1RowsChunk21
+
+namespace ProofLab.Erdos1011N41
+
+/- 자동 생성 (s8eq_leaf_emit.py): n41_l5_R255J101T1 리터럴 행이 Lean 행 생성식과 같음 (타입당 decide 1회). -/
+
+def erdos1011S8EqN41l5r255j101t1Rows : List Erdos1011Row := erdos1011S8EqN41l5r255j101t1RowsChunk0 ++ erdos1011S8EqN41l5r255j101t1RowsChunk1 ++ erdos1011S8EqN41l5r255j101t1RowsChunk2 ++ erdos1011S8EqN41l5r255j101t1RowsChunk3 ++ erdos1011S8EqN41l5r255j101t1RowsChunk4 ++ erdos1011S8EqN41l5r255j101t1RowsChunk5 ++ erdos1011S8EqN41l5r255j101t1RowsChunk6 ++ erdos1011S8EqN41l5r255j101t1RowsChunk7 ++ erdos1011S8EqN41l5r255j101t1RowsChunk8 ++ erdos1011S8EqN41l5r255j101t1RowsChunk9 ++ erdos1011S8EqN41l5r255j101t1RowsChunk10 ++ erdos1011S8EqN41l5r255j101t1RowsChunk11 ++ erdos1011S8EqN41l5r255j101t1RowsChunk12 ++ erdos1011S8EqN41l5r255j101t1RowsChunk13 ++ erdos1011S8EqN41l5r255j101t1RowsChunk14 ++ erdos1011S8EqN41l5r255j101t1RowsChunk15 ++ erdos1011S8EqN41l5r255j101t1RowsChunk16 ++ erdos1011S8EqN41l5r255j101t1RowsChunk17 ++ erdos1011S8EqN41l5r255j101t1RowsChunk18 ++ erdos1011S8EqN41l5r255j101t1RowsChunk19 ++ erdos1011S8EqN41l5r255j101t1RowsChunk20 ++ erdos1011S8EqN41l5r255j101t1RowsChunk21
+
+set_option maxRecDepth 65536 in
+theorem erdos1011S8EqN41l5r255j101t1Rows_eq :
+    erdos1011S8EqN41l5r255j101t1Rows = erdos1011S8EqRows 5 5 39 13 255 101 1 30 3 := by
+  decide +kernel
+
+end ProofLab.Erdos1011N41

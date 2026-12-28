@@ -1,0 +1,12 @@
+import ProofLab.Erdos1011N41ConditionalS10A5L5R509J229T2SharedRowKind0Chunk28
+import ProofLab.Erdos1011N41ConditionalS10A5L5R509J229T2SharedRowKind0Chunk31
+import ProofLab.Erdos1011N41ConditionalS10A5L5R509J229T2SharedRowKind0Chunk80
+namespace ProofLab.Erdos1011N41
+set_option maxRecDepth 65536 in
+def erdos1011LP_n41_cond_s10a5l5_R509J229t2_sparse72 : List Erdos1011Row := [n41SharedConditionalS10A5L5R509J229T2Kind0Row914,n41SharedConditionalS10A5L5R509J229T2Kind0Row977,n41SharedConditionalS10A5L5R509J229T2Kind0Row978,n41SharedConditionalS10A5L5R509J229T2Kind0Row984,n41SharedConditionalS10A5L5R509J229T2Kind0Row985,n41SharedConditionalS10A5L5R509J229T2Kind0Row2392]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 600000 in
+theorem erdos1011LP_n41_cond_s10a5l5_R509J229t2_sparse72_subset : ∀ r ∈ erdos1011LP_n41_cond_s10a5l5_R509J229t2_sparse72, r ∈ n41ConditionalR509Rows := by
+  exact (List.cons_subset.mpr ⟨n41SharedConditionalS10A5L5R509J229T2Kind0Row914_sub, (List.cons_subset.mpr ⟨n41SharedConditionalS10A5L5R509J229T2Kind0Row977_sub, (List.cons_subset.mpr ⟨n41SharedConditionalS10A5L5R509J229T2Kind0Row978_sub, (List.cons_subset.mpr ⟨n41SharedConditionalS10A5L5R509J229T2Kind0Row984_sub, (List.cons_subset.mpr ⟨n41SharedConditionalS10A5L5R509J229T2Kind0Row985_sub, (List.cons_subset.mpr ⟨n41SharedConditionalS10A5L5R509J229T2Kind0Row2392_sub, (List.nil_subset _)⟩)⟩)⟩)⟩)⟩)⟩)
+#print axioms erdos1011LP_n41_cond_s10a5l5_R509J229t2_sparse72_subset
+end ProofLab.Erdos1011N41

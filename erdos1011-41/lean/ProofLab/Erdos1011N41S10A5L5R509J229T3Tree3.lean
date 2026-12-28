@@ -1,0 +1,1712 @@
+import ProofLab.Erdos1011N41S10A5L5R509J229T3Leaves14
+import ProofLab.Erdos1011N41S10A5L5R509J229T3Leaves15
+import ProofLab.Erdos1011N41S10A5L5R509J229T3Leaves16
+import ProofLab.Erdos1011N41S10A5L5R509J229T3Leaves17
+
+namespace ProofLab.Erdos1011N41
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_s10a5l5_R509J229t3_node24 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, ∀ p ∈ r.coeffs, p.1 < 4096)
+    (hpath0 : 1 ≤ x 613)
+    (hpath1 : 1 ≤ x 616)
+    (hpath2 : 1 ≤ x 644)
+    (hpath3 : 1 ≤ x 676)
+    (hpath4 : 1 ≤ x 516)
+    (hpath5 : 1 ≤ x 517)
+    (hpath6 : 1 ≤ x 740)
+    (hpath7 : 1 ≤ x 524)
+    (hpath8 : 1 ≤ x 518)
+    (hpath9 : 1 ≤ x 520)
+    (hpath10 : x 1198 ≤ 0)
+    (hpath11 : 1 ≤ x 525)
+    (hpath12 : 1 ≤ x 521)
+    (hpath13 : 1 ≤ x 532)
+    (hpath14 : 1 ≤ x 548)
+    (hpath15 : 1 ≤ x 552)
+    (hpath16 : 1 ≤ x 58)
+    (hpath17 : 1 ≤ x 564)
+    (hpath18 : x 1166 ≤ 0)
+    (hpath19 : 1 ≤ x 568)
+    (hpath20 : x 549 ≤ 0)
+    : False := by
+  apply erdos1011_lp_n41_s10a5l5_R509J229t3_leaf35 x ?_ hbounds ?_
+  · intro r hr
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20
+    · exact hrows r hbase
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+  · intro r hr p hp
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20
+    · exact hidx r hbase p hp
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_s10a5l5_R509J229t3_node25 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, ∀ p ∈ r.coeffs, p.1 < 4096)
+    (hpath0 : 1 ≤ x 613)
+    (hpath1 : 1 ≤ x 616)
+    (hpath2 : 1 ≤ x 644)
+    (hpath3 : 1 ≤ x 676)
+    (hpath4 : 1 ≤ x 516)
+    (hpath5 : 1 ≤ x 517)
+    (hpath6 : 1 ≤ x 740)
+    (hpath7 : 1 ≤ x 524)
+    (hpath8 : 1 ≤ x 518)
+    (hpath9 : 1 ≤ x 520)
+    (hpath10 : x 1198 ≤ 0)
+    (hpath11 : 1 ≤ x 525)
+    (hpath12 : 1 ≤ x 521)
+    (hpath13 : 1 ≤ x 532)
+    (hpath14 : 1 ≤ x 548)
+    (hpath15 : 1 ≤ x 552)
+    (hpath16 : 1 ≤ x 58)
+    (hpath17 : 1 ≤ x 564)
+    (hpath18 : x 1166 ≤ 0)
+    (hpath19 : 1 ≤ x 568)
+    (hpath20 : 1 ≤ x 549)
+    (hpath21 : x 556 ≤ 0)
+    : False := by
+  apply erdos1011_lp_n41_s10a5l5_R509J229t3_leaf34 x ?_ hbounds ?_
+  · intro r hr
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21
+    · exact hrows r hbase
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+  · intro r hr p hp
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21
+    · exact hidx r hbase p hp
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_s10a5l5_R509J229t3_node26 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, ∀ p ∈ r.coeffs, p.1 < 4096)
+    (hpath0 : 1 ≤ x 613)
+    (hpath1 : 1 ≤ x 616)
+    (hpath2 : 1 ≤ x 644)
+    (hpath3 : 1 ≤ x 676)
+    (hpath4 : 1 ≤ x 516)
+    (hpath5 : 1 ≤ x 517)
+    (hpath6 : 1 ≤ x 740)
+    (hpath7 : 1 ≤ x 524)
+    (hpath8 : 1 ≤ x 518)
+    (hpath9 : 1 ≤ x 520)
+    (hpath10 : x 1198 ≤ 0)
+    (hpath11 : 1 ≤ x 525)
+    (hpath12 : 1 ≤ x 521)
+    (hpath13 : 1 ≤ x 532)
+    (hpath14 : 1 ≤ x 548)
+    (hpath15 : 1 ≤ x 552)
+    (hpath16 : 1 ≤ x 58)
+    (hpath17 : 1 ≤ x 564)
+    (hpath18 : x 1166 ≤ 0)
+    (hpath19 : 1 ≤ x 568)
+    (hpath20 : 1 ≤ x 549)
+    (hpath21 : 1 ≤ x 556)
+    (hpath22 : x 557 ≤ 0)
+    : False := by
+  apply erdos1011_lp_n41_s10a5l5_R509J229t3_leaf33 x ?_ hbounds ?_
+  · intro r hr
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22
+    · exact hrows r hbase
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+  · intro r hr p hp
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22
+    · exact hidx r hbase p hp
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_s10a5l5_R509J229t3_node27 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, ∀ p ∈ r.coeffs, p.1 < 4096)
+    (hpath0 : 1 ≤ x 613)
+    (hpath1 : 1 ≤ x 616)
+    (hpath2 : 1 ≤ x 644)
+    (hpath3 : 1 ≤ x 676)
+    (hpath4 : 1 ≤ x 516)
+    (hpath5 : 1 ≤ x 517)
+    (hpath6 : 1 ≤ x 740)
+    (hpath7 : 1 ≤ x 524)
+    (hpath8 : 1 ≤ x 518)
+    (hpath9 : 1 ≤ x 520)
+    (hpath10 : x 1198 ≤ 0)
+    (hpath11 : 1 ≤ x 525)
+    (hpath12 : 1 ≤ x 521)
+    (hpath13 : 1 ≤ x 532)
+    (hpath14 : 1 ≤ x 548)
+    (hpath15 : 1 ≤ x 552)
+    (hpath16 : 1 ≤ x 58)
+    (hpath17 : 1 ≤ x 564)
+    (hpath18 : x 1166 ≤ 0)
+    (hpath19 : 1 ≤ x 568)
+    (hpath20 : 1 ≤ x 549)
+    (hpath21 : 1 ≤ x 556)
+    (hpath22 : 1 ≤ x 557)
+    (hpath23 : x 1158 ≤ 0)
+    (hpath24 : x 1206 ≤ 0)
+    (hpath25 : x 550 ≤ 0)
+    : False := by
+  apply erdos1011_lp_n41_s10a5l5_R509J229t3_leaf32 x ?_ hbounds ?_
+  · intro r hr
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22 | hbr23 | hbr24 | hbr25
+    · exact hrows r hbase
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+  · intro r hr p hp
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22 | hbr23 | hbr24 | hbr25
+    · exact hidx r hbase p hp
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_s10a5l5_R509J229t3_node28 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, ∀ p ∈ r.coeffs, p.1 < 4096)
+    (hpath0 : 1 ≤ x 613)
+    (hpath1 : 1 ≤ x 616)
+    (hpath2 : 1 ≤ x 644)
+    (hpath3 : 1 ≤ x 676)
+    (hpath4 : 1 ≤ x 516)
+    (hpath5 : 1 ≤ x 517)
+    (hpath6 : 1 ≤ x 740)
+    (hpath7 : 1 ≤ x 524)
+    (hpath8 : 1 ≤ x 518)
+    (hpath9 : 1 ≤ x 520)
+    (hpath10 : x 1198 ≤ 0)
+    (hpath11 : 1 ≤ x 525)
+    (hpath12 : 1 ≤ x 521)
+    (hpath13 : 1 ≤ x 532)
+    (hpath14 : 1 ≤ x 548)
+    (hpath15 : 1 ≤ x 552)
+    (hpath16 : 1 ≤ x 58)
+    (hpath17 : 1 ≤ x 564)
+    (hpath18 : x 1166 ≤ 0)
+    (hpath19 : 1 ≤ x 568)
+    (hpath20 : 1 ≤ x 549)
+    (hpath21 : 1 ≤ x 556)
+    (hpath22 : 1 ≤ x 557)
+    (hpath23 : x 1158 ≤ 0)
+    (hpath24 : x 1206 ≤ 0)
+    (hpath25 : 1 ≤ x 550)
+    (hpath26 : x 36 ≤ 0)
+    (hpath27 : x 553 ≤ 0)
+    : False := by
+  apply erdos1011_lp_n41_s10a5l5_R509J229t3_leaf31 x ?_ hbounds ?_
+  · intro r hr
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22 | hbr23 | hbr24 | hbr25 | hbr26 | hbr27
+    · exact hrows r hbase
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+  · intro r hr p hp
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22 | hbr23 | hbr24 | hbr25 | hbr26 | hbr27
+    · exact hidx r hbase p hp
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_s10a5l5_R509J229t3_node29 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, ∀ p ∈ r.coeffs, p.1 < 4096)
+    (hpath0 : 1 ≤ x 613)
+    (hpath1 : 1 ≤ x 616)
+    (hpath2 : 1 ≤ x 644)
+    (hpath3 : 1 ≤ x 676)
+    (hpath4 : 1 ≤ x 516)
+    (hpath5 : 1 ≤ x 517)
+    (hpath6 : 1 ≤ x 740)
+    (hpath7 : 1 ≤ x 524)
+    (hpath8 : 1 ≤ x 518)
+    (hpath9 : 1 ≤ x 520)
+    (hpath10 : x 1198 ≤ 0)
+    (hpath11 : 1 ≤ x 525)
+    (hpath12 : 1 ≤ x 521)
+    (hpath13 : 1 ≤ x 532)
+    (hpath14 : 1 ≤ x 548)
+    (hpath15 : 1 ≤ x 552)
+    (hpath16 : 1 ≤ x 58)
+    (hpath17 : 1 ≤ x 564)
+    (hpath18 : x 1166 ≤ 0)
+    (hpath19 : 1 ≤ x 568)
+    (hpath20 : 1 ≤ x 549)
+    (hpath21 : 1 ≤ x 556)
+    (hpath22 : 1 ≤ x 557)
+    (hpath23 : x 1158 ≤ 0)
+    (hpath24 : x 1206 ≤ 0)
+    (hpath25 : 1 ≤ x 550)
+    (hpath26 : x 36 ≤ 0)
+    (hpath27 : 1 ≤ x 553)
+    (hpath28 : x 558 ≤ 0)
+    : False := by
+  apply erdos1011_lp_n41_s10a5l5_R509J229t3_leaf30 x ?_ hbounds ?_
+  · intro r hr
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22 | hbr23 | hbr24 | hbr25 | hbr26 | hbr27 | hbr28
+    · exact hrows r hbase
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+  · intro r hr p hp
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22 | hbr23 | hbr24 | hbr25 | hbr26 | hbr27 | hbr28
+    · exact hidx r hbase p hp
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_s10a5l5_R509J229t3_node30 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, ∀ p ∈ r.coeffs, p.1 < 4096)
+    (hpath0 : 1 ≤ x 613)
+    (hpath1 : 1 ≤ x 616)
+    (hpath2 : 1 ≤ x 644)
+    (hpath3 : 1 ≤ x 676)
+    (hpath4 : 1 ≤ x 516)
+    (hpath5 : 1 ≤ x 517)
+    (hpath6 : 1 ≤ x 740)
+    (hpath7 : 1 ≤ x 524)
+    (hpath8 : 1 ≤ x 518)
+    (hpath9 : 1 ≤ x 520)
+    (hpath10 : x 1198 ≤ 0)
+    (hpath11 : 1 ≤ x 525)
+    (hpath12 : 1 ≤ x 521)
+    (hpath13 : 1 ≤ x 532)
+    (hpath14 : 1 ≤ x 548)
+    (hpath15 : 1 ≤ x 552)
+    (hpath16 : 1 ≤ x 58)
+    (hpath17 : 1 ≤ x 564)
+    (hpath18 : x 1166 ≤ 0)
+    (hpath19 : 1 ≤ x 568)
+    (hpath20 : 1 ≤ x 549)
+    (hpath21 : 1 ≤ x 556)
+    (hpath22 : 1 ≤ x 557)
+    (hpath23 : x 1158 ≤ 0)
+    (hpath24 : x 1206 ≤ 0)
+    (hpath25 : 1 ≤ x 550)
+    (hpath26 : x 36 ≤ 0)
+    (hpath27 : 1 ≤ x 553)
+    (hpath28 : 1 ≤ x 558)
+    (hpath29 : x 566 ≤ 0)
+    : False := by
+  apply erdos1011_lp_n41_s10a5l5_R509J229t3_leaf29 x ?_ hbounds ?_
+  · intro r hr
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22 | hbr23 | hbr24 | hbr25 | hbr26 | hbr27 | hbr28 | hbr29
+    · exact hrows r hbase
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+  · intro r hr p hp
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22 | hbr23 | hbr24 | hbr25 | hbr26 | hbr27 | hbr28 | hbr29
+    · exact hidx r hbase p hp
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_s10a5l5_R509J229t3_node31 (x : Nat → Int)
+    (hrows : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ erdos1011LPRows 10 5 5 71 21 0 509 229 3, ∀ p ∈ r.coeffs, p.1 < 4096)
+    (hpath0 : 1 ≤ x 613)
+    (hpath1 : 1 ≤ x 616)
+    (hpath2 : 1 ≤ x 644)
+    (hpath3 : 1 ≤ x 676)
+    (hpath4 : 1 ≤ x 516)
+    (hpath5 : 1 ≤ x 517)
+    (hpath6 : 1 ≤ x 740)
+    (hpath7 : 1 ≤ x 524)
+    (hpath8 : 1 ≤ x 518)
+    (hpath9 : 1 ≤ x 520)
+    (hpath10 : x 1198 ≤ 0)
+    (hpath11 : 1 ≤ x 525)
+    (hpath12 : 1 ≤ x 521)
+    (hpath13 : 1 ≤ x 532)
+    (hpath14 : 1 ≤ x 548)
+    (hpath15 : 1 ≤ x 552)
+    (hpath16 : 1 ≤ x 58)
+    (hpath17 : 1 ≤ x 564)
+    (hpath18 : x 1166 ≤ 0)
+    (hpath19 : 1 ≤ x 568)
+    (hpath20 : 1 ≤ x 549)
+    (hpath21 : 1 ≤ x 556)
+    (hpath22 : 1 ≤ x 557)
+    (hpath23 : x 1158 ≤ 0)
+    (hpath24 : x 1206 ≤ 0)
+    (hpath25 : 1 ≤ x 550)
+    (hpath26 : x 36 ≤ 0)
+    (hpath27 : 1 ≤ x 553)
+    (hpath28 : 1 ≤ x 558)
+    (hpath29 : 1 ≤ x 566)
+    (hpath30 : x 1174 ≤ 0)
+    (hpath31 : x 1262 ≤ 0)
+    (hpath32 : x 1238 ≤ 0)
+    (hpath33 : x 1382 ≤ 0)
+    (hpath34 : x 1134 ≤ 0)
+    (hpath35 : x 1126 ≤ 0)
+    (hpath36 : x 1230 ≤ 0)
+    (hpath37 : x 1446 ≤ 0)
+    (hpath38 : x 1326 ≤ 0)
+    (hpath39 : x 1142 ≤ 0)
+    (hpath40 : x 1190 ≤ 0)
+    (hpath41 : x 1222 ≤ 0)
+    (hpath42 : x 1270 ≤ 0)
+    (hpath43 : x 1652 ≤ 0)
+    (hpath44 : x 1294 ≤ 0)
+    (hpath45 : x 1518 ≤ 0)
+    : False := by
+  apply erdos1011_lp_n41_s10a5l5_R509J229t3_leaf28 x ?_ hbounds ?_
+  · intro r hr
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22 | hbr23 | hbr24 | hbr25 | hbr26 | hbr27 | hbr28 | hbr29 | hbr30 | hbr31 | hbr32 | hbr33 | hbr34 | hbr35 | hbr36 | hbr37 | hbr38 | hbr39 | hbr40 | hbr41 | hbr42 | hbr43 | hbr44 | hbr45
+    · exact hrows r hbase
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+    · subst r
+      simp [Erdos1011Row.Satisfies, erdos1011RowSum] <;> omega
+  · intro r hr p hp
+    simp only [List.mem_append, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with hbase | hbr0 | hbr1 | hbr2 | hbr3 | hbr4 | hbr5 | hbr6 | hbr7 | hbr8 | hbr9 | hbr10 | hbr11 | hbr12 | hbr13 | hbr14 | hbr15 | hbr16 | hbr17 | hbr18 | hbr19 | hbr20 | hbr21 | hbr22 | hbr23 | hbr24 | hbr25 | hbr26 | hbr27 | hbr28 | hbr29 | hbr30 | hbr31 | hbr32 | hbr33 | hbr34 | hbr35 | hbr36 | hbr37 | hbr38 | hbr39 | hbr40 | hbr41 | hbr42 | hbr43 | hbr44 | hbr45
+    · exact hidx r hbase p hp
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+    · subst r
+      simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+      subst p
+      decide
+
+
+end ProofLab.Erdos1011N41

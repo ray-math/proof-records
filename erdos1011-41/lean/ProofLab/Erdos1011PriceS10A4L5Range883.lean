@@ -1,0 +1,93 @@
+import ProofLab.Erdos1011PriceS10A4L5Base
+
+def erdos1011PriceS10A4L5Range883Domain : List Nat := (erdos1011CapUniverse 10 5 4).filter (fun J => decide (0 ≤ J ∧ J < 1024))
+def erdos1011PriceS10A4L5Range883Table : List Erdos1011PriceWitness := [
+  ⟨883, 1, 6, 6, 42⟩,
+  ⟨883, 2, 6, 4, 42⟩,
+  ⟨883, 16, 6, 4, 42⟩,
+  ⟨883, 18, 4, 6, 72⟩,
+  ⟨883, 32, 6, 6, 42⟩,
+  ⟨883, 33, 4, 6, 72⟩,
+  ⟨883, 34, 4, 6, 72⟩,
+  ⟨883, 48, 4, 6, 72⟩,
+  ⟨883, 50, 4, 6, 88⟩,
+  ⟨883, 64, 6, 6, 42⟩,
+  ⟨883, 65, 4, 6, 72⟩,
+  ⟨883, 66, 4, 6, 72⟩,
+  ⟨883, 80, 4, 6, 72⟩,
+  ⟨883, 82, 4, 6, 88⟩,
+  ⟨883, 96, 4, 6, 72⟩,
+  ⟨883, 97, 4, 8, 84⟩,
+  ⟨883, 98, 4, 8, 86⟩,
+  ⟨883, 112, 4, 8, 86⟩,
+  ⟨883, 114, 4, 8, 92⟩,
+  ⟨883, 256, 6, 6, 42⟩,
+  ⟨883, 257, 4, 6, 72⟩,
+  ⟨883, 258, 4, 6, 72⟩,
+  ⟨883, 272, 4, 6, 72⟩,
+  ⟨883, 274, 4, 6, 88⟩,
+  ⟨883, 288, 4, 6, 72⟩,
+  ⟨883, 289, 4, 8, 84⟩,
+  ⟨883, 290, 4, 8, 86⟩,
+  ⟨883, 304, 4, 8, 86⟩,
+  ⟨883, 306, 4, 8, 92⟩,
+  ⟨883, 320, 4, 6, 72⟩,
+  ⟨883, 321, 4, 8, 84⟩,
+  ⟨883, 322, 4, 8, 86⟩,
+  ⟨883, 336, 4, 8, 86⟩,
+  ⟨883, 338, 4, 8, 92⟩,
+  ⟨883, 352, 4, 8, 84⟩,
+  ⟨883, 353, 4, 8, 88⟩,
+  ⟨883, 354, 4, 8, 90⟩,
+  ⟨883, 368, 4, 8, 90⟩,
+  ⟨883, 512, 6, 6, 42⟩,
+  ⟨883, 513, 4, 6, 72⟩,
+  ⟨883, 514, 4, 6, 72⟩,
+  ⟨883, 528, 4, 6, 72⟩,
+  ⟨883, 530, 4, 6, 88⟩,
+  ⟨883, 544, 4, 6, 72⟩,
+  ⟨883, 545, 4, 8, 84⟩,
+  ⟨883, 546, 4, 8, 86⟩,
+  ⟨883, 560, 4, 8, 86⟩,
+  ⟨883, 562, 4, 8, 92⟩,
+  ⟨883, 576, 4, 6, 72⟩,
+  ⟨883, 577, 4, 8, 84⟩,
+  ⟨883, 578, 4, 8, 86⟩,
+  ⟨883, 592, 4, 8, 86⟩,
+  ⟨883, 594, 4, 8, 92⟩,
+  ⟨883, 608, 4, 8, 84⟩,
+  ⟨883, 609, 4, 8, 88⟩,
+  ⟨883, 610, 4, 8, 90⟩,
+  ⟨883, 624, 4, 8, 90⟩,
+  ⟨883, 768, 4, 6, 72⟩,
+  ⟨883, 769, 4, 8, 84⟩,
+  ⟨883, 770, 4, 8, 86⟩,
+  ⟨883, 784, 4, 8, 86⟩,
+  ⟨883, 786, 4, 8, 92⟩,
+  ⟨883, 800, 4, 8, 84⟩,
+  ⟨883, 801, 4, 8, 88⟩,
+  ⟨883, 802, 4, 8, 90⟩,
+  ⟨883, 816, 4, 8, 90⟩,
+  ⟨883, 832, 4, 8, 84⟩,
+  ⟨883, 833, 4, 8, 88⟩,
+  ⟨883, 834, 4, 8, 90⟩,
+  ⟨883, 848, 4, 8, 90⟩,
+  ⟨883, 864, 3, 8, 87⟩]
+
+theorem erdos1011PriceS10A4L5Range883Keys : erdos1011PriceS10A4L5Range883Table.map (fun w => (w.R,w.J)) =
+    erdos1011PriceDomainRange erdos1011PriceS10A4L5Range883Domain 883 1 := by decide +kernel
+
+theorem erdos1011PriceS10A4L5Range883Check : erdos1011PriceCheckWitnesses (erdos1011CapUniverse 10 5 4) erdos1011PriceS10A4L5Limit erdos1011PriceS10A4L5Bad erdos1011PriceS10A4L5Range883Table = true := by
+  decide +kernel
+
+theorem erdos1011PriceS10A4L5Range883 {R J : Nat}
+    (hR : 883 ≤ R ∧ R < 884) (hJ : J ∈ erdos1011CapUniverse 10 5 4)
+    (hsub : J &&& R = J) :
+    ∃ a b bound : Nat, a < 11 ∧ b < 21 ∧
+      erdos1011Row (erdos1011CapUniverse 10 5 4) R J a b ≤ bound ∧
+      (bound ≤ erdos1011PriceS10A4L5Limit R ∨ (R,J) ∈ erdos1011PriceS10A4L5Bad) := by
+  have hJrange : 0 ≤ J ∧ J < 1024 := ⟨Nat.zero_le _,(erdos1011_mem_capUniverse hJ).1⟩
+  have hJdom : J ∈ erdos1011PriceS10A4L5Range883Domain := List.mem_filter.mpr ⟨hJ,by simpa only [decide_eq_true_eq] using hJrange⟩
+  exact erdos1011_price_witness_of_domain_range erdos1011PriceS10A4L5Range883Keys erdos1011PriceS10A4L5Range883Check hR hJdom hsub
+
+#print axioms erdos1011PriceS10A4L5Range883

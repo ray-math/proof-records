@@ -1,0 +1,2 @@
+'ProofLab.Erdos1011N41.erdos1011_ten_branch_41_actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLab.Erdos1011N41.erdos1011_exact_41' depends on axioms: [propext, Classical.choice, Quot.sound]

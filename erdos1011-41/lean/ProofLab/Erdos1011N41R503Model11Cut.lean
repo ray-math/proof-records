@@ -1,0 +1,82 @@
+import ProofLab.Erdos1011N41StructuredGraphBridge
+import ProofLab.Erdos1011N41R503Model11Actual
+import ProofLab.Erdos1011N41NoGoodRow
+namespace ProofLab.Erdos1011N41
+
+def R503Model11Bits : List (Nat × Bool) := [(2, false), (3, true), (4, false), (5, true), (6, false), (7, false), (8, false), (9, true), (13, false), (14, false), (15, false), (16, false), (17, false), (18, true), (19, false), (24, false), (25, false), (26, true), (27, false), (28, false), (29, true), (35, false), (36, false), (37, true), (38, true), (39, false), (46, false), (47, false), (48, false), (49, true), (57, false), (58, false), (59, false), (67, true), (68, true), (69, false), (78, false), (79, true), (89, true)]
+def R503Model11Edge (i j : Nat) : Bool := decide ((i,j) ∈ erdos1011N41R503Model11Edges) && !(i == 0 && j == 6)
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 2000000 in
+theorem R503Model11_cut
+    {K : SimpleGraph (Fin 10)} [DecidableRel K.Adj]
+    {A B P : Finset (Finset (Fin 10))} {R J : Finset (Fin 10)} {F : List Nat}
+    (hcyc : Erdos1011.cycleGraph 10 7 ≤ K)
+    (hA : A ⊆ erdos1011DecodeFamily 10 (erdos1011LPActualUniverse 10 7 5 (erdos1011LPGraphEdge 7 K)).toFinset)
+    (hB : B ⊆ erdos1011DecodeFamily 10 (erdos1011LPActualUniverse 10 7 5 (erdos1011LPGraphEdge 7 K)).toFinset)
+    (hPA : P ⊆ A) (hDC : Erdos1011.DegreeCompatible A B)
+    (hRmask : erdos1011Encode 10 R = 503) (hJmask : erdos1011Encode 10 J = 405)
+    (hdom : ∀ K ∈ B, K.card ≤ Erdos1011.supportHits P K)
+    (hmin : ∀ I ∈ P, ∃ K ∈ B, Erdos1011.supportHits P K = K.card ∧ ¬Disjoint I K)
+    (hR : R = Erdos1011.supportTightUnion P B)
+    (hcov : ∀ v ∈ R, ∃ K ∈ B, Erdos1011.supportHits P K = K.card ∧ v ∈ K)
+    (hnon : ∀ K ∈ B, ¬K ⊆ R → K.card < Erdos1011.supportHits P K)
+    (hprice : ∀ U' : Finset (Finset (Fin 10)), P ⊆ U' → U' ⊆ erdos1011DecodeFamily 10
+      (erdos1011LPActualUniverse 10 7 5 (erdos1011LPGraphEdge 7 K)).toFinset →
+      ∀ a b : Nat, 2 * Erdos1011.supportWeight P ≤ Erdos1011.Packing.Uniform.value U' R J a b)
+    (hcontra : 71 < K.edgeFinset.card + Erdos1011.supportSurplus A B)
+    (hcaps : K.edgeFinset.card ≤ 20 → Erdos1011.supportSurplus A B ≤ 52 →
+      ((erdos1011EncodeFamily 10 A).card ≤ 14 ∧ (erdos1011EncodeFamily 10 B).card ≤ 15) ∨
+      ((erdos1011EncodeFamily 10 A).card ≤ 15 ∧ (erdos1011EncodeFamily 10 B).card ≤ 14))
+    (hcovA : ∀ v : Fin 10, ∃ I ∈ A, v ∈ I) (hcovB : ∀ v : Fin 10, ∃ I ∈ B, v ∈ I)
+    (hrichA : ∀ c : Fin 10 → Fin 3, (∀ i j, K.Adj i j → c i ≠ c j) → ∃ I ∈ A, Erdos1011Rainbow c I)
+    (hrichB : ∀ c : Fin 10 → Fin 3, (∀ i j, K.Adj i j → c i ≠ c j) → ∃ I ∈ B, Erdos1011Rainbow c I) :
+    (noGoodRow R503Model11Bits).Satisfies (erdos1011LPValuation 10 7 (erdos1011LPGraphEdge 7 K) F) := by
+  classical
+  apply noGoodRow_satisfied
+  · intro p hp
+    have hBound : ∀ p ∈ R503Model11Bits, p.1 < 2148 := by decide +kernel
+    exact erdos1011_lpValuation_bounds _ (hBound p hp)
+  · by_contra! hmatch
+    have hpattern : ∀ i j : Fin 10, (i.val,j.val) ∈ erdos1011CandPairs 10 7 → (10*i.val+j.val,R503Model11Edge i.val j.val) ∈ R503Model11Bits := by decide +kernel
+    have hE : ∀ p ∈ erdos1011CandPairs 10 7, erdos1011LPGraphEdge 7 K p.1 p.2 = R503Model11Edge p.1 p.2 := by
+      intro p hp
+      have hmem := erdos1011_mem_candPairs hp
+      have hi : p.1 < 10 := by omega
+      have hj : p.2 < 10 := hmem.2.1
+      have he := hmatch _ (hpattern ⟨p.1,hi⟩ ⟨p.2,hj⟩ hp)
+      rw [erdos1011_lpValuation_edge hi hj] at he
+      cases h1 : erdos1011LPGraphEdge 7 K p.1 p.2 <;> cases h2 : R503Model11Edge p.1 p.2 <;> simp_all
+    have hUE : erdos1011LPActualUniverse 10 7 5 (erdos1011LPGraphEdge 7 K) = erdos1011N41R503Model11U := by
+      rw [structured_lp_actualU_congr hE]
+      decide +kernel
+    have hpart : (erdos1011LPAllOrderedPairs 10).Perm
+        (erdos1011LPCycleOrderedPairs 7 ++ erdos1011LPNonCloseCand 10 7) := by decide +kernel
+    have he := erdos1011_lp_edge_count_of_partition (by decide : 2 ≤ 7) (by decide : 7 ≤ 10) hcyc hpart
+    have hc : (erdos1011CandPairs 10 7).countP (fun e => erdos1011LPGraphEdge 7 K e.1 e.2) =
+      (erdos1011CandPairs 10 7).countP (fun e => R503Model11Edge e.1 e.2) := List.countP_congr (fun p hp => by rw [hE p hp])
+    have hn : (erdos1011CandPairs 10 7).countP (fun e => R503Model11Edge e.1 e.2) = 13 := by decide +kernel
+    rw [hc,hn] at he
+    have hcard : K.edgeFinset.card = 20 := by omega
+    have hordered : ∀ i j : Fin 10, i.val < j.val → K.Adj i j → (i.val,j.val) ∈ erdos1011N41R503Model11Edges ∨ (j.val,i.val) ∈ erdos1011N41R503Model11Edges := by
+      intro i j hij ha
+      have hbase : ∀ i j : Fin 10, i.val < j.val → ((i.val,j.val) ∉ erdos1011CandPairs 10 7 ∨ (i.val=0 ∧ j.val=6)) → (i.val,j.val) ∈ erdos1011N41R503Model11Edges ∨ (j.val,i.val) ∈ erdos1011N41R503Model11Edges := by decide +kernel
+      by_cases hm : (i.val,j.val) ∈ erdos1011CandPairs 10 7
+      · by_cases hz : i.val=0 ∧ j.val=6
+        · exact hbase i j hij (Or.inr hz)
+        · have hb : erdos1011LPGraphEdge 7 K i.val j.val = true := erdos1011_lp_graphEdge_true_of_adj ha (by simpa using hz)
+          rw [hE (i.val,j.val) hm] at hb
+          simp only [R503Model11Edge,Bool.and_eq_true,decide_eq_true_eq] at hb
+          exact Or.inl hb.1
+      · exact hbase i j hij (Or.inl hm)
+    have hEdges : ∀ i j : Fin 10, K.Adj i j → (i.val,j.val) ∈ erdos1011N41R503Model11Edges ∨ (j.val,i.val) ∈ erdos1011N41R503Model11Edges := by
+      intro i j ha
+      rcases lt_or_gt_of_ne (K.ne_of_adj ha) with hij | hji
+      · exact hordered _ _ hij ha
+      · exact (hordered _ _ hji ha.symm).symm
+    have hpr := hprice _ (hPA.trans hA) le_rfl 3 8
+    rw [hUE] at hA hB hpr
+    exact R503Model11_actual hA hB hEdges hPA hDC hRmask hJmask hdom hmin hR hcov hnon hpr (by omega) (hcaps (by omega)) hcovA hcovB hrichA hrichB
+
+#print axioms R503Model11_cut
+end ProofLab.Erdos1011N41

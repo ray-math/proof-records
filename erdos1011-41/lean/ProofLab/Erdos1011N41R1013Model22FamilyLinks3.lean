@@ -1,0 +1,52 @@
+import ProofLab.Erdos1011N41StructuredAllRows
+import ProofLab.Erdos1011N41R1013Model22Leaves3
+namespace ProofLab.Erdos1011N41
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 1000000 in
+theorem erdos1011N41R1013M22_case6_indices :
+    ∀ r ∈ erdos1011StructuredRowsWithFams 10 erdos1011N41R1013Model22Edges erdos1011N41R1013Model22Fams 52 1013 53 [522] [1] 14 15,
+    ∀ p ∈ r.coeffs, p.1 < 256 := by
+  have h : (erdos1011StructuredRowsWithFams 10 erdos1011N41R1013Model22Edges erdos1011N41R1013Model22Fams 52 1013 53 [522] [1] 14 15).all
+      (fun r => r.coeffs.all fun p => p.1 < 256) = true := by decide +kernel
+  intro r hr p hp
+  have h1 := List.all_eq_true.mp h r hr
+  have h2 := List.all_eq_true.mp h1 p hp
+  exact of_decide_eq_true h2
+
+theorem erdos1011N41R1013M22_case6_family_infeasible (A B P : Finset Nat)
+    (h : StructuredZeroExcessHyp 10 (erdos1011IndepMasks 10 erdos1011N41R1013Model22Edges)
+      erdos1011N41R1013Model22Fams 52 1013 53 [522] [1] 14 15 A B P) : False := by
+  apply erdos1011N41R1013StructuredM22_case6_leaf0_infeasible
+    (structuredIndVal (erdos1011IndepMasks 10 erdos1011N41R1013Model22Edges) A B P)
+  · exact structured_zero_excess_all_rows h
+  · exact structuredIndVal_bounds A B P h.zero
+  · exact erdos1011N41R1013M22_case6_indices
+
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 1000000 in
+theorem erdos1011N41R1013M22_case7_indices :
+    ∀ r ∈ erdos1011StructuredRowsWithFams 10 erdos1011N41R1013Model22Edges erdos1011N41R1013Model22Fams 52 1013 53 [522] [1] 15 14,
+    ∀ p ∈ r.coeffs, p.1 < 256 := by
+  have h : (erdos1011StructuredRowsWithFams 10 erdos1011N41R1013Model22Edges erdos1011N41R1013Model22Fams 52 1013 53 [522] [1] 15 14).all
+      (fun r => r.coeffs.all fun p => p.1 < 256) = true := by decide +kernel
+  intro r hr p hp
+  have h1 := List.all_eq_true.mp h r hr
+  have h2 := List.all_eq_true.mp h1 p hp
+  exact of_decide_eq_true h2
+
+theorem erdos1011N41R1013M22_case7_family_infeasible (A B P : Finset Nat)
+    (h : StructuredZeroExcessHyp 10 (erdos1011IndepMasks 10 erdos1011N41R1013Model22Edges)
+      erdos1011N41R1013Model22Fams 52 1013 53 [522] [1] 15 14 A B P) : False := by
+  apply erdos1011N41R1013StructuredM22_case7_leaf0_infeasible
+    (structuredIndVal (erdos1011IndepMasks 10 erdos1011N41R1013Model22Edges) A B P)
+  · exact structured_zero_excess_all_rows h
+  · exact structuredIndVal_bounds A B P h.zero
+  · exact erdos1011N41R1013M22_case7_indices
+
+
+#print axioms erdos1011N41R1013M22_case6_indices
+#print axioms erdos1011N41R1013M22_case6_family_infeasible
+#print axioms erdos1011N41R1013M22_case7_indices
+#print axioms erdos1011N41R1013M22_case7_family_infeasible
+end ProofLab.Erdos1011N41

@@ -1,0 +1,74 @@
+import ProofLab.Erdos1011N41HybridSubsetHelper
+namespace ProofLab.Erdos1011N41
+def n41SharedS10A6L5StarR255J229T3Kind0Row1924 : Erdos1011Row := ⟨[(9, (1 : Int)), (933, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1925 : Erdos1011Row := ⟨[(68, (1 : Int)), (933, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1926 : Erdos1011Row := ⟨[(69, (1 : Int)), (933, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1929 : Erdos1011Row := ⟨[(16, (1 : Int)), (934, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1932 : Erdos1011Row := ⟨[(68, (1 : Int)), (934, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1933 : Erdos1011Row := ⟨[(69, (1 : Int)), (934, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1938 : Erdos1011Row := ⟨[(29, (1 : Int)), (936, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1945 : Erdos1011Row := ⟨[(8, (1 : Int)), (937, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1946 : Erdos1011Row := ⟨[(9, (1 : Int)), (937, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1948 : Erdos1011Row := ⟨[(28, (1 : Int)), (937, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1949 : Erdos1011Row := ⟨[(29, (1 : Int)), (937, (-1 : Int))], none, some (0 : Int)⟩
+def n41SharedS10A6L5StarR255J229T3Kind0Row1951 : Erdos1011Row := ⟨[(69, (1 : Int)), (937, (-1 : Int))], none, some (0 : Int)⟩
+set_option maxRecDepth 65536 in
+def n41SharedS10A6L5StarR255J229T3Kind0Chunk70 : List Erdos1011Row := [n41SharedS10A6L5StarR255J229T3Kind0Row1924,n41SharedS10A6L5StarR255J229T3Kind0Row1925,n41SharedS10A6L5StarR255J229T3Kind0Row1926,n41SharedS10A6L5StarR255J229T3Kind0Row1929,n41SharedS10A6L5StarR255J229T3Kind0Row1932,n41SharedS10A6L5StarR255J229T3Kind0Row1933,n41SharedS10A6L5StarR255J229T3Kind0Row1938,n41SharedS10A6L5StarR255J229T3Kind0Row1945,n41SharedS10A6L5StarR255J229T3Kind0Row1946,n41SharedS10A6L5StarR255J229T3Kind0Row1948,n41SharedS10A6L5StarR255J229T3Kind0Row1949,n41SharedS10A6L5StarR255J229T3Kind0Row1951]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 600000 in
+theorem n41SharedS10A6L5StarR255J229T3Kind0Chunk70_eq : n41SharedS10A6L5StarR255J229T3Kind0Chunk70 = erdos1011LPSelectRows (preColourRows 10 5 6 71 19 2 255 229 3) [1924, 1925, 1926, 1929, 1932, 1933, 1938, 1945, 1946, 1948, 1949, 1951] := by
+  decide +kernel
+theorem n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub : ∀ r ∈ n41SharedS10A6L5StarR255J229T3Kind0Chunk70, r ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  intro r hr
+  rw [n41SharedS10A6L5StarR255J229T3Kind0Chunk70_eq] at hr
+  apply pre_into_rows
+  exact erdos1011_lp_selectRows_mem _ _ hr
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1924_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1924 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact List.mem_cons_self
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1924_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1925_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1925 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ List.mem_cons_self)
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1925_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1926_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1926 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1926_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1929_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1929 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1929_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1932_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1932 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1932_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1933_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1933 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))))
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1933_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1938_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1938 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))))
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1938_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1945_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1945 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))))))
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1945_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1946_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1946 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))))))
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1946_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1948_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1948 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))))))))
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1948_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1949_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1949 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self))))))))))
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1949_sub
+theorem n41SharedS10A6L5StarR255J229T3Kind0Row1951_sub : n41SharedS10A6L5StarR255J229T3Kind0Row1951 ∈ erdos1011LPRows 10 5 6 71 19 2 255 229 3 := by
+  apply n41SharedS10A6L5StarR255J229T3Kind0Chunk70_sub
+  exact (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))))))))))
+#print axioms n41SharedS10A6L5StarR255J229T3Kind0Row1951_sub
+end ProofLab.Erdos1011N41

@@ -1,0 +1,13 @@
+import ProofLab.Erdos1011N41S10A6L5StarR127J101T3SharedRowKind0Chunk100
+import ProofLab.Erdos1011N41S10A6L5StarR127J101T3SharedRowKind0Chunk47
+import ProofLab.Erdos1011N41S10A6L5StarR127J101T3SharedRowKind0Chunk59
+import ProofLab.Erdos1011N41S10A6L5StarR127J101T3SharedRowKind0Chunk84
+namespace ProofLab.Erdos1011N41
+set_option maxRecDepth 65536 in
+def erdos1011LP_n41_s10a6l5star_R127J101t3_sparse64 : List Erdos1011Row := [n41SharedS10A6L5StarR127J101T3Kind0Row1210,n41SharedS10A6L5StarR127J101T3Kind0Row1422,n41SharedS10A6L5StarR127J101T3Kind0Row1889,n41SharedS10A6L5StarR127J101T3Kind0Row1891,n41SharedS10A6L5StarR127J101T3Kind0Row1893,n41SharedS10A6L5StarR127J101T3Kind0Row2226,n41SharedS10A6L5StarR127J101T3Kind0Row2227,n41SharedS10A6L5StarR127J101T3Kind0Row2229,n41SharedS10A6L5StarR127J101T3Kind0Row2230,n41SharedS10A6L5StarR127J101T3Kind0Row2232,n41SharedS10A6L5StarR127J101T3Kind0Row2234]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 600000 in
+theorem erdos1011LP_n41_s10a6l5star_R127J101t3_sparse64_subset : ∀ r ∈ erdos1011LP_n41_s10a6l5star_R127J101t3_sparse64, r ∈ erdos1011LPRows 10 5 6 71 19 2 127 101 3 := by
+  exact (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row1210_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row1422_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row1889_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row1891_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row1893_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row2226_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row2227_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row2229_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row2230_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row2232_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T3Kind0Row2234_sub, (List.nil_subset _)⟩)⟩)⟩)⟩)⟩)⟩)⟩)⟩)⟩)⟩)⟩)
+#print axioms erdos1011LP_n41_s10a6l5star_R127J101t3_sparse64_subset
+end ProofLab.Erdos1011N41

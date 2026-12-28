@@ -1,0 +1,32 @@
+import ProofLab.Erdos1011N41ConditionalS10A5L5R255J229T2Sparse83
+import ProofLab.Erdos1011N41ConditionalS10A5L5R255J229T2Rows
+namespace ProofLab.Erdos1011N41
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_cond_s10a5l5_R255J229t2_leaf166 (x : Nat → Int)
+    (hrows : ∀ r ∈ n41ConditionalR255Rows ++ [⟨[(549, (1 : Int))], none, some (0 : Int)⟩, ⟨[(550, (1 : Int))], some (1 : Int), none⟩, ⟨[(552, (1 : Int))], none, some (0 : Int)⟩, ⟨[(564, (1 : Int))], some (1 : Int), none⟩, ⟨[(556, (1 : Int))], some (1 : Int), none⟩, ⟨[(568, (1 : Int))], some (1 : Int), none⟩, ⟨[(613, (1 : Int))], none, some (0 : Int)⟩],
+      r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ n41ConditionalR255Rows ++ [⟨[(549, (1 : Int))], none, some (0 : Int)⟩, ⟨[(550, (1 : Int))], some (1 : Int), none⟩, ⟨[(552, (1 : Int))], none, some (0 : Int)⟩, ⟨[(564, (1 : Int))], some (1 : Int), none⟩, ⟨[(556, (1 : Int))], some (1 : Int), none⟩, ⟨[(568, (1 : Int))], some (1 : Int), none⟩, ⟨[(613, (1 : Int))], none, some (0 : Int)⟩],
+      ∀ p ∈ r.coeffs, p.1 < 4096) :
+    False := by
+  apply erdos1011_lp_leaf_infeasible_subset (sparse := erdos1011LP_n41_cond_s10a5l5_R255J229t2_sparse83)
+    (cert := [(0, true, 400), (1, true, 90), (2, true, 90), (3, true, 90), (4, true, 90), (5, true, 90), (6, true, 90), (7, true, 90), (8, true, 90), (9, true, 310), (10, true, 40), (11, true, 45), (12, true, 45), (13, true, 45), (14, true, 40), (15, true, 40), (16, true, 400), (17, true, 400), (19, true, 360), (21, true, 400), (22, true, 40), (27, true, 40), (28, true, 40), (29, true, 90), (30, true, 45), (31, true, 45), (32, true, 45), (33, true, 10), (34, true, 30), (35, true, 20), (36, true, 20), (37, true, 40), (38, true, 40), (39, true, 40), (40, true, 54), (41, true, 54), (42, true, 27), (43, true, 54), (44, true, 54), (45, true, 27), (46, true, 9), (47, true, 99), (48, true, 45), (49, true, 45), (50, true, 45), (51, true, 90), (52, true, 40), (53, true, 40), (54, true, 40), (55, true, 40), (56, true, 40), (57, true, 40), (58, true, 40), (59, true, 10), (60, true, 30), (61, true, 40), (62, true, 40), (63, true, 40), (64, true, 5), (65, true, 310), (66, true, 400), (67, true, 400), (68, true, 400), (69, true, 310), (70, true, 310), (71, true, 400), (72, true, 400), (73, true, 360), (74, true, 800), (76, true, 760), (80, true, 90)])
+    (bcert := []) ?_ (by decide +kernel) x hrows hbounds hidx
+  intro r hr
+  exact erdos1011LP_n41_cond_s10a5l5_R255J229t2_sparse83_subset r hr
+
+set_option maxRecDepth 65536 in
+theorem erdos1011_lp_n41_cond_s10a5l5_R255J229t2_leaf167 (x : Nat → Int)
+    (hrows : ∀ r ∈ n41ConditionalR255Rows ++ [⟨[(549, (1 : Int))], none, some (0 : Int)⟩, ⟨[(550, (1 : Int))], some (1 : Int), none⟩, ⟨[(552, (1 : Int))], none, some (0 : Int)⟩, ⟨[(564, (1 : Int))], some (1 : Int), none⟩, ⟨[(556, (1 : Int))], some (1 : Int), none⟩, ⟨[(568, (1 : Int))], none, some (0 : Int)⟩],
+      r.Satisfies x)
+    (hbounds : ∀ j, j < 2148 → 0 ≤ x j ∧ x j ≤ 1)
+    (hidx : ∀ r ∈ n41ConditionalR255Rows ++ [⟨[(549, (1 : Int))], none, some (0 : Int)⟩, ⟨[(550, (1 : Int))], some (1 : Int), none⟩, ⟨[(552, (1 : Int))], none, some (0 : Int)⟩, ⟨[(564, (1 : Int))], some (1 : Int), none⟩, ⟨[(556, (1 : Int))], some (1 : Int), none⟩, ⟨[(568, (1 : Int))], none, some (0 : Int)⟩],
+      ∀ p ∈ r.coeffs, p.1 < 4096) :
+    False := by
+  apply erdos1011_lp_leaf_infeasible_subset (sparse := erdos1011LP_n41_cond_s10a5l5_R255J229t2_sparse83)
+    (cert := [(18, true, 1), (20, true, 1), (23, true, 1), (24, true, 1), (25, true, 1), (26, true, 1), (73, true, 1), (74, true, 1), (76, true, 1), (77, false, 1), (79, true, 3)])
+    (bcert := []) ?_ (by decide +kernel) x hrows hbounds hidx
+  intro r hr
+  exact erdos1011LP_n41_cond_s10a5l5_R255J229t2_sparse83_subset r hr
+
+end ProofLab.Erdos1011N41

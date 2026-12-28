@@ -49,7 +49,7 @@ def main():
         raise ValueError("Missing PDF checksum")
     check_hash(paper / "sharp-matching.pdf", digest[1])
     print("Index links and preprint checksum OK")
-    for name in ("erdos1011-42", "erdos1011-43"):
+    for name in ("erdos1011-41", "erdos1011-42", "erdos1011-43"):
         check_receipt(ROOT / name / "verification" / "final-checks.json")
 
 

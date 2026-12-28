@@ -1,0 +1,15 @@
+import ProofLab.Erdos1011N41S10A6L5StarR127J101T2SharedRowKind0Chunk101
+import ProofLab.Erdos1011N41S10A6L5StarR127J101T2SharedRowKind0Chunk104
+import ProofLab.Erdos1011N41S10A6L5StarR127J101T2SharedRowKind0Chunk81
+import ProofLab.Erdos1011N41S10A6L5StarR127J101T2SharedRowKind0Chunk85
+import ProofLab.Erdos1011N41S10A6L5StarR127J101T2SharedRowKind0Chunk86
+import ProofLab.Erdos1011N41S10A6L5StarR127J101T2SharedRowKind0Chunk87
+namespace ProofLab.Erdos1011N41
+set_option maxRecDepth 65536 in
+def erdos1011LP_n41_s10a6l5star_R127J101t2_sparse65 : List Erdos1011Row := [n41SharedS10A6L5StarR127J101T2Kind0Row1768,n41SharedS10A6L5StarR127J101T2Kind0Row1829,n41SharedS10A6L5StarR127J101T2Kind0Row1830,n41SharedS10A6L5StarR127J101T2Kind0Row1869,n41SharedS10A6L5StarR127J101T2Kind0Row1870,n41SharedS10A6L5StarR127J101T2Kind0Row2156,n41SharedS10A6L5StarR127J101T2Kind0Row2217]
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 600000 in
+theorem erdos1011LP_n41_s10a6l5star_R127J101t2_sparse65_subset : ∀ r ∈ erdos1011LP_n41_s10a6l5star_R127J101t2_sparse65, r ∈ erdos1011LPRows 10 5 6 71 19 2 127 101 2 := by
+  exact (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T2Kind0Row1768_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T2Kind0Row1829_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T2Kind0Row1830_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T2Kind0Row1869_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T2Kind0Row1870_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T2Kind0Row2156_sub, (List.cons_subset.mpr ⟨n41SharedS10A6L5StarR127J101T2Kind0Row2217_sub, (List.nil_subset _)⟩)⟩)⟩)⟩)⟩)⟩)⟩)
+#print axioms erdos1011LP_n41_s10a6l5star_R127J101t2_sparse65_subset
+end ProofLab.Erdos1011N41
