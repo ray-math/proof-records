@@ -38,6 +38,7 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 |---|---|---|---|
 | A051709 | Finiteness of solutions to $\sigma(n)+\varphi(n)-2n=k$ for fixed $k\ge3$, with $n\le(k-1)^3$ | 29 Dec 2026 | [Record](a051709/README.md) |
 | A067787 | Completeness of the list $\pi(\sigma(n))=\varphi(n)$: exactly ten values | 29 Dec 2026 | [Record](a067787/README.md) |
+| A158993 | Completeness of the zeroless digit-$\varphi$ list: exactly fifteen values | 30 Dec 2026 | [Record](a158993/README.md) |
 | A250030 | Ianakiev's Conjecture 2: for $n>5$, $n$ does not divide $S(n)$ except $n=8,9$ | 29 Dec 2026 | [Record](a250030/README.md) |
 | A336687 | Ren's iteration conjecture: iterating $f(n)=\tau(\sigma(n))\sigma(\tau(n))$ reaches one of seven cycles | 29 Dec 2026 | [Record](a336687/README.md) |
 | A361883 | Bala's supercongruence for A361883/A361886, the case $m\ge4$ | 29 Dec 2026 | [Record](a361883/README.md) |
