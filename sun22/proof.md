@@ -1,47 +1,50 @@
-# Sun Conjecture 22 — 일반 홀수 $n$ 증명
+# Sun Conjecture 22 — Proof for General Odd $n$
 
-## 결론
+## Conclusion
 
-$p>5$ 소수, $n\ge1$ 홀수, $\varepsilon=(-1)^{(p-1)/2}$,
-$\mathcal H_{p-1}=\sum_{i=1}^{p-1}1/i$라 두면
+For a prime $p>5$, odd $n\ge1$, $\varepsilon=(-1)^{(p-1)/2}$, and
+$\mathcal H_{p-1}=\sum_{i=1}^{p-1}1/i$,
 
 $$
 \frac{F(pn)-\varepsilon pF(n)}{(pn)^4C_n^3}
 \equiv -\frac34\,\varepsilon\,\frac{\mathcal H_{p-1}}{p^2}\pmod{p^2}
 $$
 
-가 성립한다. 여기서
-$F(n)=\sum_{k=0}^{(n-1)/2}(42k+5)\binom{2k}{k}^3/4096^k$,
-$C_n=\binom{n-1}{(n-1)/2}16^{-(n-1)/2}$이다.
+holds. Here
+$F(n)=\sum_{k=0}^{(n-1)/2}(42k+5)\binom{2k}{k}^3/4096^k$ and
+$C_n=\binom{n-1}{(n-1)/2}16^{-(n-1)/2}$.
 
-핵심 관찰: 2026-12월 노트(iis:2612.01590,
+Key observation: the second exact identity and the double-root factorization
+in §7 of the December 2026 note (iis:2612.01590,
 https://isitsolved.com/journal/2612.01590/a-proof-of-swishers-k-3-supercongruence)
-§7의 두 번째 정확 항등식과 이중근 인수분해는 임의의 $L$·임의의 홀수에 대해
-이미 진술돼 있고, $n=p^{r-1}$ 제한은 그 뒤의 중간점 추정(Lemma 7.5)과
-Theorem 3에만 걸려 있다. 그런데 그 추정의 증명은 $n$이 $p$의 거듭제곱이라는
-사실을 전혀 쓰지 않는다. 아래에서 이를 $s=v_p(n)$ 하나로 통일해 다시 쓰면
-$p\nmid n$인 경우($s=0$)와 $n=p^sm$인 경우가 한 번에 닫힌다.
-$T_n$ 항등식 경로는 필요하지 않다.
+are already stated for arbitrary $L$ and arbitrary odd $n$, and the
+restriction $n=p^{r-1}$ is imposed only on the midpoint estimate
+(Lemma 7.5) and Theorem 3 that follow. But the proof of that estimate does
+not use at all the fact that $n$ is a power of $p$. Rewriting it below,
+unified by the single quantity $s=v_p(n)$, closes the case $p\nmid n$
+($s=0$) and the case $n=p^sm$ at once.
+The $T_n$ identity route is not needed.
 
-아래에서 $O(p^a n^b)$는 $p$-진 부치가 $a+bs$ 이상인 양을 뜻한다
-($s=v_p(n)$). 모든 합동은 $\mathbb Z_p$에서 읽는다.
+Below, $O(p^a n^b)$ denotes a quantity whose $p$-adic valuation is at least
+$a+bs$ ($s=v_p(n)$). All congruences are read in $\mathbb Z_p$.
 
-## 1. 노트 §7에서 가져오는 사실들
+## 1. Facts Taken from §7 of the Note
 
-홀수 $n$에 대해 $\sigma_n=(-1)^{(n-1)/2}$,
+For odd $n$, set $\sigma_n=(-1)^{(n-1)/2}$,
 $a_n=\prod_{1\le i<n}\bigl(1-\frac{n}{2i}\bigr)=\sigma_nC_n$,
-$\binom{n/2}{n}=a_n/2$,
-$\mathcal B_L(X)=\sum_{0\le j<L}\binom{X}{j}^2$로 둔다.
+$\binom{n/2}{n}=a_n/2$, and
+$\mathcal B_L(X)=\sum_{0\le j<L}\binom{X}{j}^2$.
 
-**(A) 정확 항등식** (노트 Lemma 7.1, (7.2)):
+**(A) Exact identity** (note Lemma 7.1, (7.2)):
 
 $$
 F(n)=\sigma_n\,n\,a_n\bigl[4\mathcal B_n(n/2)+a_n^2\bigr].
 $$
 
-**(B) 보간 급수** (노트 Lemma 7.2–7.3). $p\ge7$에서
-$\mathcal L\in p^3\mathbb Z_p\langle X\rangle$는 홀함수이고,
-$\gamma\in p^3\mathbb Z_p$와 $g_1,g_2\in\mathbb Z_p\langle X\rangle$가 있어
+**(B) Interpolation series** (note Lemmas 7.2–7.3). For $p\ge7$,
+$\mathcal L\in p^3\mathbb Z_p\langle X\rangle$ is an odd function, and there
+exist $\gamma\in p^3\mathbb Z_p$ and $g_1,g_2\in\mathbb Z_p\langle X\rangle$
+such that
 
 $$
 \mathcal L'(X)=u_1+3\gamma X^2+p^5X^4g_1(X),\qquad
@@ -52,115 +55,119 @@ $$
 \mathcal L'(X+1)-\mathcal L'(X)=p\sum_{i=1}^{p-1}\frac1{i+pX}.
 $$
 
-또 $E_n(X)=\prod_{1\le v<pn,\,p\nmid v}\bigl(1-\frac{pX}{v}\bigr)$에 대해
-$E_n(X)=\exp(\mathcal L(n-X)+\mathcal L(X)-\mathcal L(n))$이므로
-$E_n(n)=1$, $E_n'(n)=\mathcal L'(n)-\mathcal L'(0)$이고,
+Also, for $E_n(X)=\prod_{1\le v<pn,\,p\nmid v}\bigl(1-\frac{pX}{v}\bigr)$,
+$E_n(X)=\exp(\mathcal L(n-X)+\mathcal L(X)-\mathcal L(n))$, so
+$E_n(n)=1$, $E_n'(n)=\mathcal L'(n)-\mathcal L'(0)$, and
 
 $$
 \frac{a_{pn}}{a_n}=E_n(n/2)=\frac1{\rho(n/2)}.
 $$
 
-**(C) 이중근 인수분해** (노트 Lemma 7.4, 임의의 $L\ge1$):
-$\Delta_L(X)=\mathcal B_{pL}(pX)-\rho(X)\mathcal B_L(X)$라 두면
-$Q_L\in\mathbb Z_p\langle X\rangle$가 있어
+**(C) Double-root factorization** (note Lemma 7.4, arbitrary $L\ge1$):
+setting $\Delta_L(X)=\mathcal B_{pL}(pX)-\rho(X)\mathcal B_L(X)$, there
+exists $Q_L\in\mathbb Z_p\langle X\rangle$ such that
 
 $$
 \Delta_L(X)=L^2\binom{X}{L}^2Q_L(X),
 $$
 
-이고 $Q_L$의 차수 $\ge3$인 계수는 모두 $p^5\mathbb Z_p$에 속한다.
-증명 중의 인수분해
+and all coefficients of $Q_L$ of degree $\ge3$ belong to $p^5\mathbb Z_p$.
+We also use the factorization from the proof,
 $\binom{pX}{pj+t}=\binom{X}{j}E_j(X)G_{j,t}(X)$,
-$G_{j,t}(X)=\prod_{u=1}^{t}\frac{p(X-j)-u+1}{pj+u}$ ($G_{j,0}=1$)도 쓴다.
+$G_{j,t}(X)=\prod_{u=1}^{t}\frac{p(X-j)-u+1}{pj+u}$ ($G_{j,0}=1$).
 
-## 2. 중간점 추정: $v_p(Q_n(n/2))\ge5+3s$ (새 부분)
+## 2. Midpoint Estimate: $v_p(Q_n(n/2))\ge5+3s$ (the New Part)
 
-노트 Lemma 7.5는 $n=p^{r-1}$로 진술됐지만, 아래 증명은 임의의 양의 정수
-$n$에서 그대로 된다.
+Lemma 7.5 of the note is stated for $n=p^{r-1}$, but the proof below works
+verbatim for an arbitrary positive integer $n$.
 
-**$X=0$에서의 값.** $\Delta_n$의 $X^2$ 계수는 $Q_n(0)$이다
-($\binom{X}{n}^2=X^2/n^2+O(X^3)$). 한편
-$\mathcal B_{pn}(pX)$의 $X^2$ 계수는 $p^2\sum_{1\le i<pn}i^{-2}$,
-$\rho\mathcal B_n$의 그것은 $\sum_{1\le j<n}j^{-2}$이므로
-($\rho=1+O(X^3)$, $\mathcal B_n=1+O(X^2)$) $i=pj$ 항이 소거돼
+**Value at $X=0$.** The $X^2$ coefficient of $\Delta_n$ is $Q_n(0)$
+($\binom{X}{n}^2=X^2/n^2+O(X^3)$). Meanwhile, the $X^2$ coefficient of
+$\mathcal B_{pn}(pX)$ is $p^2\sum_{1\le i<pn}i^{-2}$ and that of
+$\rho\mathcal B_n$ is $\sum_{1\le j<n}j^{-2}$, so
+($\rho=1+O(X^3)$, $\mathcal B_n=1+O(X^2)$) the terms with $i=pj$ cancel and
 
 $$
 Q_n(0)=p^2H_2(pn),\qquad
 H_2(pn):=\sum_{\substack{1\le i<pn\\ p\nmid i}}\frac1{i^2}.
 $$
 
-(B)의 차분식을 미분해 $X=0,\dots,n-1$에 대해 합하면
-$\mathcal L''(0)=0$ ($\mathcal L$ 홀함수)이므로
-$\mathcal L''(n)=-p^2H_2(pn)$, 즉 $Q_n(0)=-\mathcal L''(n)$이다.
-(B)를 미분하면 $\mathcal L''(n)=6\gamma n+O(p^5n^3)$이므로
+Differentiating the difference formula in (B) and summing over
+$X=0,\dots,n-1$, since $\mathcal L''(0)=0$ ($\mathcal L$ is odd),
+$\mathcal L''(n)=-p^2H_2(pn)$, i.e. $Q_n(0)=-\mathcal L''(n)$.
+Differentiating (B) gives $\mathcal L''(n)=6\gamma n+O(p^5n^3)$, so
 
 $$
 n^2Q_n(0)=-6\gamma n^3+O(p^5n^5). \tag{2.1}
 $$
 
-**$X=n$에서의 값과 도함수.** (C)를 $L=n+1$에 적용하면
-$\binom{X}{n+1}$이 인수 $(X-n)$을 가지므로 $\Delta_{n+1}$은 $X=n$에서
-이중근을 갖는다. 또
+**Value and derivative at $X=n$.** Applying (C) with $L=n+1$, since
+$\binom{X}{n+1}$ has the factor $(X-n)$, $\Delta_{n+1}$ has a double root
+at $X=n$. Also
 
 $$
 \Delta_{n+1}(X)-\Delta_n(X)
 =\sum_{t=0}^{p-1}\binom{pX}{pn+t}^2-\rho(X)\binom{X}{n}^2.
 $$
 
-(C)의 인수분해에서 $t\ge1$이면 $G_{n,t}$는 인수 $p(X-n)$을 포함하므로
+In the factorization of (C), if $t\ge1$ then $G_{n,t}$ contains the factor
+$p(X-n)$, so
 
 $$
 \Delta_{n+1}(X)-\Delta_n(X)
 =\binom{X}{n}^2\bigl[E_n(X)^2-\rho(X)\bigr]+(X-n)^2h(X)
 $$
 
-($h\in\mathbb Q_p\langle X\rangle$)로 쓸 수 있다.
-$c(X)=\binom{X}{n}^2$라 두면 $c(n)=1$, $\Delta_n(n)=n^2Q_n(n)$이고,
-$X=n$에서의 값과 도함수를 비교하면 $c'(n)$ 항이 소거돼
+($h\in\mathbb Q_p\langle X\rangle$).
+Setting $c(X)=\binom{X}{n}^2$, we have $c(n)=1$,
+$\Delta_n(n)=n^2Q_n(n)$, and comparing the values and derivatives at $X=n$,
+the $c'(n)$ terms cancel, giving
 
 $$
 n^2Q_n(n)=\rho(n)-1,\qquad
 n^2Q_n'(n)=\rho'(n)-2\bigl(\mathcal L'(n)-\mathcal L'(0)\bigr).
 $$
 
-(B)의 전개 $\rho(n)-1=6\gamma n^3+O(p^5n^5)$,
-$\rho'(n)=18\gamma n^2+O(p^5n^4)$,
-$\mathcal L'(n)-\mathcal L'(0)=3\gamma n^2+O(p^5n^4)$를 넣으면
+Inserting the expansions from (B), $\rho(n)-1=6\gamma n^3+O(p^5n^5)$,
+$\rho'(n)=18\gamma n^2+O(p^5n^4)$, and
+$\mathcal L'(n)-\mathcal L'(0)=3\gamma n^2+O(p^5n^4)$,
 
 $$
 n^2Q_n(n)=6\gamma n^3+O(p^5n^5),\qquad
 n^3Q_n'(n)=12\gamma n^3+O(p^5n^5). \tag{2.2}
 $$
 
-**중간점.** 차수 $\le2$인 다항식 $q$는
-$4q(n/2)=q(0)+3q(n)-nq'(n)$을 만족한다. $Q_n$의 차수 $\ge3$ 계수는
-$p^5\mathbb Z_p$에 속하고, 단항식 $X^k$ ($k\ge3$)에서 두 변의 차는
-$\bigl(2^{2-k}-3+k\bigr)n^k$로 부치가 $ks\ge3s$ 이상이므로
-(분모는 2의 거듭제곱이라 $p$ 단원)
+**Midpoint.** A polynomial $q$ of degree $\le2$ satisfies
+$4q(n/2)=q(0)+3q(n)-nq'(n)$. The coefficients of $Q_n$ of degree $\ge3$
+belong to $p^5\mathbb Z_p$, and for a monomial $X^k$ ($k\ge3$) the
+difference of the two sides is
+$\bigl(2^{2-k}-3+k\bigr)n^k$, whose valuation is at least $ks\ge3s$
+(the denominator is a power of 2, hence a $p$-adic unit), so
 
 $$
 4Q_n(n/2)=Q_n(0)+3Q_n(n)-nQ_n'(n)+O(p^5n^3).
 $$
 
-양변에 $n^2$를 곱하고 (2.1), (2.2)를 넣으면
-$(-6+18-12)\gamma n^3=0$이라
+Multiplying both sides by $n^2$ and inserting (2.1), (2.2), since
+$(-6+18-12)\gamma n^3=0$,
 
 $$
-4n^2Q_n(n/2)=O(p^5n^5),\qquad\text{즉}\qquad
+4n^2Q_n(n/2)=O(p^5n^5),\qquad\text{i.e.}\qquad
 v_p\bigl(Q_n(n/2)\bigr)\ge5+3s. \tag{2.3}
 $$
 
-$p\nmid n$이면 $Q_n(n/2)\in p^5\mathbb Z_p$이고, $p\mid n$이면 그만큼
-더 강해진다. $C_n$이 $p$ 단원이 아니어도(예: $p=7$, $n=9$에서
-$v_7(C_9)=1$) 아래 대수에서 $a_n^3$가 정확히 소거되므로 문제없다.
+If $p\nmid n$ then $Q_n(n/2)\in p^5\mathbb Z_p$, and if $p\mid n$ it is
+that much stronger. Even if $C_n$ is not a $p$-adic unit (e.g. $p=7$,
+$n=9$, where $v_7(C_9)=1$), $a_n^3$ cancels exactly in the algebra below,
+so there is no problem.
 
-## 3. 차이의 정확식과 추정
+## 3. Exact Formula for the Difference and the Estimate
 
-$n$이 홀수이므로 $\sigma_{pn}=\varepsilon\sigma_n$이다.
-(C)를 $L=n$, $X=n/2$에 적용하면
-$\mathcal B_{pn}(pn/2)=\rho(n/2)\mathcal B_n(n/2)+\frac14n^2a_n^2Q_n(n/2)$이고,
-$a_{pn}=a_n/\rho(n/2)$와 (A)를 $pn$과 $n$에 적용해 빼면
-$\mathcal B_n(n/2)$ 항이 소거돼
+Since $n$ is odd, $\sigma_{pn}=\varepsilon\sigma_n$.
+Applying (C) with $L=n$, $X=n/2$ gives
+$\mathcal B_{pn}(pn/2)=\rho(n/2)\mathcal B_n(n/2)+\frac14n^2a_n^2Q_n(n/2)$,
+and applying (A) to $pn$ and $n$ with $a_{pn}=a_n/\rho(n/2)$ and
+subtracting, the $\mathcal B_n(n/2)$ terms cancel, giving
 
 $$
 F(pn)-\varepsilon pF(n)
@@ -168,7 +175,7 @@ F(pn)-\varepsilon pF(n)
 +a_{pn}a_n^2n^2Q_n(n/2)\Bigr].
 $$
 
-$C_n=\sigma_na_n$이므로 $(pn)^4C_n^3$로 나누면 ($x=n/2$)
+Since $C_n=\sigma_na_n$, dividing by $(pn)^4C_n^3$ ($x=n/2$),
 
 $$
 \frac{F(pn)-\varepsilon pF(n)}{(pn)^4C_n^3}
@@ -176,17 +183,18 @@ $$
 \left[\rho(x)^{-3}-1+\frac{n^2Q_n(x)}{\rho(x)}\right]. \tag{3.1}
 $$
 
-이제 $\delta=\rho(x)-1=6\gamma x^3+O(p^5n^5)$는 부치가 $3+3s$ 이상이고
-$(1+\delta)^{-3}-1=-3\delta+O(\delta^2)$ (이항계수가 정수)이므로
+Now $\delta=\rho(x)-1=6\gamma x^3+O(p^5n^5)$ has valuation at least
+$3+3s$, and $(1+\delta)^{-3}-1=-3\delta+O(\delta^2)$ (the binomial
+coefficients are integers), so
 
 $$
 \rho(x)^{-3}-1=-18\gamma\Bigl(\frac n2\Bigr)^3+O(p^5n^5)
 =-\frac94\gamma n^3+O(p^5n^5),
 $$
 
-여기서 $O(\delta^2)$의 부치 $6+6s\ge5+5s$를 썼다.
-또 (2.3)에서 $n^2Q_n(x)/\rho(x)$의 부치는 $5+5s$ 이상이다.
-따라서 (3.1)의 대괄호는 $-\frac94\gamma n^3+O(p^5n^5)$이고,
+where we used that $O(\delta^2)$ has valuation $6+6s\ge5+5s$.
+Also, by (2.3), $n^2Q_n(x)/\rho(x)$ has valuation at least $5+5s$.
+Hence the bracket in (3.1) is $-\frac94\gamma n^3+O(p^5n^5)$, and
 
 $$
 \frac{F(pn)-\varepsilon pF(n)}{(pn)^4C_n^3}
@@ -194,13 +202,13 @@ $$
 \lambda_p:=-\frac{9\gamma}{4p^3}\in\mathbb Z_p. \tag{3.2}
 $$
 
-특히 좌변은 $p$-정수이다.
+In particular, the left-hand side is a $p$-adic integer.
 
-## 4. $\lambda_p$의 동정
+## 4. Identification of $\lambda_p$
 
-$n=1$인 경우 §2에서 $Q_1(0)=p^2H_2(p)$이고
-$Q_1(0)=-\mathcal L''(1)=-6\gamma+O(p^5)$이므로
-$-6\gamma\equiv p^2H_2(p)\pmod{p^5}$, 즉
+In the case $n=1$, §2 gives $Q_1(0)=p^2H_2(p)$ and
+$Q_1(0)=-\mathcal L''(1)=-6\gamma+O(p^5)$, so
+$-6\gamma\equiv p^2H_2(p)\pmod{p^5}$, i.e.
 
 $$
 \lambda_p=\frac38\cdot\frac{-6\gamma}{p^3}
@@ -208,47 +216,52 @@ $$
 \qquad H_j:=\sum_{i=1}^{p-1}\frac1{i^j}.
 $$
 
-조화합 쪽은 초등적이다. $p>5$이면 $H_4\equiv0\pmod p$
-($\sum_{i\in\mathbb F_p^\times}i^{-4}=0$, $p-1\nmid4$)이고,
-$i\mapsto p-i$ 치환과 전개
-$(p-i)^{-3}\equiv-i^{-3}-3pi^{-4}\pmod{p^2}$에서
-$2H_3\equiv-3pH_4\equiv0\pmod{p^2}$, 즉 $H_3\in p^2\mathbb Z_p$이다.
-다시 $(p-i)^{-1}\equiv-i^{-1}-pi^{-2}-p^2i^{-3}-p^3i^{-4}\pmod{p^4}$를
-합하면
+The harmonic-sum side is elementary. For $p>5$, $H_4\equiv0\pmod p$
+($\sum_{i\in\mathbb F_p^\times}i^{-4}=0$, $p-1\nmid4$), and from the
+substitution $i\mapsto p-i$ and the expansion
+$(p-i)^{-3}\equiv-i^{-3}-3pi^{-4}\pmod{p^2}$,
+$2H_3\equiv-3pH_4\equiv0\pmod{p^2}$, i.e. $H_3\in p^2\mathbb Z_p$.
+Summing again $(p-i)^{-1}\equiv-i^{-1}-pi^{-2}-p^2i^{-3}-p^3i^{-4}\pmod{p^4}$,
 
 $$
 2\mathcal H_{p-1}\equiv-pH_2\pmod{p^4}
 $$
 
-($H_2\in p\mathbb Z_p$이므로 $\mathcal H_{p-1}\in p^2\mathbb Z_p$).
-따라서 $\frac{H_2}{p}\equiv-\frac{2\mathcal H_{p-1}}{p^2}\pmod{p^2}$이고
+(since $H_2\in p\mathbb Z_p$, $\mathcal H_{p-1}\in p^2\mathbb Z_p$).
+Hence $\frac{H_2}{p}\equiv-\frac{2\mathcal H_{p-1}}{p^2}\pmod{p^2}$ and
 
 $$
 \lambda_p\equiv-\frac34\,\frac{\mathcal H_{p-1}}{p^2}\pmod{p^2}.
 $$
 
-(3.2)와 합치면 원하는 합동이 나온다. $\square$
+Combined with (3.2), this gives the desired congruence. $\square$
 
-## 5. 수치 검증
+## 5. Numerical Verification
 
-`verify.py`(같은 폴더)가 유리수 정확 계산으로 검사한다:
+`verify.py` (same folder) checks by exact rational computation:
 $p\in\{7,11,13,17,19,23,29,31\}$,
-$n\in\{1,3,5,7,9,11,13,15,21,25,27,35,49\}$, $pn\le400$인 75개 경우.
+$n\in\{1,3,5,7,9,11,13,15,21,25,27,35,49\}$, 75 cases with $pn\le400$.
 
-- $\min v_p(\text{좌변}-\text{우변})=2$ — 합동이 $\bmod p^2$에서
-  정확히 성립하고 일반적으로 더 강하지 않음.
-- $\min\bigl(v_p(Q_n(n/2))-(5+3s)\bigr)=0$ — 추정 (2.3)이 sharp함.
-- $p\mid n$인 경우(예: $(7,49)$에서 $v_7(Q)=11=5+3\cdot2$)와
-  $C_n$이 $p$ 단원이 아닌 경우(예: $(7,9)$, $v_7(C_9)=1$) 모두 통과.
+- $\min v_p(\text{left-hand side}-\text{right-hand side})=2$ — the
+  congruence holds exactly $\bmod p^2$ and is in general no stronger.
+- $\min\bigl(v_p(Q_n(n/2))-(5+3s)\bigr)=0$ — the estimate (2.3) is sharp.
+- Cases with $p\mid n$ (e.g. $(7,49)$, where $v_7(Q)=11=5+3\cdot2$) and
+  cases where $C_n$ is not a $p$-adic unit (e.g. $(7,9)$, $v_7(C_9)=1$)
+  all pass.
 
-## 6. 의존성과 남은 확인
+## 6. Dependencies and Remaining Checks
 
-- 새 부분은 §2의 일반화와 §3의 정규화뿐이며, 막힌 지점은 없다.
-  $p\nmid n$ 조각과 $n=p^sm$ 조각이 $s=v_p(n)$ 하나로 통일된다.
-- 의존하는 것은 노트 §7의 Lemma 7.1–7.4뿐이다. 그 노트는 AI 보조로
-  작성됐고 인간 심사를 받지 않았다고 명시돼 있으므로, 완전한 확신에는
-  Lemma 7.2($\kappa=5$ 전개)와 Lemma 7.4(이중근 인수분해)의 독립 검독이
-  남는다. 두 보조정리 모두 임의의 $L$·홀수 $n$으로 진술돼 있어
-  일반화에 추가 가정이 필요하지는 않다.
-- 성공 가능성: 노트 보조정리를 전제하면 증명은 완결(약 95% 이상).
-  보조정리 자체의 오류 가능성까지 포함하면 약 85–90%로 본다.
+- The new part is only the generalization in §2 and the normalization in §3,
+  and there are no sticking points.
+  The piece with $p\nmid n$ and the piece with $n=p^sm$ are unified by the
+  single quantity $s=v_p(n)$.
+- What is depended on is only Lemmas 7.1–7.4 of §7 of the note. Since that
+  note is stated to have been written with AI assistance and not to have
+  undergone human review, complete confidence still requires an independent
+  reading of Lemma 7.2 (the $\kappa=5$ expansion) and Lemma 7.4 (the
+  double-root factorization). Both lemmas are stated for arbitrary $L$ and
+  odd $n$, so the generalization needs no additional assumptions.
+- Probability of success: assuming the lemmas of the note, the proof is
+  complete (about 95% or more).
+  Including the possibility of error in the lemmas themselves, it is put at
+  about 85–90%.

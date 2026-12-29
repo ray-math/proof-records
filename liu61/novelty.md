@@ -1,71 +1,70 @@
-# Liu Conjecture 6.1 신규성 확인 (2026-12-29)
+# Liu Conjecture 6.1 Novelty Check (2026-12-29)
 
-## 결론
+## Conclusion
 
-- **Conjecture 6.1 전체는 신규 아님.** F 가지는 이미 완전 해결 주장이 있다.
-- **남은 후보는 B 가지의 모든 n 증명뿐.** 아래 출처들에서 B 전체 증명은 못 찾았다.
-- 단, 경쟁자가 이미 추적 중이다(아래 atlas). 선점 경쟁 있음.
+- **Conjecture 6.1 as a whole is not new.** For the F branch, a claim of complete resolution already exists.
+- **The only remaining candidate is a proof of the B branch for all n.** I found no proof of B in full in the sources below.
+- However, a competitor is already tracking it (see the atlas below). There is a race for priority.
 
-원문: Ji-Cai Liu, arXiv:2403.19503v2, Conjecture 6.1 — p≥5, 수열 B·F,
-u_np ≡ u_n + (1/2)p²(p/3)B_{p−2}(1/3)·U_n (mod p³), U_n은 p 무관 정수열.
-B의 U 시작값 3, 36, 243, 1008, … / F의 U 시작값 10, 240, 3780, …
+Original: Ji-Cai Liu, arXiv:2403.19503v2, Conjecture 6.1 — p≥5, sequences B·F,
+u_np ≡ u_n + (1/2)p²(p/3)B_{p−2}(1/3)·U_n (mod p³), where U_n is an integer sequence independent of p.
+Initial values of U for B: 3, 36, 243, 1008, … / for F: 10, 240, 3780, …
 https://arxiv.org/html/2403.19503v2/
 
-## F 가지: 이미 해결 (중요)
+## F branch: already resolved (important)
 
-GitHub `sapinedamo/supercongruences-atlas`(Hexagon δζ 논문 저자 Pineda Montoya의
-우선권 카탈로그, 2026-12-26~28 갱신) AT-008 = Liu 6.1-F:
+GitHub `sapinedamo/supercongruences-atlas` (the priority catalog by Pineda Montoya, author of the Hexagon δζ paper, updated 2026-12-26~28), AT-008 = Liu 6.1-F:
 "Public full-proof claim", Guo-Shuai Mao (2023-12),
-doi:10.13140/RG.2.2.23378.73922 (ResearchGate 프리프린트).
-F_n=(−1)^n Q_n 대입으로 U_n=10n²F_{n−1} (초기값 10, 240, 3780 일치).
-즉 F의 Bernoulli 계수는 이미 명시·증명 주장됨. 새로 주장하면 안 됨.
-(주의: Mao 원문 자체는 직접 열람 못 함 — atlas의 판정을 인용한 것.
-착수 전 RG 원문 확인 권장.)
+doi:10.13140/RG.2.2.23378.73922 (ResearchGate preprint).
+Substituting F_n=(−1)^n Q_n gives U_n=10n²F_{n−1} (initial values 10, 240, 3780 agree).
+That is, the Bernoulli coefficient for F has already been made explicit and claimed as proved. It must not be claimed as new.
+(Caution: I did not read Mao's original itself directly — this cites the atlas's judgment.
+Checking the RG original before starting is recommended.)
 
-## B 가지: 부분 결과만
+## B branch: partial results only
 
-같은 atlas AT-007 = Liu 6.1-B: "Public partial proof" 1건.
+The same atlas, AT-007 = Liu 6.1-B: 1 case of "Public partial proof".
 Guo-Shuai Mao, Chen Zhang (2023-05), doi:10.13140/RG.2.2.23176.19205/1 —
-n=1,2,3만 (Sun의 원래 경우). 모든 n 증명 주장 없음.
-atlas review_230.csv도 "A few initial values do not establish the all-n statement."
+only n=1,2,3 (Sun's original cases). No claim of a proof for all n.
+The atlas's review_230.csv also says "A few initial values do not establish the all-n statement."
 
-## 출처별 조회 결과
+## Results by source
 
-### Formal Conjectures (google-deepmind/formal-conjectures) 내부
-GitHub 코드검색 (2026-12-29):
-- `"2403.19503" repo:…` 0건, `"Ji-Cai Liu" repo:…` 0건, 이슈검색 arXiv 번호 0건.
-- `Apery` 3건·`supercongruence` 8건은 OEIS/Wikipedia 항목으로 무관.
-→ 이 추측 자체가 저장소에 없음 (형식화도, 해결 표시도 없음).
+### Inside Formal Conjectures (google-deepmind/formal-conjectures)
+GitHub code search (2026-12-29):
+- `"2403.19503" repo:…` 0 hits, `"Ji-Cai Liu" repo:…` 0 hits, issue search for the arXiv number 0 hits.
+- The 3 hits for `Apery` and 8 for `supercongruence` are OEIS/Wikipedia entries and unrelated.
+→ This conjecture itself is not in the repository (neither a formalization nor a resolved marker).
 
-### Palomar 직접 조회
-공식 데이터 API `data.palomar-registry.org/api/v1/results` (revision 4680):
+### Palomar, direct query
+Official data API `data.palomar-registry.org/api/v1/results` (revision 4680):
 q="Liu Apery Bernoulli supercongruence", "supercongruence Bernoulli",
-"Ji-Cai Liu", "Apery-like Bernoulli" 모두 entries=[].
-→ Lean 등록 증명 없음.
+"Ji-Cai Liu", "Apery-like Bernoulli" all entries=[].
+→ No registered Lean proof.
 
 ### Zenodo / SSRN
-- Zenodo: site 검색 `"Ji-Cai Liu" supercongruence`, `"2403.19503"` 관련 B·F 증명 없음.
-  관련 기록은 Blanco Gómez의 δ 등 7개 수열 프리프린트(doi:10.5281/zenodo.24071393 등)와
-  Hexagon 보충자료뿐. (Zenodo API 직접 조회는 403 차단 — 이 경로는 미확인으로 남음.)
-- SSRN: site 검색 `"Ji-Cai Liu"`, `"2403.19503"`, supercongruence Bernoulli 모두 해당 없음.
+- Zenodo: site searches for `"Ji-Cai Liu" supercongruence` and `"2403.19503"` show no related B·F proof.
+  The related records are only Blanco Gómez's preprints on 7 sequences including δ (doi:10.5281/zenodo.24071393, etc.) and
+  Hexagon supplementary materials. (Direct query of the Zenodo API was blocked with 403 — this route remains unchecked.)
+- SSRN: site searches for `"Ji-Cai Liu"`, `"2403.19503"`, and supercongruence Bernoulli all show nothing relevant.
 
-### GitHub 전체
-- `"Liu Conjecture 6.1"` 코드검색 0건. `"2403.19503"` 26건은 대부분 위 atlas와 RSS 수집.
-- `farilyaz/MathProofs`: B·F 포함 15개 sporadic 수열의 보간(interpolation) 초안 있음.
-  단 repo 내 `Bernoulli` 검색 0건 — Bernoulli 계수 공식 증명이 아님 (다른 명제).
-- Blanco Gómez 7개 수열(Franel, Apéry, Domb, δ, ε, C, E)에 B·F 없음.
+### GitHub as a whole
+- Code search for `"Liu Conjecture 6.1"`: 0 hits. The 26 hits for `"2403.19503"` are mostly the atlas above and RSS collections.
+- `farilyaz/MathProofs`: has interpolation drafts for 15 sporadic sequences including B·F.
+  However, searching for `Bernoulli` within the repo gives 0 hits — this is not a proof of the Bernoulli coefficient formula (a different statement).
+- Blanco Gómez's 7 sequences (Franel, Apéry, Domb, δ, ε, C, E) do not include B·F.
 
-### 자매 Hexagon δζ 해결 주장 — B·F 포함 여부: 포함 안 함
+### Sister Hexagon δζ resolution claims — do they include B·F: no
 - Hexagon 2612.08028 "The Two All-n Branches of Liu's Conjecture 6.2" (2026-12-26):
-  δ·ζ만, mod p⁴, B_{p−3} 계수. B·F 언급 없음. https://hexagonmath.org/2612.08028
+  δ·ζ only, mod p⁴, B_{p−3} coefficient. No mention of B·F. https://hexagonmath.org/2612.08028
 - Hexagon 2612.08950v1 "Liu's Two Supercongruences…" (2026-12-27):
-  δ·ζ만. B·F 없음. https://hexagonmath.org/2612.08950v1
-- Hexagon에서 "Liu's Conjecture 6.1" 검색해도 B·F 논문 없음.
+  δ·ζ only. No B·F. https://hexagonmath.org/2612.08950v1
+- Searching Hexagon for "Liu's Conjecture 6.1" also yields no B·F paper.
 
-## 판정
+## Judgment
 
-- 신규성 있는 목표: **B 가지 모든 n, 계수 U_n 명시** 하나뿐.
-- F는 Mao 2023 선행, δζ는 Hexagon 2026-12 선행 주장 — 둘 다 제외.
-- 경쟁 신호: atlas 저자들이 AT-007을 partial로 추적 중이고 12-26에 검색 기록까지 남김.
-  B를 노리는 사람이 이미 있을 수 있음. 착수하면 속도 중요.
-- 남은 빈틈: Mao RG 원문 2건 직접 확인, Zenodo API(403) 재확인.
+- The only novel target: **the B branch for all n, with the coefficient U_n made explicit**.
+- F has Mao 2023 as a prior claim, and δζ has the Hexagon 2026-12 prior claim — exclude both.
+- Competition signal: the atlas authors are tracking AT-007 as partial and even left a search record on 12-26.
+  Someone may already be aiming at B. If we start, speed matters.
+- Remaining gaps: direct checking of the 2 Mao RG originals, and re-checking the Zenodo API (403).

@@ -1,122 +1,113 @@
-# A380756 적대적 검증
+# A380756 adversarial verification
 
-날짜: 2026-12-29. 대상: proof.md, verify.py.
-범위: proof.md에 적힌 정의(z=이진 전개 0의 개수, a(n)=미사용 양의 정수 중
-gcd(m,n)=1, z(m)=z(n)인 최소 m)를 전제. OEIS 원문 정의와의 일치와
-신규성은 이번 검증 범위 밖.
+Date: 2026-12-29. Subject: proof.md, verify.py.
+Scope: this assumes the definitions as stated in proof.md (z = the number of zeros in the binary expansion, a(n) = the smallest unused positive integer m with
+gcd(m,n)=1 and z(m)=z(n)). Agreement with the original OEIS definition and
+novelty are outside the scope of this verification.
 
-## 결론
+## Conclusion
 
-세 식 모두 맞다. 단, proof.md 본문 그대로는 빈틈이 있다: 도입부의
-거짓 문장 1개, 근거 생략 2종, 경우 (iv)의 잘못된 인용 1개.
-전부 메울 수 있고, (iv)는 아예 삭제 가능하다. 아래 수리 논증을 넣으면
-종이 증명으로 완전하다.
+All three formulas are correct. However, proof.md as written has gaps: one false
+sentence in the introduction, two kinds of omitted justification, and one incorrect citation in case (iv).
+All of them can be filled, and (iv) can be deleted outright. With the repair arguments below inserted, it is a complete paper proof.
 
-## 1. 후보 존재성 (m_t) — 통과, 사소한 단서 2개
+## 1. Existence of candidates (m_t) — passes, with two minor caveats
 
-m_t = (2^t-1)2^(z+1)+1, t는 φ(u)의 양의 배수, n=2^e·u (u 홀수).
+m_t = (2^t-1)2^(z+1)+1, t a positive multiple of φ(u), n=2^e·u (u odd).
 
-- 0 개수: (2^t-1)은 1이 t개, 거기에 2^(z+1)을 곱하면 뒤에 0이 z+1개,
-  +1은 마지막 0만 1로 바꾼다(자리올림 없음). 결과는 1^t 0^z 1이라
-  z(m_t)=z. z=0인 경우도 1^t1이라 0개로 맞다. t>=1이 필수인데
-  "양의 배수"라 t>=φ(u)>=1로 보장된다. 통과.
-- gcd: u 홀수라 gcd(2,u)=1, 오일러로 2^t≡1 (mod u),
-  m_t≡1 (mod u)라 gcd(m_t,u)=1. m_t는 홀수((2^t-1)2^(z+1)이 짝수)
-  라 2^e와도 서로소. 따라서 gcd(m_t,n)=1. 통과.
-  단서: u=1이면 φ(1)=1, mod 1 합동은 자명하게 성립하나 본문이
-  언급하지 않았다. 또 본문 중간 "m_t ≡ 2^(z+1)-1..."은 틀린 식을
-  썼다 지운 흔적이라 삭제해야 한다(뒤의 정확한 식이 맞다).
-- 무한성: t를 키우면 m_t가 엄격히 커져 서로 다른 후보 무한개.
-  단계 n에서는 사용된 값이 유한개뿐이라 미사용 후보가 남는다.
-  즉 a가 모든 n에서 정의된다. 통과.
+- Zero count: (2^t-1) consists of t ones; multiplying by 2^(z+1) appends z+1 zeros,
+  and +1 changes only the last zero to a one (no carry). The result is 1^t 0^z 1, so
+  z(m_t)=z. The case z=0 also works, giving 1^t1 with 0 zeros. t>=1 is essential and is
+  guaranteed by "positive multiple", since t>=φ(u)>=1. Passes.
+- gcd: since u is odd, gcd(2,u)=1, and by Euler 2^t≡1 (mod u),
+  so m_t≡1 (mod u) and gcd(m_t,u)=1. m_t is odd ((2^t-1)2^(z+1) is even),
+  so it is also coprime to 2^e. Hence gcd(m_t,n)=1. Passes.
+  Caveats: if u=1 then φ(1)=1 and the congruence mod 1 holds trivially, but the text does not
+  mention this. Also, the intermediate expression "m_t ≡ 2^(z+1)-1..." in the text is a
+  leftover of a wrong formula that was written and then deleted, and should be removed (the correct formula after it is right).
+- Infinitude: as t grows, m_t strictly increases, giving infinitely many distinct candidates.
+  At step n only finitely many values have been used, so an unused candidate remains.
+  That is, a is defined for all n. Passes.
 
-수치로도 확인: n<2000, t=φ(u),2φ(u),3φ(u)에서 z(m_t)=z(n),
-gcd=1, 홀수, 증가를 전수 확인했다.
+This was also checked numerically: for n<2000 and t=φ(u),2φ(u),3φ(u), the conditions z(m_t)=z(n),
+gcd=1, oddness, and increase were verified exhaustively.
 
-## 2. 일반 보조정리 경우 분석 — 결론 맞음, 본문에 빈틈
+## 2. Case analysis in the general lemma — conclusion correct, gaps in the text
 
-전제 확인: a가 전함수(위 후보 무한성)이고 값들이 서로 다름(단사성)은
-정의에서 바로 나오나 본문이 명시하지 않았다. 아래 두 곳에서 필요하다.
+Checking the premises: that a is a total function (from the infinitude of candidates above) and that its values are distinct (injectivity) follow
+immediately from the definition, but the text does not state this explicitly. Both are needed in the two places below.
 
-- 도입부 "s가 값으로 등장했다면 그 원상은 s보다 작다": **거짓.**
-  반례: 실제 수열에서 a(5)=2라 s=2의 원상은 5>s다. 괄호 안 단서가
-  있어도 이 문장 자체는 삭제해야 한다. 다행히 뒤 경우 분석이 이
-  문장에 실제로 의존하지는 않는다(아래 수리 참조).
-- (i) j<s, s=a(j): 귀납 가설 a(a(j))=j에서 a(s)=j, a(a(s))=s. 통과.
-- (ii) s 미등장, m=a(s)<s: m 단계에서 s는 미사용(s가 j<m<s에서
-  등장했다면 s 이전 등장이라 모순)이고 R(m,s) 대칭이라 a(m)<=s.
-  a(m)=t<s이면 m<s라 귀납 가설로 a(t)=a(a(m))=m, 즉 m이 인덱스
-  t<s에서 이미 등장해 a(s)=m(미사용 선택)과 모순. 통과.
-  단, "a(t)=m"의 근거(귀납 가설을 m에 적용)를 본문이 생략했다.
-- (iii) s 미등장, m>s: 핵심 주장 "s는 인덱스 m 이전에도 미등장"의
-  하위 경우 s<j<m, a(j)=s에서 "j가 s 단계의 미사용 후보"라는
-  대목에 근거가 없다. j가 i<s에서 등장했다면(a(i)=j) 귀납 가설로
-  a(j)=i인데 a(j)=s라 i=s, 모순 — 이 한 줄이 필요하다.
-  또 t=a(m)<s일 때 "a(t)=m"도 근거 생략: t<s라 귀납 가설
-  a(a(t))=t이고 a(m)=t이므로 단사성으로 a(t)=m이다(m>s라 귀납
-  가설을 m에 직접 못 쓴다). 이 두 줄을 넣으면 통과.
-- m=s인 경우: (ii)(iii) 어디에도 없고 (iv)의 j=s가 받는다.
-  빠진 건 아니나 배치가 혼란스럽다.
-- (iv): **불필요하고 인용이 틀렸다.** (i)이 아니면 (ii)(iii)+m=s로
-  이미 끝난다. 게다가 "m<j이면 (ii) 논증"은 틀렸다: (ii)는 m<s를
-  요구하는데 s<m<j가 가능하고 그때는 (iii)이다. 또 a(s)<=j에도
-  위와 같은 j 미사용 근거가 필요하다. (iv) 전체 삭제가 맞다.
+- The introductory claim "if s has appeared as a value, its preimage is smaller than s": **false.**
+  Counterexample: in the actual sequence a(5)=2, so the preimage of s=2 is 5>s. Even with the parenthetical caveat,
+  this sentence itself must be deleted. Fortunately, the subsequent case analysis does not actually depend on it (see the repair below).
+- (i) j<s, s=a(j): from the inductive hypothesis a(a(j))=j we get a(s)=j and a(a(s))=s. Passes.
+- (ii) s has not appeared, m=a(s)<s: at step m, s is unused (if s had appeared at some j<m<s,
+  that would be an appearance before s, a contradiction) and R(m,s) holds by symmetry, so a(m)<=s.
+  If a(m)=t<s, then since m<s the inductive hypothesis gives a(t)=a(a(m))=m, i.e. m already
+  appeared at index t<s, contradicting a(s)=m (the choice of an unused value). Passes.
+  However, the text omits the justification for "a(t)=m" (applying the inductive hypothesis to m).
+- (iii) s has not appeared, m>s: in the subcase s<j<m, a(j)=s of the key claim "s has not appeared before index m either", the passage asserting that "j is an unused candidate at step s"
+  has no justification. If j had appeared at some i<s (a(i)=j), the inductive hypothesis would give
+  a(j)=i, but a(j)=s, so i=s, a contradiction — this one line is needed.
+  Also, when t=a(m)<s, the claim "a(t)=m" lacks justification: since t<s, the inductive hypothesis gives
+  a(a(t))=t, and a(m)=t, so injectivity gives a(t)=m (the inductive hypothesis cannot be applied
+  directly to m, since m>s). Inserting these two lines makes it pass.
+- The case m=s: it is in neither (ii) nor (iii), and is handled by the j=s case of (iv).
+  It is not missing, but the arrangement is confusing.
+- (iv): **unnecessary, and the citation is wrong.** If (i) does not hold, (ii)+(iii)+m=s already finish the proof.
+  Moreover, "if m<j, the argument of (ii)" is wrong: (ii) requires m<s, but s<m<j is possible,
+  and then it is case (iii). The claim a(s)<=j also needs the same justification that j is unused, as above. All of (iv) should be deleted.
 
-### 수리된 논증 (경우 분석 교체안)
+### Repaired argument (replacement for the case analysis)
 
-강한 귀납, m=a(s). s=a(j)인 j<s가 있으면 (i)로 끝. 아니면 s는
-인덱스 s 이전 미등장. m=s면 끝. s가 인덱스 m 이전에도 미등장임을
-보인다: a(j)=s인 j<m이 있으면 j<s는 가정에, j=s는 m=s 아님에 모순,
-s<j<m이면 j는 s 이전 미사용(등장했다면 a(i)=j, i<s, 귀납 가설로
-a(j)=i=s라 모순)이고 R(s,j)라 m=a(s)<=j<m 모순. 따라서 m 단계에서
-s가 미사용 후보라 a(m)<=s. a(m)=t<s이면 귀납 가설 a(a(t))=t=a(m)과
-단사성으로 a(t)=m, m이 t<s에서 등장해 모순. 따라서 a(m)=s. ∎
+Strong induction, m=a(s). If s=a(j) for some j<s, we are done by (i). Otherwise s has not appeared
+before index s. If m=s we are done. We show s has not appeared before index m either:
+if a(j)=s for some j<m, then j<s contradicts the assumption and j=s contradicts m≠s, while
+if s<j<m then j is unused before s (if it had appeared, a(i)=j for some i<s, and the inductive hypothesis gives
+a(j)=i=s, a contradiction) and R(s,j) holds, so m=a(s)<=j<m, a contradiction. Hence at step m,
+s is an unused candidate, so a(m)<=s. If a(m)=t<s, the inductive hypothesis gives a(a(t))=t=a(m), and
+injectivity gives a(t)=m, so m appeared at t<s, a contradiction. Therefore a(m)=s. ∎
 
-무작위 대칭 관계 30개(꼬리 구간 전체 연결로 후보 무한성 보장)에서도
-탐욕 수열의 자기역원을 수치 확인했다(반례 없음).
+The self-inverse property of the greedy sequence was also checked numerically for 30 random symmetric relations (with infinitude of candidates guaranteed by fully connecting a tail interval), with no counterexample.
 
-## 3. 경계 공식 — 통과, 최소성 근거 보충 필요
+## 3. Boundary formulas — pass, justification of minimality needs supplementing
 
-- z(2^k)=k, 후보는 z(m)=k인 홀수 m. 본문은 최소값이 2^(k+1)+1
-  (이진수 1 0^k 1)이라 단언만 했다. 근거: k>=1이라 m≠1, 이진
-  길이를 L이라 하면 맨 앞 1과 맨 끝 1(홀수)이 서로 다른 자리이고
-  0이 k개라 L>=k+2, m>=2^(L-1)+1>=2^(k+1)+1. 등호는 그 패턴뿐.
-- 미등장: a(j)=2^(k+1)+1인 j<2^k가 있으면 z(j)=k인데 j<2^k면
-  이진 길이가 k 이하라 z(j)<=k-1. 모순. 통과. 따라서 그 값이
-  미사용 후보 중 최소라 a(2^k)=2^(k+1)+1.
-- 셋째 식: 자기역원에서 a(2^(k+1)+1)=2^k (k>=1), 인덱스를 바꾸면
-  k>1에서 a(2^k+1)=2^(k-1). 통과.
-- 범위 sharp: k=0이면 a(1)=1≠3, 셋째 식 k=1이면 a(3)=7≠1이라
-  k>=1, k>1 조건을 넓힐 수 없다.
+- z(2^k)=k, and candidates are odd m with z(m)=k. The text merely asserts that the minimum is 2^(k+1)+1
+  (binary 1 0^k 1). Justification: since k>=1, m≠1, and if the binary length is L, then the leading 1 and the trailing 1 (m odd) are in different positions
+  and there are k zeros, so L>=k+2 and m>=2^(L-1)+1>=2^(k+1)+1. Equality holds only for that pattern.
+- Non-appearance: if a(j)=2^(k+1)+1 for some j<2^k, then z(j)=k, but j<2^k has binary length at most k,
+  so z(j)<=k-1. Contradiction. Passes. Hence that value is the smallest unused candidate, so a(2^k)=2^(k+1)+1.
+- Third formula: from the self-inverse property, a(2^(k+1)+1)=2^k (k>=1), and reindexing gives
+  a(2^k+1)=2^(k-1) for k>1. Passes.
+- The ranges are sharp: for k=0, a(1)=1≠3, and for the third formula with k=1, a(3)=7≠1, so the conditions k>=1 and k>1 cannot be widened.
 
-## 4. verify.py — 결과 맞음, 검사 범위 한계 있음
+## 4. verify.py — results correct, limits on the scope of the checks
 
-원본 실행: 첫 항 1,5,7,9,2,11,3,17,4,19, 위반 0, 경계 ok,
+Original run: first terms 1,5,7,9,2,11,3,17,4,19, 0 violations, boundary formulas ok,
 max a(n)/n=2.5.
 
-공격 지점:
-- 후보 버킷이 m<=4N=200000으로 잘려 있고, 못 찾으면 a[n]=0이
-  조용히 남는다. 다만 그 경우 a[a[n]]=a[0]=0≠n이라 위반으로
-  잡히므로, 이번 실행의 "위반 0"이 사후적으로 cap이 안 걸렸음을
-  보장한다. 그래도 assert a[n]!=0을 넣는 게 맞다.
-- 자기역원 검사는 a(n)<=N인 n만 한다. a(n)>50000인 n은 미검사다
-  (개수는 아래 독립 재구현 참조). proof.md의 "n<=50000 전수"는
-  이 단서가 붙어야 정확하다(본문 괄호에 있긴 하다).
-- 단사성·R 성립·최소성은 직접 검사하지 않으나 구성상 보장된다.
+Points of attack:
+- The candidate bucket is truncated at m<=4N=200000, and if nothing is found, a[n]=0
+  silently remains. However, in that case a[a[n]]=a[0]=0≠n, so it would be caught as a violation;
+  hence the "0 violations" in this run guarantees a posteriori that the cap was never hit.
+  Still, an assert a[n]!=0 should be added.
+- The self-inverse check is performed only for n with a(n)<=N. Cases with a(n)>50000 are unchecked
+  (for the count, see the independent reimplementation below). The "exhaustive for n<=50000" in proof.md
+  needs this caveat to be accurate (it is present in a parenthesis in the text).
+- Injectivity, that R holds, and minimality are not checked directly, but are guaranteed by construction.
 
-독립 재구현 2종으로 확인했다.
-- 버킷 없는 단순 스캔(m=1,2,... 전부 검사, z는 점화식
-  z(2m)=z(m)+1, z(2m+1)=z(m))으로 n<=3000 계산: 첫 항 일치.
-- C 재구현(z=비트길이-팝카운트, 자체 gcd)으로 n<=120000 계산:
-  첫 항 일치, 중복 0, R 위반 0, 경계 공식 k<=16 성립.
-  n<=50000 중 a(n)>50000인 경우가 4825개(max a(n)=98305)라
-  원본 verify.py는 이 4825개를 검사하지 않은 것이 맞고, 확장
-  계산으로 n<=50000 전체 자기역원 위반 0을 확인했다.
-  n<=120000에서도 a(n)<=120000인 경우 위반 0(미검사 11779개).
+This was confirmed with two independent reimplementations.
+- A simple scan without buckets (checking all m=1,2,..., with z computed by the recurrence
+  z(2m)=z(m)+1, z(2m+1)=z(m)) for n<=3000: first terms agree.
+- A C reimplementation (z = bit length − popcount, its own gcd) for n<=120000:
+  first terms agree, 0 duplicates, 0 violations of R, boundary formulas hold for k<=16.
+  Among n<=50000 there are 4825 cases with a(n)>50000 (max a(n)=98305), so it is correct that the
+  original verify.py did not check these 4825 cases, and the extended computation confirmed 0 violations of the self-inverse property for all n<=50000.
+  For n<=120000 as well, there are 0 violations in the cases with a(n)<=120000 (11779 unchecked).
 
-## 최종 판정
+## Final verdict
 
-- 자기역원·경계 공식: 수리 논증 반영 시 완전한 종이 증명.
-- 고칠 곳: 도입부 거짓 문장 삭제, (iv) 삭제, 미사용/a(t)=m 근거
-  두 줄 추가, 경계 최소성 근거 추가, m_t 중간 오식 삭제, u=1 단서.
-- 순열성을 주장하지 않는다는 범위 표기는 본문대로 유지할 것.
+- Self-inverse property and boundary formulas: with the repaired argument incorporated, a complete paper proof.
+- Fixes needed: delete the false introductory sentence, delete (iv), add the two lines justifying unusedness / a(t)=m,
+  add the justification of boundary minimality, delete the erroneous intermediate formula for m_t, and add the u=1 caveat.
+- The scope statement that permutativity is not claimed should be kept as in the text.

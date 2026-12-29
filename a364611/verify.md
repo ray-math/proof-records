@@ -1,152 +1,150 @@
-# A364611 D(p) 경계 공식 증명 — 적대적 검증
+# A364611 D(p) boundary formulas: adversarial verification of the proof
 
-대상: `proof.md` (소수 $p\ge5$, $a_p(p^m-1)=2^{(p-1)m-1}$,
-$a_p(p^m-2)=3^{m-1}2^{(p-2)m-1}$). 신규성·순열성은 범위 밖.
+Subject: `proof.md` (prime $p\ge5$, $a_p(p^m-1)=2^{(p-1)m-1}$,
+$a_p(p^m-2)=3^{m-1}2^{(p-2)m-1}$). Novelty and permutativity are out of scope.
 
-## 결론
+## Conclusion
 
-**논리적 구멍 없음.** 핵심 보조정리(불변량, 후보 열거, $L_m$ 귀납 순서,
-등호 경우)를 대표값으로 인스턴스화하고 독립 시뮬레이션으로 재확인한 결과,
-가정이 실제로 성립하고 결론이 필요한 bound(후보가 앞에 안 나왔음)를 함의한다.
-단, 대표값 $p=5,m=2$와 $p=7,m=3$만으로는 $j\le m-3$ 가지와 $i>j$ 배제가
-인스턴스화되지 않아(아래 참조) $p=5,m=4$ 예를 추가로 확인했다.
-서술상 보완 제안 1건(§5의 $P(m-1)$ 사용 명시)은 있으나 증명 오류는 아니다.
+**There are no logical gaps.** Instantiating the key lemmas (the invariants, the enumeration of candidates, the induction order for $L_m$,
+and the equality cases) at representative values and rechecking them with an independent simulation showed that
+the assumptions genuinely hold and the conclusion implies the needed bound (that the candidate has not appeared earlier).
+However, the representative values $p=5,m=2$ and $p=7,m=3$ alone do not instantiate the branch $j\le m-3$ or the exclusion for $i>j$
+(see below), so an example with $p=5,m=4$ was checked additionally.
+There is one suggestion for improving the exposition (making the use of $P(m-1)$ in §5 explicit), but it is not an error in the proof.
 
-## 1. 보조정리 1·따름정리 점검
+## 1. Check of Lemma 1 and the Corollary
 
-- 서로 다름: $k>0$은 구성상, $k=0$ ($n=p^e$)은 $a(t)=p^e\Rightarrow
-  v_p(t)=e\Rightarrow t\ge p^e=n$이라 $t<n$과 모순. 순환 없음
-  (불변량은 $k<n$인 지수에만 의존).
-- (i) $v_p(k)=v_p(n)$: $v_p(k)<e$인 경우와 $k=tp^e$ ($1\le t\le p-2$)인
-  경우 모두 맞다. (ii) $s_p(n)=s_p(k)+1$: $d\le p-2$라 자리올림 없음. 맞다.
-- 따름정리: $V=2^A3^B$, $p\ge5$라 $v_p(V)=0$, $s_p(s)=A+B+1$.
-  실제 사용처에서 $A,B\ge0$이고, $3$으로 나누어떨어짐을 쓰는 곳
-  ($L_m$, $Y_m$)에서는 $B\ge1$임을 확인했다
+- Distinctness: for $k>0$ this holds by construction, and for $k=0$ ($n=p^e$),
+  $a(t)=p^e\Rightarrow v_p(t)=e\Rightarrow t\ge p^e=n$, contradicting $t<n$. No circularity
+  (the invariants depend only on indices with $k<n$).
+- (i) $v_p(k)=v_p(n)$: both the case $v_p(k)<e$ and the case $k=tp^e$ ($1\le t\le p-2$) are correct. (ii) $s_p(n)=s_p(k)+1$: since $d\le p-2$ there is no carry. Correct.
+- Corollary: $V=2^A3^B$, and since $p\ge5$, $v_p(V)=0$, so $s_p(s)=A+B+1$.
+  At the actual points of use, $A,B\ge0$, and where divisibility by $3$ is used
+  ($L_m$, $Y_m$), it was confirmed that $B\ge1$
   ($L_m$: $B=m-1-j\ge1$; $Y_m$: $B=m-1\ge1$).
-- $q$ 선택: $q=2$가 안 나왔으면 최소 소수($2\ne p$)라 $q=2$;
-  $2$배가 막히고 $3$배가 안 나왔으면 사이에 소수가 없고 $3\ne p$라 $q=3$.
-  $p\ge5$ 가정이 정확히 여기서 쓰인다 ($p=3$ 제외 정당).
+- Choice of $q$: if $q=2$ has not appeared, then since $2$ is the smallest prime ($2\ne p$), $q=2$;
+  if doubling is blocked and tripling has not appeared, then since there is no prime in between and $3\ne p$, $q=3$.
+  The assumption $p\ge5$ is used exactly here (excluding $p=3$ is justified).
 
-## 2. 보조정리 2 (후보 열거·등호 경우) 점검
+## 2. Check of Lemma 2 (enumeration of candidates, equality cases)
 
-$s=dp^{m-1}+r$, $s<cp^{m-1}$이면 $d\le c-1$이고
-$(c-1-d)+[(m-1)(p-1)-s_p(r)]$는 두 항 모두 음이 아닌 정수이며,
-자릿수 합이 첫째 경우 이 합이 $0$, 둘째 경우 $1$과 같다.
-등호 조건: $s_p(r)$ 최대 $\iff r=p^{m-1}-1$;
-최대보다 $1$ 작음 $\iff$ 자리 하나만 $p-2$, 나머지 $p-1$
-$\iff r=p^{m-1}-1-p^i$ ($0\le i\le m-2$). 열거가 완전하고 겹침 없음.
-$c=p$인 경우($d=p-1$ 허용)도 문제없다.
-아래 시뮬레이션에서 $p=5$ ($m=2,3,4$), $p=7$ ($m=2,3$)의 모든
-$2\le c\le p$에 대해 후보 집합이 예측 집합과 정확히 일치함을 전수 확인했다.
+If $s=dp^{m-1}+r$ with $s<cp^{m-1}$, then $d\le c-1$ and
+$(c-1-d)+[(m-1)(p-1)-s_p(r)]$ is a sum of two nonnegative integers,
+equal to $0$ in the first digit-sum case and to $1$ in the second.
+Equality conditions: $s_p(r)$ maximal $\iff r=p^{m-1}-1$;
+one less than maximal $\iff$ exactly one digit is $p-2$ and the rest are $p-1$
+$\iff r=p^{m-1}-1-p^i$ ($0\le i\le m-2$). The enumeration is complete and non-overlapping.
+The case $c=p$ (allowing $d=p-1$) is also fine.
+In the simulation below, for $p=5$ ($m=2,3,4$) and $p=7$ ($m=2,3$), it was verified exhaustively for all
+$2\le c\le p$ that the set of candidates exactly matches the predicted set.
 
-각 단계에서 후보 자릿수 합이 보조정리 2의 문턱값과 정확히 같아지는지 재계산:
+Recomputing whether the candidate digit sum at each step exactly equals the threshold value in Lemma 2:
 
-- $X_m$: $A+B+1=(p-1)(m-1)+c-1=(c-1)+(m-1)(p-1)$ → 후보는 $s=x_c$뿐.
-  $s<x_c$와 모순이라 $2$배 후보 미출현. 가장 강한 형태의 배제.
-- $L_m$ ($c=2$): $s_p=(p-1)(m-1)$ → 후보 $p^{m-1}-1$ 또는
-  $2p^{m-1}-1-p^i$. $i=0$은 $\ell_{2,j}$보다 큼($p^j>1$),
-  $i<j$는 더 큼, $i=j$는 자기 자신, $i>j$는 $3$의 지수가 더 작아 다름.
-- $L_m$ ($c\ge3$), $Y_m$ ($c\ge3$): $s_p=(p-1)(m-1)+c-2$ → 후보
-  $x_{c-1}$ ($2$의 거듭제곱, 목표값은 $3$의 배수) 또는
-  $cp^{m-1}-1-p^i$ ($i=0$은 목표 지수 이상, $i\ge1$은 $\ell_{c,i}$로
-  $3$의 지수가 더 작음).
-- $Y_m$ ($c=2$): $s_p=(p-1)(m-1)$, $L_m$ $c=2$와 같은 후보 분석.
-  $m=2$이면 $i\ge1$ 후보 자체가 없음($i\le m-2=0$) — 본문 처리 맞음.
+- $X_m$: $A+B+1=(p-1)(m-1)+c-1=(c-1)+(m-1)(p-1)$ → the only candidate is $s=x_c$.
+  This contradicts $s<x_c$, so the doubled candidate has not appeared. The strongest form of exclusion.
+- $L_m$ ($c=2$): $s_p=(p-1)(m-1)$ → candidates $p^{m-1}-1$ or
+  $2p^{m-1}-1-p^i$. $i=0$ is larger than $\ell_{2,j}$ ($p^j>1$),
+  $i<j$ is larger, $i=j$ is the index itself, and for $i>j$ the exponent of $3$ is smaller, so the value differs.
+- $L_m$ ($c\ge3$), $Y_m$ ($c\ge3$): $s_p=(p-1)(m-1)+c-2$ → candidates
+  $x_{c-1}$ (a power of $2$, while the target value is a multiple of $3$) or
+  $cp^{m-1}-1-p^i$ ($i=0$ is at least the target index, and for $i\ge1$ this is $\ell_{c,i}$,
+  with a smaller exponent of $3$).
+- $Y_m$ ($c=2$): $s_p=(p-1)(m-1)$, the same candidate analysis as for $L_m$ with $c=2$.
+  If $m=2$, there is no candidate with $i\ge1$ at all ($i\le m-2=0$) — the treatment in the text is correct.
 
-$3$의 지수가 다르다는 것으로 값이 다름은 유일인수분해로 정당하다.
+That differing exponents of $3$ imply differing values is justified by unique factorization.
 
-## 3. 귀납 순서 (의존성) 점검
+## 3. Check of the induction order (dependencies)
 
-의존 관계가 비순환임을 확인했다.
+The dependency relation was confirmed to be acyclic.
 
-- $X_m(c)\leftarrow X_m(c-1)$ ($c$ 오름차순). $L_m,Y_m$에 의존하지 않음.
-- $L_m(j,2)\leftarrow X_{m-1}$ ($j=m-2$) 또는 $L_{m-1}$의 $c=p$
-  ($j\le m-3$, 이때 $m\ge4$라 $L_{m-1}$이 $P(m-1)$에 포함됨);
-  $2a(u)$ 차단에는 $a(p^{m-1}-1)$ ($j=m-2$) 또는 이미 증명한
-  $\ell_{2,j+1}$ ($j\le m-3$) 사용 — $j$ 내림차순이 필수이고 본문 순서 맞음.
+- $X_m(c)\leftarrow X_m(c-1)$ ($c$ increasing). No dependence on $L_m$ or $Y_m$.
+- $L_m(j,2)\leftarrow X_{m-1}$ ($j=m-2$) or the case $c=p$ of $L_{m-1}$
+  ($j\le m-3$, where $m\ge4$, so $L_{m-1}$ is included in $P(m-1)$);
+  to block $2a(u)$, $a(p^{m-1}-1)$ is used ($j=m-2$) or the already proved
+  $\ell_{2,j+1}$ ($j\le m-3$) — decreasing $j$ is essential, and the order in the text is correct.
 - $L_m(j,c\ge3)\leftarrow L_m(j,c-1)$, $X_m(c-1)$, $L_m(i>j,c)$
-  (이전 $j$ 라운드에서 전 $c$ 완료). 순서 맞음.
+  (all $c$ completed in the previous $j$ round). The order is correct.
 - $Y_m(2)\leftarrow L_m(1,2)$ ($m\ge3$; $\ell_{2,1}<y_2$),
   $Y_m(c\ge3)\leftarrow Y_m(c-1), X_m(c-1), L_m(\cdot,c)$.
-  $X_m\to L_m\to Y_m$ 순서가 실제로 필요하고 충분하다.
-- 전임 지수 분해: $x_c,\ell_{c,j},y_c$ 모두 $[p^{m-1},p^m)$에 있어
-  최대 거듭제곱이 $p^{m-1}$이고 $k$가 주장한 전임 지수와 일치, $k>0$.
+  The order $X_m\to L_m\to Y_m$ is genuinely necessary and sufficient.
+- Decomposition of the predecessor index: $x_c$, $\ell_{c,j}$, and $y_c$ all lie in $[p^{m-1},p^m)$, so
+  the largest power is $p^{m-1}$, $k$ agrees with the claimed predecessor index, and $k>0$.
 
-서술 보완 제안: §3에서 $P(m-1)$ 가정 후 경계값만 적어 두어, §5가
-$X_{m-1}$·$L_{m-1}$을 쓰는 근거가 한눈에 안 보인다. $P(m-1)$에 포함되므로
-논리 오류는 아니나 한 문장 명시하면 좋다.
+Suggestion for improving the exposition: in §3, after assuming $P(m-1)$, only the boundary values are written down, so the basis on which §5 uses
+$X_{m-1}$ and $L_{m-1}$ is not visible at a glance. Since they are included in $P(m-1)$ this is not a logical error, but stating it in one sentence would be good.
 
-## 4. 대표값 인스턴스화
+## 4. Instantiation at representative values
 
-### $p=5$, $m=2$ ($L_2$ 없음 — $m=2$ 특수 가지 검사)
+### $p=5$, $m=2$ (no $L_2$ — checking the special branch $m=2$)
 
-기저 $a(4)=8$, $a(3)=4$.
+Base values $a(4)=8$, $a(3)=4$.
 
-- $X_2$: $x_c=5c-1$, 값 $2^{c+2}$: $(4,8),(9,16),(14,32),(19,64),(24,128)$.
-  예 $c=2$: 후보 $16$은 $s_5(s)=5$인 $s<10$이 $s=9$뿐이라 미출현, $q=2$.
-- $Y_2$: $y_c=5c-2$, 값 $(3,4),(8,12),(13,24),(18,48),(23,96)$.
-  $c=2$: 전임 $a(3)=4$, $2$배 $8=a(4)$로 막힘($4<8$);
-  $3$배 $12$는 $s_5(s)=4$인 후보가 $s=4$ ($a=8$)와 $s=8$ (자기 자신)뿐이라
-  미출현, $q=3$. $c=3$: 후보 $24$, $s_5(s)=5$, 후보 $s=9$ ($a=16$)와
-  $s=13$ (자기 자신)뿐 — $i\ge1$ 후보가 없는 $m=2$ 가지가 실제로 작동.
-  $c=4,5$도 같은 패턴. 정리값 $a(24)=128=2^7$, $a(23)=96=3\cdot2^5$ 일치.
+- $X_2$: $x_c=5c-1$, values $2^{c+2}$: $(4,8),(9,16),(14,32),(19,64),(24,128)$.
+  Example $c=2$: the candidate $16$ has not appeared, since the only $s<10$ with $s_5(s)=5$ is $s=9$, so $q=2$.
+- $Y_2$: $y_c=5c-2$, values $(3,4),(8,12),(13,24),(18,48),(23,96)$.
+  $c=2$: predecessor $a(3)=4$, doubled to $8=a(4)$, blocked ($4<8$);
+  tripled to $12$, which has not appeared, since the only candidates with $s_5(s)=4$ are $s=4$ ($a=8$) and $s=8$ (the index itself),
+  so $q=3$. $c=3$: candidate $24$, $s_5(s)=5$, and the only candidates are $s=9$ ($a=16$) and
+  $s=13$ (the index itself) — the branch $m=2$ with no candidate for $i\ge1$ genuinely operates.
+  The same pattern holds for $c=4,5$. The theorem values $a(24)=128=2^7$ and $a(23)=96=3\cdot2^5$ agree.
 
-### $p=7$, $m=3$ ($L_3$은 $j=1=m-2$만 존재)
+### $p=7$, $m=3$ ($L_3$ exists only for $j=1=m-2$)
 
-$P(2)$ 경계값 $a(48)=2048$, $a(47)=1536$에서 출발.
+Starting from the $P(2)$ boundary values $a(48)=2048$, $a(47)=1536$.
 
-- $X_3$: $x_c=49c-1$, 값 $2^{c+10}$: $c=1..7$에서 $2048$부터 $131072=2^{17}$.
-- $L_3$: $\ell_{c,1}=49c-8$, 값 $3\cdot2^{c+8}$:
+- $X_3$: $x_c=49c-1$, values $2^{c+10}$: from $2048$ at $c=1$ to $131072=2^{17}$ at $c=7$.
+- $L_3$: $\ell_{c,1}=49c-8$, values $3\cdot2^{c+8}$:
   $(90,3072),(139,6144),(188,12288),(237,24576),(286,49152),(335,98304)$.
-  $c=2$: 전임 $u=41$, $X_2$의 $c=6$에서 $a(41)=2^{10}=1024$;
-  $2$배 $2048=a(48)$로 막힘($48<90$); $3$배 $3072$는 $s_7(s)=12$인 후보가
-  $s=48$ ($a=2048$), $s=96$ ($>90$), $s=90$ (자기 자신)뿐이라 미출현, $q=3$.
-  $c=3$: 후보 $6144$, $s_7(s)=13$, 후보 $s=97=x_2$ ($a=4096$, $2$의 거듭제곱),
-  $s=145$ ($>139$), $s=139$ (자기 자신)뿐이라 $q=2$.
-- $Y_3$: $y_c=49c-2$, 값 $c\ge2$에서 $9\cdot2^{c+7}$:
+  $c=2$: predecessor $u=41$, and by the case $c=6$ of $X_2$, $a(41)=2^{10}=1024$;
+  doubled to $2048=a(48)$, blocked ($48<90$); tripled to $3072$, which has not appeared, since the only candidates with $s_7(s)=12$ are
+  $s=48$ ($a=2048$), $s=96$ ($>90$), and $s=90$ (the index itself), so $q=3$.
+  $c=3$: candidate $6144$, $s_7(s)=13$, and the only candidates are $s=97=x_2$ ($a=4096$, a power of $2$),
+  $s=145$ ($>139$), and $s=139$ (the index itself), so $q=2$.
+- $Y_3$: $y_c=49c-2$, values $9\cdot2^{c+7}$ for $c\ge2$:
   $(96,4608),(145,9216),\dots,(341,147456=3^2\cdot2^{14})$.
-  $c=2$: 전임 $1536$, $2$배 $3072=a(90)$ ($\ell_{2,1}$, $90<96$)로 막힘 —
-  $L_m$을 $Y_m$보다 먼저 증명해야 하는 이유가 실제로 나타남;
-  $3$배 $4608$은 $s_7(s)=12$ 후보 $48,96,90$의 값이 각각
-  $2048,4608$ (자기 자신), $3072$라 미출현, $q=3$.
-  $c=3$: 후보 $9216$, 후보 지수 $97$ ($2$의 거듭제곱), $145$ (자기 자신),
-  $139=\ell_{3,1}$ ($a=6144$, $3$의 지수 $1<2$)라 미출현, $q=2$.
+  $c=2$: predecessor $1536$, doubled to $3072=a(90)$ ($\ell_{2,1}$, $90<96$), blocked —
+  the reason $L_m$ must be proved before $Y_m$ genuinely appears;
+  tripled to $4608$, and the candidates with $s_7(s)=12$, namely $48,96,90$, have values
+  $2048$, $4608$ (the index itself), and $3072$ respectively, so it has not appeared and $q=3$.
+  $c=3$: candidate $9216$, candidate indices $97$ (a power of $2$), $145$ (the index itself), and
+  $139=\ell_{3,1}$ ($a=6144$, exponent of $3$ equal to $1<2$), so it has not appeared and $q=2$.
 
-### 대표값이 못 덮는 가지 — $p=5$, $m=4$ 추가 확인
+### Branches not covered by the representative values — additional check with $p=5$, $m=4$
 
-$p=5,m=2$에는 $L_m$이 없고 $p=7,m=3$에는 $j=1$뿐이라
-$j\le m-3$ 가지($L_{m-1}$ 전임, $\ell_{2,j+1}$로 $2$배 차단)와
-$i>j$ 배제가 인스턴스화되지 않는다. $p=5,m=4$, $j=1$로 확인:
+There is no $L_m$ for $p=5,m=2$, and only $j=1$ for $p=7,m=3$, so
+the branch $j\le m-3$ (predecessor from $L_{m-1}$, doubling blocked by $\ell_{2,j+1}$) and
+the exclusion for $i>j$ are not instantiated. Checked with $p=5,m=4$, $j=1$:
 
-- $\ell_{2,1}=244$, 목표 $3^2\cdot2^9=4608$. 전임 $u=119$는 $L_3$의 $c=5$
-  지수, $a(119)=3\cdot2^9=1536$, $3$배가 목표값.
-  $2$배 $3072=a(224)=a(\ell_{2,2})$이고 $224<244$라 막힘 (내림차순 사용).
-  후보 배제: $s_5(s)=12$인 후보는 $124$ ($2$의 거듭제곱), $248$ ($>244$),
-  $244$ (자기 자신), $224$ ($a=3072$, $3$의 지수 $1<2$)뿐.
-- $c=3,j=1$: $\ell_{3,1}=369$, 목표 $3^2\cdot2^{10}=9216$,
-  $s_5(s)=13$ 후보는 $249=x_2$ ($2$의 거듭제곱), $373$ ($>369$),
-  $369$ (자기 자신), $349=\ell_{3,2}$ ($a=6144$, $3$의 지수 $1<2$).
-  $i>j$ 배제가 실제로 작동.
+- $\ell_{2,1}=244$, target $3^2\cdot2^9=4608$. The predecessor $u=119$ is the index with $c=5$ in $L_3$,
+  $a(119)=3\cdot2^9=1536$, and tripling gives the target value.
+  Doubling gives $3072=a(224)=a(\ell_{2,2})$, and $224<244$, so it is blocked (using decreasing order).
+  Excluding candidates: the only candidates with $s_5(s)=12$ are $124$ (a power of $2$), $248$ ($>244$),
+  $244$ (the index itself), and $224$ ($a=3072$, exponent of $3$ equal to $1<2$).
+- $c=3,j=1$: $\ell_{3,1}=369$, target $3^2\cdot2^{10}=9216$,
+  and the candidates with $s_5(s)=13$ are $249=x_2$ (a power of $2$), $373$ ($>369$),
+  $369$ (the index itself), and $349=\ell_{3,2}$ ($a=6144$, exponent of $3$ equal to $1<2$).
+  The exclusion for $i>j$ genuinely operates.
 
-## 5. 독립 시뮬레이션
+## 5. Independent simulation
 
-`verify.py`를 보지 않고 정의를 그대로 재구현했다
-(최대 $p$ 거듭제곱 분해, $q\ne p$인 소수를 오름차순으로 시도해
-안 나온 첫 곱 선택, seen 집합으로 서로 다름 강제).
+The definition was reimplemented directly, without looking at `verify.py`
+(decomposition by the largest power of $p$, trying primes $q\ne p$ in increasing order and
+choosing the first product that has not appeared, enforcing distinctness with a seen set).
 
-- $p=5$, $n\le624$: 전 지수에서 서로 다름,
-  $v_5(a(n))=v_5(n)$, $\Omega(a(n))=s_5(n)-1+v_5(n)$ ($\Omega$는
-  인수분해로 직접 계산) 성립. 경계값 $a(4)=8,a(24)=128,a(124)=2048,
+- $p=5$, $n\le624$: distinctness at every index,
+  $v_5(a(n))=v_5(n)$, and $\Omega(a(n))=s_5(n)-1+v_5(n)$ ($\Omega$ computed
+  directly by factorization) all hold. Boundary values $a(4)=8,a(24)=128,a(124)=2048,
   a(624)=32768$; $a(3)=4,a(23)=96,a(123)=2304,a(623)=55296$.
-  $X_m,Y_m$ ($m=2,3,4$), $L_m$ 12개 값 전부 공식과 일치.
-- $p=7$, $n\le342$: 같은 불변량·서로 다름 성립.
+  All values in $X_m,Y_m$ ($m=2,3,4$) and the 12 values in $L_m$ agree with the formulas.
+- $p=7$, $n\le342$: the same invariants and distinctness hold.
   $a(6)=32,a(48)=2048,a(342)=131072$; $a(5)=16,a(47)=1536,a(341)=147456$.
-  $X_m,Y_m$ ($m=2,3$), $L_3$ 6개 값 전부 일치.
-- 선택된 $q$도 증명 주장과 일치: $X_m$·$L_m(c\ge3)$·$Y_m(c\ge3)$은 $q=2$,
-  $L_m(c=2)$·$Y_m(c=2)$는 $q=3$ (위 표의 전 지수에서 확인).
-- 보조정리 2 후보 집합 전수 일치 (위 §2).
+  All values in $X_m,Y_m$ ($m=2,3$) and the 6 values in $L_3$ agree.
+- The chosen $q$ also agrees with the claims in the proof: $q=2$ for $X_m$, $L_m(c\ge3)$, and $Y_m(c\ge3)$,
+  and $q=3$ for $L_m(c=2)$ and $Y_m(c=2)$ (checked at every index in the tables above).
+- The candidate sets of Lemma 2 match exhaustively (see §2 above).
 
-핵심 재구현부:
+Core of the reimplementation:
 
 ```python
 for n in range(1, N+1):
@@ -156,7 +154,7 @@ for n in range(1, N+1):
     if k == 0:
         a[n] = n
     else:
-        for q in PRIMES:          # 오름차순 소수
+        for q in PRIMES:          # primes in increasing order
             if q == p: continue
             if q*a[k] not in seen:
                 a[n] = q*a[k]; break
@@ -164,10 +162,9 @@ for n in range(1, N+1):
     seen.add(a[n])
 ```
 
-## 판정
+## Verdict
 
-증명은 닫혀 있다. 후보 열거의 등호 경우, $j$ 내림차순·$c$ 오름차순의
-의존성, $m=2$ 특수 가지, $2$배 차단 지수의 선행성($\ell_{2,1}<y_2$ 등)이
-모두 대표값과 추가 예에서 실제로 성립함을 확인했고, 반례나 빠진 후보는
-없었다. 남은 것은 §5에서 $P(m-1)$의 $X_{m-1}$·$L_{m-1}$ 사용을 명시하는
-서술 보완뿐이다.
+The proof is complete. The equality cases in the enumeration of candidates, the dependencies from decreasing $j$ and increasing $c$,
+the special branch $m=2$, and the precedence of the indices blocking doubling ($\ell_{2,1}<y_2$, etc.) were all
+confirmed to genuinely hold at the representative values and in the additional example, with no counterexample and no missing candidate.
+All that remains is the expository improvement of making explicit, in §5, the use of $X_{m-1}$ and $L_{m-1}$ from $P(m-1)$.

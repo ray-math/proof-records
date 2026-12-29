@@ -1,98 +1,96 @@
-# D(p) 경계 공식 증명 (p ≥ 5 소수)
+# Proof of the D(p) boundary formulas (prime $p \ge 5$)
 
-## 정리
+## Theorem
 
-소수 $p \ge 5$에 대해 아래 규칙으로 정의한 수열 $D(p)$의 항을 $a_p$라 하면,
-모든 $m \ge 1$에 대해
+For a prime $p \ge 5$, let $a_p$ denote the terms of the sequence $D(p)$ defined by the rule below.
+Then for every $m \ge 1$,
 
 $$
 a_p(p^m-1) = 2^{(p-1)m-1}, \qquad
-a_p(p^m-2) = 3^{\,m-1}\cdot 2^{(p-2)m-1}
+a_p(p^m-2) = 3^{\,m-1}\cdot 2^{(p-2)m-1}.
 $$
 
-이다. 특히 A364611 $= D(5)$에서는
-$a(5^m-1)=2^{4m-1}$, $a(5^m-2)=3^{m-1}\cdot 2^{3m-1}$이다.
+In particular, for A364611 $= D(5)$,
+$a(5^m-1)=2^{4m-1}$ and $a(5^m-2)=3^{m-1}\cdot 2^{3m-1}$.
 
-범위: 신규성 주장은 하지 않는다. 순열성(전사성)도 주장하지 않는다.
-$p=3$은 곱해지는 소수 $3$이 금지되어 둘째 공식의 형태가 다르므로 제외한다
-(이 증명은 $2,3 \ne p$를 쓴다).
+Scope: no claim of novelty is made. Nor is permutativity (surjectivity) claimed.
+The case $p=3$ is excluded, since the prime $3$ that would be multiplied in is forbidden there and the second formula takes a different form
+(this proof uses $2,3 \ne p$).
 
-## 1. 정의와 불변량
+## 1. Definition and invariants
 
-$n \ge 1$을 $n = p^e + k$ ($p^e$는 $n$ 이하 최대의 $p$ 거듭제곱,
-$0 \le k < (p-1)p^e$)로 쓴다.
+Write $n \ge 1$ as $n = p^e + k$ (where $p^e$ is the largest power of $p$ not exceeding $n$,
+and $0 \le k < (p-1)p^e$).
 
-- $k=0$이면 $a(n)=n$;
-- $k>0$이면 $a(n)$은 $a(1),\dots,a(n-1)$에 나오지 않은 수 중 가장 작은
-  $q\,a(k)$ ($q$는 $p$가 아닌 소수)이다.
+- If $k=0$, then $a(n)=n$;
+- if $k>0$, then $a(n)$ is the smallest number of the form
+  $q\,a(k)$ ($q$ a prime other than $p$) that does not appear among $a(1),\dots,a(n-1)$.
 
-$k<n$이므로 귀납적으로 정의되고, $q$의 후보가 무한히 많으므로 선택이 가능하다.
-이하 $a=a_p$로 쓴다. $v_p$는 $p$진 valuation, $\Omega$는 중복을 포함한
-소인수 개수, $s_p$는 $p$진 자릿수 합이다 ($s_p(0)=0$).
+Since $k<n$, this defines $a$ inductively, and since there are infinitely many candidates for $q$, a choice is possible.
+Henceforth write $a=a_p$. Let $v_p$ be the $p$-adic valuation, $\Omega$ the number of prime factors counted with multiplicity, and $s_p$ the sum of the base-$p$ digits ($s_p(0)=0$).
 
-**보조정리 1 (불변량).** 모든 $n\ge1$에 대해
+**Lemma 1 (invariants).** For every $n\ge1$,
 
 $$
 v_p(a(n)) = v_p(n), \qquad \Omega(a(n)) = s_p(n)-1+v_p(n),
 $$
 
-이고 $a(1),\dots,a(n)$은 서로 다르다.
+and $a(1),\dots,a(n)$ are distinct.
 
-*증명.* $n$에 대한 귀납법. $n=1$이면 $a(1)=1$이라 자명하다.
-$n$보다 작은 지수에서 불변량과 서로 다름이 성립한다고 하자.
+*Proof.* Induction on $n$. For $n=1$, $a(1)=1$, so this is trivial.
+Assume the invariants and distinctness hold for indices smaller than $n$.
 
-먼저 서로 다름: $k>0$이면 구성상 이전 항과 다르다.
-$k=0$, 즉 $n=p^e$이면, $t<n$이고 $a(t)=p^e$인 경우 귀납 가정에 의해
-$v_p(t)=e$라서 $p^e \mid t$, 즉 $t \ge p^e=n$이 되어 모순이다.
+First, distinctness: if $k>0$, $a(n)$ differs from the previous terms by construction.
+If $k=0$, i.e. $n=p^e$, and $t<n$ with $a(t)=p^e$, then by the inductive hypothesis
+$v_p(t)=e$, so $p^e \mid t$, i.e. $t \ge p^e=n$, a contradiction.
 
-이제 불변량. $k=0$이면 $a(n)=p^e$이고 $s_p(n)=1$이라 양쪽 다 성립한다.
-$k>0$이면 $a(n)=q\,a(k)$, $q\ne p$인 소수이므로
-$v_p(a(n))=v_p(a(k))=v_p(k)$이고
-$\Omega(a(n))=1+\Omega(a(k))=s_p(k)+v_p(k)$이다.
-따라서 다음 두 식이면 충분하다.
+Now the invariants. If $k=0$, then $a(n)=p^e$ and $s_p(n)=1$, so both hold.
+If $k>0$, then $a(n)=q\,a(k)$ with $q\ne p$ prime, so
+$v_p(a(n))=v_p(a(k))=v_p(k)$ and
+$\Omega(a(n))=1+\Omega(a(k))=s_p(k)+v_p(k)$.
+It therefore suffices to show the following two identities.
 
-(i) $v_p(k)=v_p(n)$. $v_p(k)<e$이면 $n=p^e+k$에서 표준적인
-valuation 성질로 $v_p(n)=v_p(k)$이다.
-$v_p(k)\ge e$이면 $p^e\mid k$이고 $0<k<(p-1)p^e$이므로
-$k=t p^e$ ($1\le t\le p-2$)이다. 그러면 $n=(t+1)p^e$,
-$2\le t+1\le p-1$이라 $v_p(n)=e$이고, $t<p$라 $v_p(k)=e$이다.
+(i) $v_p(k)=v_p(n)$. If $v_p(k)<e$, then from $n=p^e+k$ and the standard
+properties of valuations, $v_p(n)=v_p(k)$.
+If $v_p(k)\ge e$, then $p^e\mid k$ and $0<k<(p-1)p^e$, so
+$k=t p^e$ ($1\le t\le p-2$). Then $n=(t+1)p^e$ with
+$2\le t+1\le p-1$, so $v_p(n)=e$, and since $t<p$, $v_p(k)=e$.
 
-(ii) $s_p(n)=s_p(k)+1$. $k=d p^e+r$ ($0\le r<p^e$)로 쓰면
-$k<(p-1)p^e$라 $d\le p-2$이고, $s_p(k)=d+s_p(r)$,
-$n=(d+1)p^e+r$이라 $s_p(n)=d+1+s_p(r)$이다. ∎
+(ii) $s_p(n)=s_p(k)+1$. Writing $k=d p^e+r$ ($0\le r<p^e$),
+since $k<(p-1)p^e$ we have $d\le p-2$ and $s_p(k)=d+s_p(r)$,
+while $n=(d+1)p^e+r$, so $s_p(n)=d+1+s_p(r)$. ∎
 
-**따름정리 (자릿수 합 강제).** $V=2^A3^B$이고 $a(s)=V$이면
-$s_p(s)=A+B+1$이다.
+**Corollary (digit sum forced).** If $V=2^A3^B$ and $a(s)=V$, then
+$s_p(s)=A+B+1$.
 
-*증명.* $p\ge5$라 $v_p(V)=0$이므로 보조정리 1에서 $v_p(s)=0$이고
-$A+B=\Omega(V)=s_p(s)-1$이다. ∎
+*Proof.* Since $p\ge5$, $v_p(V)=0$, so by Lemma 1, $v_p(s)=0$ and
+$A+B=\Omega(V)=s_p(s)-1$. ∎
 
-## 2. 자릿수 합 상한과 후보 열거
+## 2. Digit-sum bound and enumeration of candidates
 
-**보조정리 2.** $m\ge2$, $2\le c\le p$, $s<c\,p^{m-1}$라 하자.
+**Lemma 2.** Let $m\ge2$, $2\le c\le p$, and $s<c\,p^{m-1}$.
 
-- $s_p(s)=(c-1)+(m-1)(p-1)$이면 $s=c\,p^{m-1}-1$이다.
-- $s_p(s)=(c-2)+(m-1)(p-1)$이면
-  $s=(c-1)p^{m-1}-1$이거나, 어떤 $i$ ($0\le i\le m-2$)에 대해
-  $s=c\,p^{m-1}-1-p^i$이다.
+- If $s_p(s)=(c-1)+(m-1)(p-1)$, then $s=c\,p^{m-1}-1$.
+- If $s_p(s)=(c-2)+(m-1)(p-1)$, then
+  either $s=(c-1)p^{m-1}-1$, or $s=c\,p^{m-1}-1-p^i$ for some $i$ ($0\le i\le m-2$).
 
-*증명.* $s=d p^{m-1}+r$ ($0\le r<p^{m-1}$)로 쓰면 $d\le c-1$이고
-$s_p(s)=d+s_p(r)$이다. $r$의 $m-1$개 자리(앞자리 0 허용)는 각각
-$p-1$ 이하이므로 $s_p(r)\le(m-1)(p-1)$이고, 등호는 모든 자리가
-$p-1$, 즉 $r=p^{m-1}-1$일 때뿐이다. 또 $s_p(r)=(m-1)(p-1)-1$인 것은
-자리 중 정확히 하나만 $p-2$이고 나머지가 $p-1$인 경우뿐이며,
-그때 $r=p^{m-1}-1-p^i$이다.
+*Proof.* Writing $s=d p^{m-1}+r$ ($0\le r<p^{m-1}$), we have $d\le c-1$ and
+$s_p(s)=d+s_p(r)$. Each of the $m-1$ digits of $r$ (leading zeros allowed) is at most
+$p-1$, so $s_p(r)\le(m-1)(p-1)$, with equality only when every digit is
+$p-1$, i.e. $r=p^{m-1}-1$. Also, $s_p(r)=(m-1)(p-1)-1$ holds exactly when
+precisely one digit is $p-2$ and the rest are $p-1$,
+in which case $r=p^{m-1}-1-p^i$.
 
-첫째 경우: $(c-1-d)+[(m-1)(p-1)-s_p(r)]=0$이라 두 항이 모두 0이다.
-둘째 경우: 같은 합이 1이라, $(d=c-2,\ s_p(r)$ 최대$)$이거나
-$(d=c-1,\ s_p(r)$가 최대보다 1 작음$)$이다. ∎
+First case: $(c-1-d)+[(m-1)(p-1)-s_p(r)]=0$, so both terms are 0.
+Second case: the same sum is 1, so either ($d=c-2$ and $s_p(r)$ maximal)
+or ($d=c-1$ and $s_p(r)$ one less than maximal). ∎
 
-## 3. 귀납 명제
+## 3. The inductive statement
 
-$m\ge1$에 대한 명제 $P(m)$을 다음과 같이 둔다.
+For $m\ge1$, let $P(m)$ be the following statement.
 
-- $m=1$: $a(p-1)=2^{p-2}$, $a(p-2)=2^{p-3}$ (정리의 $m=1$인 경우).
-- $m\ge2$: 다음 사슬 값들이 성립한다 ($1\le c\le p$).
+- $m=1$: $a(p-1)=2^{p-2}$, $a(p-2)=2^{p-3}$ (the case $m=1$ of the theorem).
+- $m\ge2$: the following chain values hold ($1\le c\le p$).
 
 $$
 a(c p^{m-1}-1) = 2^{(p-1)(m-1)+c-2} \tag{X$_m$}
@@ -106,7 +104,7 @@ a(c p^{m-1}-2) =
 \end{cases} \tag{Y$_m$}
 $$
 
-- $m\ge3$: 다음 보조 지수의 값들이 성립한다
+- $m\ge3$: the following values at auxiliary indices hold
   ($2\le c\le p$, $1\le j\le m-2$).
 
 $$
@@ -114,150 +112,149 @@ a(c p^{m-1}-1-p^j) = 3^{\,m-1-j}\,2^{(p-2)(m-1)+c+j-3}.
 \tag{L$_m$}
 $$
 
-(X$_m$)의 $c=p$가 정리의 첫째 공식, (Y$_m$)의 $c=p$가 둘째 공식이다.
-또 (X$_m$)의 $c=1$은 첫째 공식의 $m-1$인 경우,
-(Y$_m$)의 $c=1$은 둘째 공식의 $m-1$인 경우와 같다.
+The case $c=p$ of (X$_m$) is the first formula of the theorem, and the case $c=p$ of (Y$_m$) is the second.
+Also, the case $c=1$ of (X$_m$) is the first formula with $m-1$ in place of $m$, and
+the case $c=1$ of (Y$_m$) is the second formula with $m-1$.
 
-**기저 $m=1$.** $1\le n\le p-1$이면 $a(n)=2^{n-1}$이다:
-$n=1$은 자명하고, $2\le n\le p-1$이면 최대 거듭제곱이 $p^0=1$이라
-$k=n-1$, $a(k)=2^{n-2}$이며, 후보 $2a(k)=2^{n-1}$은 이전 값
-$2^0,\dots,2^{n-2}$에 없으므로 가장 작은 $q$는 $2$이다.
-특히 $a(p-1),a(p-2)$가 원하는 값이다.
+**Base case $m=1$.** For $1\le n\le p-1$, $a(n)=2^{n-1}$:
+$n=1$ is trivial, and for $2\le n\le p-1$ the largest power is $p^0=1$, so
+$k=n-1$ and $a(k)=2^{n-2}$, and the candidate $2a(k)=2^{n-1}$ does not appear among the previous values
+$2^0,\dots,2^{n-2}$, so the smallest $q$ is $2$.
+In particular $a(p-1)$ and $a(p-2)$ have the desired values.
 
-이제 $m\ge2$이고 $P(m-1)$이 성립한다고 가정한다. 따라서
+Now let $m\ge2$ and assume $P(m-1)$ holds. Then
 
 $$
 a(p^{m-1}-1)=2^{(p-1)(m-1)-1},\qquad
 a(p^{m-1}-2)=3^{\,m-2}2^{(p-2)(m-1)-1}
 $$
 
-이다 ($m-1=1$이면 기저, $m-1\ge2$이면 (X$_{m-1}$), (Y$_{m-1}$)의 $c=p$).
-아래 세 단계를 이 순서로 증명한다: (X$_m$) → (L$_m$) → (Y$_m$).
+(if $m-1=1$ this is the base case; if $m-1\ge2$ it is the case $c=p$ of (X$_{m-1}$) and (Y$_{m-1}$)).
+We prove the three steps below in this order: (X$_m$) → (L$_m$) → (Y$_m$).
 
-## 4. 단계 1: (X$_m$)
+## 4. Step 1: (X$_m$)
 
-$x_c=c p^{m-1}-1$로 둔다. $c=1$은 위 가정과 같다.
-$c\ge2$이면 $x_c=p^{m-1}+x_{c-1}$이고 $p^{m-1}\le x_c<p^m$이므로
-$a(x_c)=q\,a(x_{c-1})$ ($q\ne p$인 소수 중 곱이 안 나온 가장 작은 것)이다.
-$c$에 대한 귀납으로 $a(x_{c-1})=2^{(p-1)(m-1)+c-3}$이라 하자.
-후보 $2a(x_{c-1})=2^{(p-1)(m-1)+c-2}$가 $x_c$보다 앞에 나왔다면,
-$a(s)$가 그 값인 $s<x_c$가 있고, 따름정리에 의해
-$s_p(s)=(p-1)(m-1)+c-1=(c-1)+(m-1)(p-1)$이다.
-$s<c p^{m-1}$이므로 보조정리 2에 의해 $s=x_c$가 되어 모순이다.
-따라서 후보가 안 나왔고, 가장 작은 $q$는 $2$이다. ∎
+Put $x_c=c p^{m-1}-1$. The case $c=1$ is the assumption above.
+For $c\ge2$, $x_c=p^{m-1}+x_{c-1}$ and $p^{m-1}\le x_c<p^m$, so
+$a(x_c)=q\,a(x_{c-1})$ (with $q\ne p$ the smallest prime for which the product has not appeared).
+By induction on $c$, assume $a(x_{c-1})=2^{(p-1)(m-1)+c-3}$.
+If the candidate $2a(x_{c-1})=2^{(p-1)(m-1)+c-2}$ had appeared before $x_c$,
+there would be $s<x_c$ with $a(s)$ equal to that value, and by the Corollary,
+$s_p(s)=(p-1)(m-1)+c-1=(c-1)+(m-1)(p-1)$.
+Since $s<c p^{m-1}$, Lemma 2 gives $s=x_c$, a contradiction.
+Hence the candidate has not appeared, and the smallest $q$ is $2$. ∎
 
-## 5. 단계 2: (L$_m$), $m\ge3$
+## 5. Step 2: (L$_m$), $m\ge3$
 
-$\ell_{c,j}=c p^{m-1}-1-p^j$, 목표값을
-$V_{c,j}=3^{\,m-1-j}2^{(p-2)(m-1)+c+j-3}$로 둔다.
-$j=m-2,m-3,\dots,1$ 순으로, 각 $j$에서는 $c=2,\dots,p$ 순으로 증명한다.
-이 순서에서는 $i>j$인 모든 $\ell_{c',i}$의 값이 이미 알려져 있다.
-$\ell_{c,j}=p^{m-1}+(\text{전임 지수})$이고
-$p^{m-1}\le\ell_{c,j}<p^m$이므로 $a(\ell_{c,j})$는 전임 지수 값에
-소수 $q\ne p$를 곱한 것이다.
+Put $\ell_{c,j}=c p^{m-1}-1-p^j$ and let the target value be
+$V_{c,j}=3^{\,m-1-j}2^{(p-2)(m-1)+c+j-3}$.
+We prove this in the order $j=m-2,m-3,\dots,1$, and for each $j$ in the order $c=2,\dots,p$.
+In this order, the values at all $\ell_{c',i}$ with $i>j$ are already known.
+Since $\ell_{c,j}=p^{m-1}+(\text{predecessor index})$ and
+$p^{m-1}\le\ell_{c,j}<p^m$, $a(\ell_{c,j})$ is the value at the predecessor index multiplied by
+a prime $q\ne p$.
 
-**경우 $c=2$.** 전임 지수는 $u=p^{m-1}-1-p^j>0$이다.
+**Case $c=2$.** The predecessor index is $u=p^{m-1}-1-p^j>0$.
 
-- $j=m-2$이면 $u=(p-1)p^{m-2}-1$이라, (X$_{m-1}$)의 $c=p-1$에서
-  $a(u)=2^{(p-1)(m-2)+p-3}$이다.
-- $j\le m-3$이면 $m\ge4$이고 $u$는 (L$_{m-1}$)의 $c=p$인 지수라,
-  $a(u)=3^{\,m-2-j}2^{(p-2)(m-2)+p+j-3}$이다.
+- If $j=m-2$, then $u=(p-1)p^{m-2}-1$, so by the case $c=p-1$ of (X$_{m-1}$),
+  $a(u)=2^{(p-1)(m-2)+p-3}$.
+- If $j\le m-3$, then $m\ge4$ and $u$ is the index with $c=p$ in (L$_{m-1}$), so
+  $a(u)=3^{\,m-2-j}2^{(p-2)(m-2)+p+j-3}$.
 
-두 경우 모두 지수를 정리하면 $3a(u)=V_{2,j}$이다
+In both cases, simplifying the exponents gives $3a(u)=V_{2,j}$
 ($j=m-2$: $3\cdot2^{(p-1)(m-2)+p-3}=3\cdot2^{(p-2)(m-1)+m-3}$;
-$j\le m-3$: $2$의 지수는 $(p-2)(m-2)+p+j-3=(p-2)(m-1)+j-1$).
-$q=3$임을 보인다.
+$j\le m-3$: the exponent of $2$ is $(p-2)(m-2)+p+j-3=(p-2)(m-1)+j-1$).
+We show that $q=3$.
 
-*($2a(u)$는 이미 나옴)* $j=m-2$이면
-$2a(u)=2^{(p-1)(m-1)-1}=a(p^{m-1}-1)$이고
-$p^{m-1}-1<\ell_{2,m-2}$이다.
-$j\le m-3$이면 이미 증명한 $\ell_{2,j+1}<\ell_{2,j}$에서
-$a(\ell_{2,j+1})=3^{\,m-2-j}2^{(p-2)(m-1)+j}=2a(u)$이다.
+*($2a(u)$ has already appeared)* If $j=m-2$, then
+$2a(u)=2^{(p-1)(m-1)-1}=a(p^{m-1}-1)$ and
+$p^{m-1}-1<\ell_{2,m-2}$.
+If $j\le m-3$, then at the already proved index $\ell_{2,j+1}<\ell_{2,j}$,
+$a(\ell_{2,j+1})=3^{\,m-2-j}2^{(p-2)(m-1)+j}=2a(u)$.
 
-*($3a(u)=V_{2,j}$는 안 나옴)* $a(s)=V_{2,j}$, $s<\ell_{2,j}$라 하자.
-따름정리로 $s_p(s)=(p-1)(m-1)$이고 $s<2p^{m-1}$이므로,
-보조정리 2 ($c=2$)에 의해 $s=p^{m-1}-1$이거나
-$s=2p^{m-1}-1-p^i$ ($0\le i\le m-2$)이다.
+*($3a(u)=V_{2,j}$ has not appeared)* Suppose $a(s)=V_{2,j}$ with $s<\ell_{2,j}$.
+By the Corollary, $s_p(s)=(p-1)(m-1)$, and $s<2p^{m-1}$, so
+by Lemma 2 (with $c=2$), either $s=p^{m-1}-1$ or
+$s=2p^{m-1}-1-p^i$ ($0\le i\le m-2$).
 
-- $s=p^{m-1}-1$이면 $a(s)$는 $2$의 거듭제곱인데
-  $V_{2,j}$는 $3^{\,m-1-j}$ ($m-1-j\ge1$)로 나누어떨어져 다르다.
-- $i=0$이면 $s=2p^{m-1}-2>\ell_{2,j}$ ($p^j\ge p\ge5>1$)라 모순이다.
-- $i\ge1$이면 $s=\ell_{2,i}$이다. $i<j$이면 $s>\ell_{2,j}$,
-  $i=j$이면 $s=\ell_{2,j}$라 모순이고, $i>j$이면 이미 아는 값
-  $a(s)=V_{2,i}$의 $3$의 지수 $m-1-i$가 $V_{2,j}$의 $m-1-j$보다
-  작아 다르다.
+- If $s=p^{m-1}-1$, then $a(s)$ is a power of $2$, whereas
+  $V_{2,j}$ is divisible by $3^{\,m-1-j}$ ($m-1-j\ge1$), so they differ.
+- If $i=0$, then $s=2p^{m-1}-2>\ell_{2,j}$ ($p^j\ge p\ge5>1$), a contradiction.
+- If $i\ge1$, then $s=\ell_{2,i}$. If $i<j$ then $s>\ell_{2,j}$ and
+  if $i=j$ then $s=\ell_{2,j}$, both contradictions; if $i>j$, the already known value
+  $a(s)=V_{2,i}$ has exponent of $3$ equal to $m-1-i$, smaller than the $m-1-j$ in $V_{2,j}$,
+  so they differ.
 
-따라서 $q=2$는 막혀 있고 $q=3$이 가능하므로 가장 작은 $q$는 $3$이다.
+Hence $q=2$ is blocked and $q=3$ is available, so the smallest $q$ is $3$.
 
-**경우 $c\ge3$.** 전임 지수는 같은 $j$의 $\ell_{c-1,j}$이고
-($c$ 오름차순이라 이미 증명됨) 그 값의 두 배가 $V_{c,j}$이다.
-$a(s)=V_{c,j}$, $s<\ell_{c,j}$라 하자. 따름정리로
-$s_p(s)=(p-1)(m-1)+c-2$이고 $s<c p^{m-1}$이므로,
-보조정리 2에 의해 $s=(c-1)p^{m-1}-1$이거나
-$s=c p^{m-1}-1-p^i$ ($0\le i\le m-2$)이다.
+**Case $c\ge3$.** The predecessor index is $\ell_{c-1,j}$ for the same $j$
+(already proved, since $c$ increases), and twice its value is $V_{c,j}$.
+Suppose $a(s)=V_{c,j}$ with $s<\ell_{c,j}$. By the Corollary,
+$s_p(s)=(p-1)(m-1)+c-2$, and $s<c p^{m-1}$, so
+by Lemma 2, either $s=(c-1)p^{m-1}-1$ or
+$s=c p^{m-1}-1-p^i$ ($0\le i\le m-2$).
 
-- 첫째는 단계 1의 $x_{c-1}$이라 $a(s)$가 $2$의 거듭제곱인데
-  $V_{c,j}$는 $3$으로 나누어떨어져 다르다.
-- $i=0$이면 $s=c p^{m-1}-2>\ell_{c,j}$라 모순이다.
-- $i\ge1$이면 $s=\ell_{c,i}$이다. $i\le j$이면 $s\ge\ell_{c,j}$라
-  모순이고, $i>j$이면 이미 아는 값의 $3$의 지수가 더 작아 다르다.
+- The first is $x_{c-1}$ from Step 1, so $a(s)$ is a power of $2$, whereas
+  $V_{c,j}$ is divisible by $3$, so they differ.
+- If $i=0$, then $s=c p^{m-1}-2>\ell_{c,j}$, a contradiction.
+- If $i\ge1$, then $s=\ell_{c,i}$. If $i\le j$ then $s\ge\ell_{c,j}$,
+  a contradiction, and if $i>j$ the already known value has a smaller exponent of $3$, so it differs.
 
-따라서 $2$배 후보가 안 나왔고 가장 작은 $q$는 $2$이다. ∎
+Hence the doubled candidate has not appeared, and the smallest $q$ is $2$. ∎
 
-## 6. 단계 3: (Y$_m$) — 둘째 공식의 후보 배제
+## 6. Step 3: (Y$_m$) — excluding candidates for the second formula
 
-$y_c=c p^{m-1}-2$로 둔다. $c=1$은 귀납 가정과 같다.
-$c\ge2$이면 $y_c=p^{m-1}+y_{c-1}$, $p^{m-1}\le y_c<p^m$이다.
+Put $y_c=c p^{m-1}-2$. The case $c=1$ is the inductive assumption.
+For $c\ge2$, $y_c=p^{m-1}+y_{c-1}$ and $p^{m-1}\le y_c<p^m$.
 
-**$c=2$에서는 $q=3$이다.** $a(y_1)=3^{\,m-2}2^{(p-2)(m-1)-1}$이다.
+**For $c=2$, $q=3$.** We have $a(y_1)=3^{\,m-2}2^{(p-2)(m-1)-1}$.
 
-*($2a(y_1)$은 이미 나옴)* $2a(y_1)=3^{\,m-2}2^{(p-2)(m-1)}$이다.
-$m=2$이면 이는 $2^{p-2}=a(p-1)$이고 $p-1<y_2$이다.
-$m\ge3$이면 이는 단계 2의 $a(\ell_{2,1})$과 같고
-$\ell_{2,1}=2p^{m-1}-1-p<2p^{m-1}-2=y_2$이다.
+*($2a(y_1)$ has already appeared)* $2a(y_1)=3^{\,m-2}2^{(p-2)(m-1)}$.
+If $m=2$, this is $2^{p-2}=a(p-1)$, and $p-1<y_2$.
+If $m\ge3$, this equals $a(\ell_{2,1})$ from Step 2, and
+$\ell_{2,1}=2p^{m-1}-1-p<2p^{m-1}-2=y_2$.
 
-*($3a(y_1)$은 안 나옴)* $3a(y_1)=3^{\,m-1}2^{(p-2)(m-1)-1}$이고,
-$a(s)$가 이 값이며 $s<y_2$라 하자. 따름정리로
-$s_p(s)=(p-1)(m-1)$이므로 보조정리 2 ($c=2$)의 후보는
-$s=p^{m-1}-1$ ($a(s)$는 $2$의 거듭제곱, 목표값은 $3$의 배수) 또는
-$s=2p^{m-1}-1-p^i$이다. $i=0$이면 $s=y_2$라 모순이고,
-$i\ge1$이면 ($m\ge3$인 경우) $s=\ell_{2,i}$라 단계 2에 의해
-$a(s)$의 $3$의 지수가 $m-1-i\le m-2<m-1$이라 다르다.
-($m=2$이면 $i\ge1$인 후보가 없다.)
+*($3a(y_1)$ has not appeared)* $3a(y_1)=3^{\,m-1}2^{(p-2)(m-1)-1}$;
+suppose $a(s)$ equals this value with $s<y_2$. By the Corollary,
+$s_p(s)=(p-1)(m-1)$, so by Lemma 2 (with $c=2$) the candidates are
+$s=p^{m-1}-1$ ($a(s)$ is a power of $2$, the target value is a multiple of $3$) or
+$s=2p^{m-1}-1-p^i$. If $i=0$ then $s=y_2$, a contradiction, and
+if $i\ge1$ (when $m\ge3$) then $s=\ell_{2,i}$, so by Step 2
+the exponent of $3$ in $a(s)$ is $m-1-i\le m-2<m-1$, so it differs.
+(If $m=2$, there is no candidate with $i\ge1$.)
 
-따라서 가장 작은 $q$는 $3$이고
-$a(y_2)=3^{\,m-1}2^{(p-2)(m-1)-1}$이다.
+Hence the smallest $q$ is $3$, and
+$a(y_2)=3^{\,m-1}2^{(p-2)(m-1)-1}$.
 
-**$c\ge3$에서는 $q=2$이다.** $c$ 오름차순 귀납으로
-$a(y_{c-1})=3^{\,m-1}2^{(p-2)(m-1)+c-4}$이라 하자.
-후보 $2a(y_{c-1})=3^{\,m-1}2^{(p-2)(m-1)+c-3}$이 $y_c$보다 앞에
-나왔다면 $a(s)$가 그 값인 $s<y_c$가 있고, 따름정리로
-$s_p(s)=(p-1)(m-1)+c-2$이다. 보조정리 2의 후보는
-$s=(c-1)p^{m-1}-1=x_{c-1}$ ($a(s)$는 $2$의 거듭제곱, 후보는
-$3$의 배수) 또는 $s=c p^{m-1}-1-p^i$이다.
-$i=0$이면 $s=y_c$라 모순이고, $i\ge1$이면 $s=\ell_{c,i}$라
-단계 2에 의해 $a(s)$의 $3$의 지수가 $m-1-i\le m-2<m-1$이라 다르다
-($m=2$이면 $i\ge1$인 후보가 없다).
-따라서 후보가 안 나왔고 가장 작은 $q$는 $2$이다.
+**For $c\ge3$, $q=2$.** By induction with $c$ increasing, assume
+$a(y_{c-1})=3^{\,m-1}2^{(p-2)(m-1)+c-4}$.
+If the candidate $2a(y_{c-1})=3^{\,m-1}2^{(p-2)(m-1)+c-3}$ had appeared before
+$y_c$, there would be $s<y_c$ with $a(s)$ equal to that value, and by the Corollary,
+$s_p(s)=(p-1)(m-1)+c-2$. By Lemma 2, the candidates are
+$s=(c-1)p^{m-1}-1=x_{c-1}$ ($a(s)$ is a power of $2$, the candidate is
+a multiple of $3$) or $s=c p^{m-1}-1-p^i$.
+If $i=0$ then $s=y_c$, a contradiction, and if $i\ge1$ then $s=\ell_{c,i}$, so by
+Step 2 the exponent of $3$ in $a(s)$ is $m-1-i\le m-2<m-1$, so it differs
+(if $m=2$, there is no candidate with $i\ge1$).
+Hence the candidate has not appeared, and the smallest $q$ is $2$.
 
-이로써 (Y$_m$)이 성립하고, $c=p$인 경우가 정리의 둘째 공식이다.
-$P(m-1)\Rightarrow P(m)$이 완성되어 정리가 증명된다. ∎
+This establishes (Y$_m$), and the case $c=p$ is the second formula of the theorem.
+This completes $P(m-1)\Rightarrow P(m)$, proving the theorem. ∎
 
-## 7. 수치 검증
+## 7. Numerical verification
 
-`verify.py`가 정의를 그대로 시뮬레이션한다. 소수 $5\le p\le31$ 전부
-($p=5,7,11,13,17,19,23,29,31$)에 대해 $n\le p^4-1$까지 계산해
-다음을 확인했다 (2026-12-29 실행, 전부 통과).
+`verify.py` simulates the definition directly. For all primes $5\le p\le31$
+($p=5,7,11,13,17,19,23,29,31$), it computed up to $n\le p^4-1$ and
+checked the following (run on 2026-12-29, all passed).
 
-- 두 경계 공식, $m=1,2,3,4$ 전부;
-- (X$_m$), (Y$_m$) 사슬 중간값, $m=2,3,4$ 전부;
-- 보조정리 (L$_m$) 값, $m=3,4$의 해당 지수 총 438개;
-- 시뮬레이션한 모든 $n$ (합계 2,170,704개 지수)에서 값의 서로 다름과
-  불변량 $v_p(a(n))=v_p(n)$,
-  $\Omega(a(n))=s_p(n)-1+v_p(n)$
-  ($\Omega(a(n)),v_p(a(n))$은 구성 과정을 따라 추적하고
-  $s_p(n),v_p(n)$은 $n$에서 직접 계산).
+- The two boundary formulas, for all $m=1,2,3,4$;
+- the intermediate chain values in (X$_m$) and (Y$_m$), for all $m=2,3,4$;
+- the values in the auxiliary statement (L$_m$), 438 indices in total for $m=3,4$;
+- distinctness of the values and the invariants $v_p(a(n))=v_p(n)$ and
+  $\Omega(a(n))=s_p(n)-1+v_p(n)$ for every simulated $n$ (2,170,704 indices in total)
+  ($\Omega(a(n))$ and $v_p(a(n))$ are tracked through the construction, while
+  $s_p(n)$ and $v_p(n)$ are computed directly from $n$).
 
-예: $p=5$에서 $a(4)=8$, $a(24)=128$, $a(124)=2048$, $a(624)=32768$;
+Example: for $p=5$, $a(4)=8$, $a(24)=128$, $a(124)=2048$, $a(624)=32768$;
 $a(3)=4$, $a(23)=96$, $a(123)=2304$, $a(623)=55296=3^3\cdot2^{11}$.
-검증은 증명과 독립적인 확인일 뿐, 증명은 위 종이 논증으로 닫힌다.
+The verification is only an independent check; the proof is completed by the paper argument above.

@@ -1,38 +1,38 @@
-# A067787 적대적 검증 기록 (2026-12-29)
+# A067787 adversarial verification record (2026-12-29)
 
-## 처음 감사에서 찾은 치명적 오류 (전부 수정 후 재실행)
+## Fatal errors found in the first audit (all fixed and rerun)
 
-1. t 생성 누락: p^e, pq, pqr만 생성해 p^2q 등이 빠졌다.
-   -> omega(t)<=18 증명 + G 가지치기로 t<=54,520 도출, t<=100,000 rough 수 재귀 전부 생성 (12,146개, 독립 Python count와 일치).
-2. Lehmer phi shortcut 오류: s^2<=x 조건이 거짓이라 pi(10^7)이 틀렸고 pi(x0)도 틀렸다.
-   -> 조건을 s>=pi(sqrt(x))로 수정. pi(10^9), pi(19,035,709,163)=841,508,302,
-   pi(10^11), pi(10^12), pi(10^14)=3,204,941,750,802로 검증.
-   exact 계산에서는 체 범위를 sqrt(sigma) 이상(5e7)으로 잡고 정수근을 썼다.
-   (체 범위가 부족하면 primes 배열 범위 밖 접근으로 죽는 것도 확인했다.)
-3. t bound와 DFS 순환: FT=1.10 가정이 t bound와 순환이었다.
-   -> omega(t)<=18을 A_m s_m<66.15만으로 독립 증명하고, DFS 가지치기를
-   G(C)=max_omega [C Ahat(omega)-Slog(omega)]로 교체해 순환 제거.
-4. psi-theta 상한에서 1.78 t^{1/3} 항 누락: pi 하한 과대평가 가능.
-   -> 비대칭 theta bound로 교체, 적분 계수 1.04로 cbrt 항까지 덮음.
-   eps 불연속점에서 Simpson 구간 분할, 최종 구간 10000+1e-11 상대 여유.
+1. Missing t generation: only p^e, pq, pqr were generated, so forms such as p^2q were missing.
+   -> Proved omega(t)<=18 + derived t<=54,520 by G pruning, and generated all rough numbers t<=100,000 recursively (12,146, agreeing with an independent Python count).
+2. Lehmer phi shortcut error: the condition s^2<=x was false, so pi(10^7) was wrong and pi(x0) was wrong too.
+   -> Fixed the condition to s>=pi(sqrt(x)). Verified with pi(10^9), pi(19,035,709,163)=841,508,302,
+   pi(10^11), pi(10^12), pi(10^14)=3,204,941,750,802.
+   In the exact computation, the sieve range was set to at least sqrt(sigma) (5e7) and integer roots were used.
+   (It was also confirmed that an insufficient sieve range causes an out-of-range access into the primes array and crashes.)
+3. Circularity between the t bound and DFS: the assumption FT=1.10 was circular with the t bound.
+   -> Proved omega(t)<=18 independently using only A_m s_m<66.15, and replaced DFS pruning with
+   G(C)=max_omega [C Ahat(omega)-Slog(omega)], removing the circularity.
+4. Missing 1.78 t^{1/3} term in the psi-theta upper bound: the pi lower bound could be overestimated.
+   -> Replaced with asymmetric theta bounds, with integral coefficient 1.04 covering the cbrt term as well.
+   Simpson intervals split at eps discontinuities, final interval with 10000+1e-11 relative margin.
 
-## 최종 적대적 검증
+## Final adversarial verification
 
-136개 exact 계산이 맞다는 가정 아래 치명적 오류 없음 판정.
-구간 조건, omega<=18, DFS 가지치기, t 상한, Axler·eps·psi-theta 인용 범위와 계수 대조 완료.
-경미 지적: 직접 체 pi 배열 크기 부족(sigma 최대 833,280 > 배열 600,010)으로
-n<=200000 hit 목록 서술이 과장될 수 있음 -> 배열 1,000,000으로 고쳐 재실행, 결과 동일.
+Verdict: no fatal errors, under the assumption that the 136 exact computations are correct.
+The interval condition, omega<=18, DFS pruning, t upper bound, and the ranges and coefficients of the Axler·eps·psi-theta citations were all checked.
+Minor point: the direct sieve pi array was too small (maximum sigma 833,280 > array size 600,010), so
+the description of the hit list for n<=200000 could be overstated -> fixed the array to 1,000,000 and reran; results identical.
 
-## 독립 재확인
+## Independent recheck
 
-- Python 체로 n<=2,000,000 brute: 해는 3,9,34,190,224,606,680,4128,6996,8928뿐.
-- rough 수 <=100,000 개수 Python count 12,146 = C++ 생성 개수.
-- survivors 표본 25개 phi/sigma를 sympy로 재계산해 일치.
-- exact 136개 전부 hit=0, 가장 가까운 경우 pi(sigma)-phi(n)=8 (n=19870583040).
+- Python sieve brute force for n<=2,000,000: the only solutions are 3,9,34,190,224,606,680,4128,6996,8928.
+- Python count of rough numbers <=100,000: 12,146 = the C++ generation count.
+- phi/sigma for a sample of 25 survivors recomputed with sympy and agreed.
+- All 136 exact computations have hit=0; the closest case is pi(sigma)-phi(n)=8 (n=19870583040).
 
-## 남은 한계
+## Remaining limitations
 
-- 신규성은 "증명을 못 찾음" 수준. OEIS 전체 편집 이력, arXiv/Zenodo/SSRN/Palomar
-  내부 검색은 gap (novelty.md).
-- 증명 수준은 종이 증명 + C++ 계산 인증서. Lean 형식화 없음.
-- 부동소수점 가지치기는 EPS=1e-9 여유에 의존한다 (누적 오차 추정 1e-11 수준, 구간연산 인증은 아님).
+- Novelty is at the level of "no proof found." The full OEIS edit history and internal searches of arXiv/Zenodo/SSRN/Palomar
+  are gaps (novelty.md).
+- Proof level is paper proof + C++ computational certificate. No Lean formalization.
+- Floating-point pruning depends on the EPS=1e-9 margin (accumulated error estimated at the 1e-11 level; not interval-arithmetic certified).

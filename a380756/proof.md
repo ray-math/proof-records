@@ -1,70 +1,72 @@
-# A380756 자기역원·경계 공식 증명
+# A380756: proof of the self-inverse property and boundary formulas
 
-날짜: 2026-12-29. 수준: 종이 증명 + 수치 검증. Lean 없음.
-신규성: "증명을 못 찾음" 수준 (novelty.md 참조). 순열성은 선행 결과
-(Left to Solve Lean 증명 수용)라 주장하지 않는다.
-적대적 검증(verify.md) 지적을 반영한 판본이다.
+Date: 2026-12-29. Level: paper proof + numerical verification. No Lean.
+Novelty: at the level of "no proof found" (see novelty.md). Permutativity is a prior result
+(a Lean proof accepted at Left to Solve) and is not claimed.
+This version incorporates the points raised in the adversarial verification (verify.md).
 
-## 진술
+## Statement
 
-z(n) = n의 이진 전개에서 0의 개수. a(n)은 아직 등장하지 않은 양의 정수 중
-gcd(m,n)=1이고 z(m)=z(n)인 가장 작은 m (OEIS A380756).
+Let z(n) = the number of zeros in the binary expansion of n. Let a(n) be the smallest
+positive integer m not yet seen such that gcd(m,n)=1 and z(m)=z(n) (OEIS A380756).
 
-1. 모든 n>=1에 대해 a(a(n)) = n.
-2. k>=1이면 a(2^k) = 2^(k+1)+1.
-3. k>1이면 a(2^k+1) = 2^(k-1).
+1. a(a(n)) = n for all n>=1.
+2. If k>=1, then a(2^k) = 2^(k+1)+1.
+3. If k>1, then a(2^k+1) = 2^(k-1).
 
-## 준비: 후보 존재성
+## Preparation: existence of candidates
 
-각 n마다 R(n,m) := [gcd(n,m)=1 and z(m)=z(n)]인 m이 무한히 많다.
-n = 2^e u (u 홀수), z = z(n)이라 하자. t가 φ(u)의 양의 배수이면
-m_t = (2^t-1)2^(z+1)+1 의 이진 전개는 1이 t개, 0이 z개, 1이 1개
-(1^t 0^z 1)라 z(m_t)=z이다. 또 2^t≡1 (mod u)이므로 m_t≡1 (mod u)
-(u=1이면 자명)라 gcd(m_t,u)=1이고, m_t는 홀수라 gcd(m_t,n)=1.
-t를 키우면 서로 다른 후보를 무한히 얻으므로 a가 모든 n에서 정의되고,
-정의상 a의 값들은 서로 다르다 (단사성).
+For each n, there are infinitely many m with R(n,m) := [gcd(n,m)=1 and z(m)=z(n)].
+Write n = 2^e u (u odd) and z = z(n). If t is a positive multiple of φ(u), then
+m_t = (2^t-1)2^(z+1)+1 has binary expansion consisting of t ones, z zeros, and one one
+(1^t 0^z 1), so z(m_t)=z. Also 2^t≡1 (mod u), so m_t≡1 (mod u)
+(trivial if u=1), giving gcd(m_t,u)=1, and m_t is odd, so gcd(m_t,n)=1.
+Letting t grow gives infinitely many distinct candidates, so a is defined for all n,
+and by definition the values of a are distinct (injectivity).
 
-## 일반 보조정리 (대칭 관계)
+## General lemma (symmetric relation)
 
-R이 양의 정수 위의 대칭 관계이고 각 n마다 R(n,m)인 m이 무한히 많다고
-하자. a(n)을 아직 값으로 등장하지 않은 m 중 R(n,m)인 가장 작은 m이라
-정의하면 a(a(n))=n이다.
+Let R be a symmetric relation on the positive integers such that for each n there are
+infinitely many m with R(n,m). Define a(n) to be the smallest m not yet seen as a value
+with R(n,m). Then a(a(n))=n.
 
-증명. s에 대한 강한 귀납으로 a(a(s))=s를 보인다. 귀납 가설: 모든
-j<s에 대해 a(a(j))=j. m=a(s)라 하자.
+Proof. We show a(a(s))=s by strong induction on s. Inductive hypothesis: a(a(j))=j for all
+j<s. Let m=a(s).
 
-s=a(j)인 j<s가 있으면 귀납 가설로 a(s)=j이므로 a(a(s))=a(j)=s.
-아니면 s는 인덱스 s 이전에 등장하지 않았다. m=s면 끝이므로 m≠s라 하자.
+If s=a(j) for some j<s, then by the inductive hypothesis a(s)=j, so a(a(s))=a(j)=s.
+Otherwise s has not appeared before index s. If m=s we are done, so assume m≠s.
 
-s가 인덱스 m 이전에도 등장하지 않음을 보인다. a(j)=s인 j<m이 있으면:
-j<s는 가정에 모순, j=s는 m≠s에 모순, s<j<m이면 j는 s 이전에 등장하지
-않았고(등장했다면 a(i)=j, i<s이고 귀납 가설로 a(j)=i인데 a(j)=s라
-i=s, 모순) R(s,j) 대칭이므로 m=a(s)<=j<m, 모순이다.
+We show that s has not appeared before index m either. Suppose a(j)=s for some j<m:
+j<s contradicts the assumption, j=s contradicts m≠s, and if s<j<m then j had not
+appeared before s (if it had, a(i)=j for some i<s, and the inductive hypothesis gives
+a(j)=i, but a(j)=s, so i=s, a contradiction), and since R(s,j) holds by symmetry,
+m=a(s)<=j<m, a contradiction.
 
-따라서 m 단계에서 s는 미사용 후보이고 R(m,s)이므로 a(m)<=s.
-a(m)=t<s이면 귀납 가설 a(a(t))=t=a(m)과 단사성으로 a(t)=m인데,
-이는 m이 인덱스 t<s에서 이미 등장했다는 뜻이라 a(s)=m(미사용 값
-선택)에 모순이다. 따라서 a(m)=s, 즉 a(a(s))=s. ∎
+Hence at step m, s is an unused candidate and R(m,s) holds, so a(m)<=s.
+If a(m)=t<s, then the inductive hypothesis gives a(a(t))=t=a(m), so by injectivity
+a(t)=m, meaning m already appeared at index t<s, contradicting a(s)=m (the choice of
+an unused value). Therefore a(m)=s, i.e. a(a(s))=s. ∎
 
-## 적용
+## Application
 
-R(n,m) = [gcd(n,m)=1 and z(n)=z(m)]은 대칭이고 후보 존재성은 위에서
-보였으므로 a(a(n))=n이다.
+R(n,m) = [gcd(n,m)=1 and z(n)=z(m)] is symmetric and the existence of candidates was
+shown above, so a(a(n))=n.
 
-## 경계 공식
+## Boundary formulas
 
-z(2^k)=k (k>=1). 후보 m은 z(m)=k이고 gcd(m,2^k)=1, 즉 m 홀수.
-m≠1이고 이진 길이를 L이라 하면 맨 앞 1과 맨 끝 1이 서로 다른 자리이고
-0이 k개라 L>=k+2, 따라서 m>=2^(L-1)+1>=2^(k+1)+1이며 등호는
-이진수 1 0^k 1뿐이다. 이 값이 2^k 이전에 등장할 수 없다: a(j)=
-2^(k+1)+1인 j<2^k가 있으면 z(j)=k인데 j<2^k면 이진 길이가 k 이하라
-z(j)<=k-1, 모순. 따라서 a(2^k)=2^(k+1)+1.
-셋째 식은 자기역원에서: a(2^(k+1)+1)=2^k (k>=1), 인덱스를 바꾸면
-k>1일 때 a(2^k+1)=2^(k-1). 범위는 sharp하다 (a(1)=1, a(3)=7). ∎
+z(2^k)=k (k>=1). A candidate m has z(m)=k and gcd(m,2^k)=1, i.e. m is odd.
+If m≠1 and its binary length is L, then the leading 1 and the trailing 1 are in
+different positions and there are k zeros, so L>=k+2, hence m>=2^(L-1)+1>=2^(k+1)+1,
+with equality only for the binary number 1 0^k 1. This value cannot appear before 2^k:
+if a(j)=2^(k+1)+1 for some j<2^k, then z(j)=k, but j<2^k has binary length at most k,
+so z(j)<=k-1, a contradiction. Therefore a(2^k)=2^(k+1)+1.
+The third formula follows from the self-inverse property: a(2^(k+1)+1)=2^k (k>=1),
+and reindexing gives a(2^k+1)=2^(k-1) for k>1. The ranges are sharp (a(1)=1, a(3)=7). ∎
 
-## 수치 검증
+## Numerical verification
 
-verify.py: n<=50000 계산, 첫 항 1,5,7,9,2,11,3,17,4,19,
-a(n)<=50000인 경우 자기역원 위반 0, 경계 공식 k<=15 확인.
-독립 재구현(C, n<=120000)으로 n<=50000 전체 자기역원 위반 0까지
-확인했다 (verify.md).
+verify.py: computed for n<=50000; the first terms are 1,5,7,9,2,11,3,17,4,19;
+0 violations of the self-inverse property in the cases where a(n)<=50000, and the
+boundary formulas checked for k<=15.
+An independent reimplementation (in C, n<=120000) confirmed 0 violations of the
+self-inverse property for all n<=50000 (verify.md).

@@ -1,46 +1,46 @@
-# OEIS A250030 — Ianakiev의 Conjecture 2
+# OEIS A250030 — Ianakiev's Conjecture 2
 
 2026-12-29.
 
-## 명제
+## Statement
 
-$f(m)=\sum_{p^e\parallel m}(p+e)$ (OEIS A008474)로 두고, $n>5$에서 $f$를
-반복해 5에 도달하는 궤도의 합(5 제외)을 $S(n)$이라 하면, $n=8,9$인 경우를
-제외하고 $n\nmid S(n)$이다. $n=5$에서는 $S(5)=0$이라 정의역을 $n>5$로
-명시한다. 출처: OEIS A250030, Ivan N. Ianakiev, 2015-05-06
-($n\le10^6$까지 검증됐다고 기록됨).
+Put $f(m)=\sum_{p^e\parallel m}(p+e)$ (OEIS A008474), and let $S(n)$ be the sum of the
+orbit obtained by iterating $f$ from $n>5$ until reaching 5 (excluding 5); then, except for
+$n=8,9$, $n\nmid S(n)$. For $n=5$, $S(5)=0$, so the domain is stated explicitly as $n>5$.
+Source: OEIS A250030, Ivan N. Ianakiev, 2015-05-06
+(recorded as verified up to $n\le10^6$).
 
-## 파일
+## Files
 
-- `note.md` — 종이 증명 전문.
-- `certificate.py` — 유한 구간 확인: 추측을 $5<n\le5000$까지, $S$ 경계의
-  기초 경우를 $m\le1000$까지 확인한다. 실행하면 `ALL CHECKS PASSED`가 출력된다.
-- `proof.md`, `verify.py` — 독립적으로 작성된 두 번째 증명과 그 유한 구간
-  확인($n\le2000$). 두 증명 모두 적대적 검토를 거쳤다.
+- `note.md` — the full paper proof.
+- `certificate.py` — finite-range check: checks the conjecture up to $5<n\le5000$ and the
+  base cases for the $S$ bounds up to $m\le1000$. Running it prints `ALL CHECKS PASSED`.
+- `proof.md`, `verify.py` — an independently written second proof and its finite-range
+  check ($n\le2000$). Both proofs underwent adversarial review.
 
-## 방법 요약
+## Method summary
 
-$S(n)=n+S(f(n))$이므로 꼬리합 $T=S(f(n))$이 $n$의 배수가 아님을 보인다.
-형태별 경계($f$는 합성수에서 $m/2+4$ 이하, $2q$ 꼴이 아니면 $m/3+5$ 이하,
-$3q$ 꼴도 아니면 $m/4+7$ 이하; $S$는 소수에서 $3.5m+130$ 이하,
-$2q$ 꼴에서 $2.5m+120$ 이하, 그 밖의 합성수에서 $2m+100$ 이하)를 세우면
-$n>5000$에서는 $T$가 $n$의 배수일 가능성이 하나의 등식으로 좁혀지고,
-그 등식은 다시 경계와 mod 3 논증으로 배제된다. $n\le5000$은 계산으로 확인한다.
+Since $S(n)=n+S(f(n))$, we show that the tail sum $T=S(f(n))$ is not a multiple of $n$.
+Establishing bounds by form ($f$ is at most $m/2+4$ for composite $m$, at most $m/3+5$ unless of the form
+$2q$, and at most $m/4+7$ unless also of the form $3q$; $S$ is at most $3.5m+130$ for primes,
+at most $2.5m+120$ for the form $2q$, and at most $2m+100$ for other composites) narrows
+the possibility that $T$ is a multiple of $n$, for $n>5000$, to a single equation,
+and that equation is in turn excluded by the bounds and a mod 3 argument. The case $n\le5000$ is checked by computation.
 
-## 신규성 확인 (2026-12-29, 착수 전과 완료 후 두 번)
+## Novelty check (2026-12-29, twice: before starting and after completion)
 
-- OEIS A250030: Conjecture 2는 여전히 추측으로 남아 있고 증명 코멘트가 없다.
-  Conjecture 1(항상 5 도달)은 2015년 증명 개요가 실려 있어 신규성이 없으며,
-  이 기록은 Conjecture 2에 대한 것이다.
-- Left to Solve: A250030 항목 자체가 없다(직접 열면 404). 자매 항목
-  A008474는 Conjecture 1에 대한 것이고 Lean 증명이 수락된 상태이다.
-  항목 부재는 그대로 기록하고 진행했다.
-- Zenodo·arXiv·GitHub·웹에서 A번호와 핵심 문구로 검색했으나
-  Conjecture 2의 증명은 찾지 못했다. 검색 기반이라 완전한 보장은 아니다.
-- ray-math/proof-records에 해당 기록은 없었다.
+- OEIS A250030: Conjecture 2 still remains a conjecture, with no proof comment.
+  Conjecture 1 (always reaching 5) has a proof outline from 2015, so it has no novelty;
+  this record concerns Conjecture 2.
+- Left to Solve: there is no A250030 entry itself (opening it directly gives 404). The sister entry
+  A008474 concerns Conjecture 1 and has an accepted Lean proof.
+  The absence of an entry was recorded as such and we proceeded.
+- We searched Zenodo, arXiv, GitHub, and the web by A-number and key phrases, but
+  did not find a proof of Conjecture 2. Since this is search-based, it is not a complete guarantee.
+- There was no corresponding record in ray-math/proof-records.
 
-## 한계와 평가
+## Limitations and assessment
 
-- 작은 결과이다. 아무도 신경 쓰지 않는 OEIS 추측 하나를 닫은 것이다.
-- Lean 형식화는 하지 않았다. 종이 증명 + Python 유한 구간 인증서이다.
-- 신규성은 검색으로 찾지 못했다는 수준이며, 미색인 선행 증명이 있을 수 있다.
+- This is a small result. It closes one OEIS conjecture that nobody cares about.
+- No Lean formalization was done. It is a paper proof + Python finite-range certificate.
+- Novelty is at the level of not having been found by search; an unindexed prior proof may exist.

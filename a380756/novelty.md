@@ -1,22 +1,21 @@
-# A380756 신규성 기록 (2026-12-29)
+# A380756 novelty record (2026-12-29)
 
-분류: OEIS FORMULA에 사실로 적혀 있으나 증명이 제시되지 않은 식의 증명.
-신규성은 "증명을 못 찾음" 수준. 순열성은 Left to Solve Lean 증명 수용으로
-선행 결과이며 주장하지 않는다.
+Classification: a proof of formulas stated as facts in the OEIS FORMULA section but presented there without proof.
+Novelty is at the level of "no proof found". Permutativity is a prior result, with a Lean proof accepted at Left to Solve,
+and is not claimed.
 
-후보 파일(next-candidates-20261229d.md 1번 절)의 체크리스트에 더해
-미확인 2건을 착수 전에 닫았다:
+In addition to the checklist in the candidate file (section 1 of next-candidates-20261229d.md), two unchecked items were closed before starting:
 
-1. GitHub 코드 검색 (2026-12-29, 커넥터 search_code 직접 수행):
-   - "A380756": total_count 376. 상위 결과는 joeis 구현 코드,
-     lefttosolve2/open-math-agents의 순열성 Lean 파일과 그 포크들.
-   - "\"A380756\" \"a (a n)\"": 0건.
-   - "\"oeis-a380756\" involution OR self-inverse OR self_inverse": 0건.
-   자기역원 증명을 담은 코드는 찾지 못함.
-2. Zenodo 직접 검색: zenodo.org/search?q=A380756 직접 열람은 403으로
-   차단됨 (2026-12-29 재시도에서도 동일). 검색엔진 경유
-   site:zenodo.org A380756 은 결과 없음. 직접 검색 자체는 여전히
-   불가능하므로 이 한 곳은 "검색엔진 경유 확인"으로 기록한다.
+1. GitHub code search (2026-12-29, performed directly via the connector's search_code):
+   - "A380756": total_count 376. The top results are joeis implementation code,
+     the permutativity Lean file in lefttosolve2/open-math-agents, and its forks.
+   - "\"A380756\" \"a (a n)\"": 0 results.
+   - "\"oeis-a380756\" involution OR self-inverse OR self_inverse": 0 results.
+   No code containing a proof of the self-inverse property was found.
+2. Direct Zenodo search: opening zenodo.org/search?q=A380756 directly was blocked with a 403
+   (the same on retry on 2026-12-29). A search-engine query for
+   site:zenodo.org A380756 returned no results. Since direct search itself remains
+   impossible, this one source is recorded as "checked via search engine".
 
-나머지 확인처(OEIS 원문, Left to Solve 항목·리뷰 이슈, 자매 항목,
-arXiv, SSRN, Formal Conjectures, Palomar, framing)는 후보 파일 참조.
+For the remaining sources checked (the OEIS entry itself, the Left to Solve entry and review issue, sibling entries,
+arXiv, SSRN, Formal Conjectures, Palomar, framing), see the candidate file.

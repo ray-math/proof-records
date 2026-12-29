@@ -1,45 +1,43 @@
-# Liu Conjecture 6.1 B branch — 수치 검증과 digit-splitting collapse 항등식 후보
+# Liu Conjecture 6.1 B branch — Numerical Verification and Candidate Digit-Splitting Collapse Identities
 
-확인일: 2026-12-29. 코드: `numeric.py` (아래 전문 수록, 실행 약 3초).
+Date checked: 2026-12-29. Code: `numeric.py` (full text included below, runs in about 3 seconds).
 
-## 결론 요약
+## Summary of conclusions
 
-- 명시식 \(u_{np}\equiv u_n+\frac32p^2n^2u_{n-1}\bigl(\frac p3\bigr)B_{p-2}(1/3)\pmod{p^3}\)를
-  소수 \(5\le p\le199\), \(n=1,\dots,60\) **2,640경우 전부 통과** (반례 0). \(n\)이 \(p\)의 배수인 경우 포함.
-- digit splitting \(K=pk+t\)에서 밴드 \(c=\lceil 3t/p\rceil\in\{1,2,3\}\) 구조와 전개식을 얻었고,
-  \(k\) 합 collapse는 **정확한 항등식 \(\sum_k (n-3k)T(n,k)=3nu_{n-1}\) 하나**로 축소됨을 확인했다
-  (\(a^2\) 계수는 아래 t-항등식 T3로 소멸하므로 \(\sum a^2T\)의 collapse는 필요 없음).
-- 남은 증명 과제는 \(t\) 합 항등식 **T1·T2·T3** 세 개로 정확히 분리된다. 셋 다 넓은 범위에서 수치 확인
-  (T1·T3: \(p\le997\) 전부, T2: Bernoulli 직접 \(p\le199\), 동등형 \(p\le997\)).
-  전개식 + T1–T3 ⇒ 추측이므로, 증명은 이 세 t-항등식 증명으로 귀결된다. (T1–T3 자체는 여기서 증명하지 않음 — 수치 후보.)
+- The explicit formula \(u_{np}\equiv u_n+\frac32p^2n^2u_{n-1}\bigl(\frac p3\bigr)B_{p-2}(1/3)\pmod{p^3}\) **passed in all 2,640 cases** for primes \(5\le p\le199\), \(n=1,\dots,60\) (0 counterexamples). This includes cases where \(n\) is a multiple of \(p\).
+- In the digit splitting \(K=pk+t\), I obtained the band structure \(c=\lceil 3t/p\rceil\in\{1,2,3\}\) and the expansions, and confirmed that the \(k\)-sum collapse reduces to **a single exact identity \(\sum_k (n-3k)T(n,k)=3nu_{n-1}\)**
+  (the \(a^2\) coefficient vanishes by the \(t\)-identity T3 below, so no collapse of \(\sum a^2T\) is needed).
+- The remaining proof task separates exactly into three \(t\)-sum identities **T1·T2·T3**. All three were checked numerically over a wide range
+  (T1·T3: all \(p\le997\); T2: Bernoulli directly for \(p\le199\), equivalent form for \(p\le997\)).
+  Since expansions + T1–T3 ⇒ the conjecture, the proof reduces to proving these three \(t\)-identities. (T1–T3 themselves are not proved here — numerical candidates.)
 
-## 정의
+## Definitions
 
 \[
 u_n=\sum_{k\le n/3}(-1)^k3^{\,n-3k}\binom{n}{3k}\binom{3k}{k}\binom{2k}{k}
 =\sum_k T(n,k),\qquad
 T(n,k)=(-1)^k3^{\,n-3k}\frac{n!}{(n-3k)!(k!)^3}
 \]
-(두 번째 형태: \(\binom{n}{3k}\binom{3k}{k}\binom{2k}{k}=n!/((n-3k)!(k!)^3)\)). \(p\ge5\) 소수, \(n\ge1\),
+(Second form: \(\binom{n}{3k}\binom{3k}{k}\binom{2k}{k}=n!/((n-3k)!(k!)^3)\)). \(p\ge5\) prime, \(n\ge1\),
 \(a:=n-3k\). \(\bigl(\frac p3\bigr)=+1\ (p\equiv1\bmod3)\), \(-1\ (p\equiv2\bmod3)\).
-\(B_{p-2}(1/3)\)은 mod \(p\) 값으로 계산 (Bernoulli 점화식; \(j\le p-2\)에서 \(B_j\in\mathbb Z_{(p)}\)).
-\(p=3\)은 성립하지 않음 (예: \(n=1\), \(u_3-u_1=18\not\equiv0\bmod27\)). \(p\ge5\) 필수.
+\(B_{p-2}(1/3)\) is computed as a mod \(p\) value (Bernoulli recurrence; \(B_j\in\mathbb Z_{(p)}\) for \(j\le p-2\)).
+\(p=3\) does not hold (e.g. \(n=1\), \(u_3-u_1=18\not\equiv0\bmod27\)). \(p\ge5\) is essential.
 
-## 1. 명시식 넓은 범위 검증
+## 1. Wide-range verification of the explicit formula
 
-\(u_m\bmod p^3\)는 \(p\)-free factorial (\(m!\)에서 \(p\) 인자를 분리)로 정확히 계산.
+\(u_m\bmod p^3\) is computed exactly via \(p\)-free factorials (separating the \(p\) factors from \(m!\)).
 
-| 검사 | 범위 | 결과 |
+| Check | Range | Result |
 |---|---|---|
-| 명시식 mod \(p^3\) | 소수 \(5\le p\le199\), \(n=1..60\) (2,640경우) | 실패 0 |
-| sharpness: 같은 식 mod \(p^4\) (\(B\)는 mod \(p^2\)) | \(5\le p\le47\), \(n=1..20\) (260경우) | \(v_p(\text{diff})=3\): 238, \(\ge4\): 22 |
+| Explicit formula mod \(p^3\) | primes \(5\le p\le199\), \(n=1..60\) (2,640 cases) | 0 failures |
+| sharpness: same formula mod \(p^4\) (\(B\) mod \(p^2\)) | \(5\le p\le47\), \(n=1..20\) (260 cases) | \(v_p(\text{diff})=3\): 238, \(\ge4\): 22 |
 
-즉 mod \(p^4\)로는 일반적으로 확장되지 않고 \(p^2\) 계수가 실제로 존재한다.
+That is, it does not in general extend to mod \(p^4\), and the \(p^2\) coefficient genuinely exists.
 
-## 2. Digit splitting 전개
+## 2. Digit-splitting expansion
 
-\(u_{np}\)의 합 지수를 \(K=pk+t\ (0\le t<p)\)로 나눈다. \(F(m):=\prod_{j\le m,\,p\nmid j}j\)로 두면
-\(t\ge1\), \(c:=\lceil 3t/p\rceil\), \(s:=3t-(c-1)p\)에 대해 **정확한 비율식**
+Split the summation index of \(u_{np}\) as \(K=pk+t\ (0\le t<p)\). Setting \(F(m):=\prod_{j\le m,\,p\nmid j}j\),
+for \(t\ge1\), \(c:=\lceil 3t/p\rceil\), \(s:=3t-(c-1)p\), we have the **exact ratio formula**
 
 \[
 \frac{T(np,pk+t)}{T(n,k)}
@@ -47,43 +45,43 @@ T(n,k)=(-1)^k3^{\,n-3k}\frac{n!}{(n-3k)!(k!)^3}
 \frac{F(np)}{F(pk+t)^3}\cdot\frac{a^{\underline c}}{F((a-c)p+p-s)},
 \qquad a^{\underline c}=a(a-1)\cdots(a-c+1)
 \]
-(\(3K\le np\)이면 \(a\ge c\)). \(F\)들은 \(p\)-단위이므로 \(v_p(T(np,pk+t)/T(n,k))=c+v_p(a^{\underline c})\) 정확히.
-밴드: \(c=1\iff 3t<p\), \(c=2\iff p<3t<2p\), \(c=3\iff 2p<3t\) (후자는 mod \(p^3\)에서 소멸).
+(If \(3K\le np\), then \(a\ge c\)). Since the \(F\)'s are \(p\)-units, \(v_p(T(np,pk+t)/T(n,k))=c+v_p(a^{\underline c})\) exactly.
+Bands: \(c=1\iff 3t<p\), \(c=2\iff p<3t<2p\), \(c=3\iff 2p<3t\) (the last vanishes mod \(p^3\)).
 
-\(F(mp+r)\equiv((p-1)!)^m r!(1+mpH_r)\pmod{p^2}\), \(F(mp)\equiv((p-1)!)^m\pmod{p^3}\) (\(p\ge5\):
-Wolstenholme \(H_{p-1}\equiv0\bmod p^2\) 등 사용), \(H_{p-s}\equiv H_{s-1}\pmod p\)를 넣으면:
+Inserting \(F(mp+r)\equiv((p-1)!)^m r!(1+mpH_r)\pmod{p^2}\), \(F(mp)\equiv((p-1)!)^m\pmod{p^3}\) (\(p\ge5\):
+using Wolstenholme \(H_{p-1}\equiv0\bmod p^2\), etc.) and \(H_{p-s}\equiv H_{s-1}\pmod p\):
 
-- **선행항** (\(c=1,2,3\) 공통):
+- **Leading term** (common to \(c=1,2,3\)):
   \(\displaystyle \frac{T(np,pk+t)}{T(n,k)}\equiv -p^{c}\,a^{\underline c}\,
   \frac{(s-1)!}{3^{3t}(t!)^3}\pmod{p^{c+1}}\).
-- **대각선** \(t=0\): \(\displaystyle \frac{T(np,pk)}{T(n,k)}\equiv 3^{\,a(p-1)}\pmod{p^3}\).
-- **\(c=1\) 밴드 다음 항**: \(\alpha_t:=\dfrac{(3t-1)!}{3^{3t}(t!)^3}\) (\(3t<p\)), \(q_3:=\dfrac{3^{p-1}-1}{p}\bmod p\)로 두면
+- **Diagonal** \(t=0\): \(\displaystyle \frac{T(np,pk)}{T(n,k)}\equiv 3^{\,a(p-1)}\pmod{p^3}\).
+- **Next term in the \(c=1\) band**: setting \(\alpha_t:=\dfrac{(3t-1)!}{3^{3t}(t!)^3}\) (\(3t<p\)), \(q_3:=\dfrac{3^{p-1}-1}{p}\bmod p\),
   \[
   \frac{T(np,pk+t)}{T(n,k)}\equiv -pa\alpha_t\Bigl[1+p\bigl(a(q_3-H_{3t-1})-3kH_t\bigr)\Bigr]\pmod{p^3}.
   \]
-  (Wilson quotient 항은 상쇄됨.)
+  (The Wilson quotient term cancels.)
 
-수치 확인 (정확한 유리수 계산, 소수 \(p\le31\), \(n\le20\), \(n>p\) 포함):
-밴드 선행항+valuation 10,220경우, 대각선 747경우, \(c=1\) 전개 3,619경우 — 실패 0.
+Numerical check (exact rational computation, primes \(p\le31\), \(n\le20\), including \(n>p\)):
+band leading term + valuation 10,220 cases, diagonal 747 cases, \(c=1\) expansion 3,619 cases — 0 failures.
 
-## 3. \(k\) 합 collapse
+## 3. \(k\)-sum collapse
 
-정확한 항등식 (한 줄 증명: \(T(n,k)=\frac{3n}{a}T(n-1,k)\)이므로 \(aT(n,k)=3nT(n-1,k)\)):
+Exact identity (one-line proof: since \(T(n,k)=\frac{3n}{a}T(n-1,k)\), we have \(aT(n,k)=3nT(n-1,k)\)):
 
 \[
 M_1:=\sum_k a\,T(n,k)=3n\,u_{n-1}.
 \]
-보조로 \(M_2:=\sum_k a^2T(n,k)=3nu_{n-1}+9n(n-1)u_{n-2}\) (\(n\ge2\); \(a(a-1)T(n,k)=9n(n-1)T(n-2,k)\)에서)
-도 정확히 성립하나, 아래에서는 **필요 없다**. \(3ak=na-a^2\) (\(k=(n-a)/3\))만 쓴다.
-두 항등식 모두 \(n=1..80\) 정확 계산으로 확인.
+As an auxiliary, \(M_2:=\sum_k a^2T(n,k)=3nu_{n-1}+9n(n-1)u_{n-2}\) (\(n\ge2\); from \(a(a-1)T(n,k)=9n(n-1)T(n-2,k)\))
+also holds exactly, but below it is **not needed**. Only \(3ak=na-a^2\) (\(k=(n-a)/3\)) is used.
+Both identities were confirmed by exact computation for \(n=1..80\).
 
-전개를 모으면 (\(3^{p-1}=1+pq_3+p^2r_3\), \(r_3\)는 \(3\)의 2차 Fermat quotient):
+Collecting the expansions (\(3^{p-1}=1+pq_3+p^2r_3\), \(r_3\) the second Fermat quotient of \(3\)):
 
 \[
 u_{np}-u_n\equiv p\,(q_3-S_1)M_1+p^2\Bigl\{\bigl[r_3-\tfrac{q_3^2}{2}-\beta-\sigma_1+nS_1'\bigr]M_1
 +\bigl[-\tfrac{q_3^2}{2}+\beta+S_1H-S_1'\bigr]M_2\Bigr\}\pmod{p^3},
 \]
-여기서 t-합들은
+where the t-sums are
 \[
 S_1=\sum_{3t<p}\alpha_t,\quad
 S_1'=\sum_{3t<p}\alpha_tH_t,\quad
@@ -91,32 +89,32 @@ S_1H=\sum_{3t<p}\alpha_tH_{3t-1},\quad
 \beta=-\sum_{p<3t<2p}\frac{(3t-p-1)!}{3^{3t}(t!)^3},\quad
 \sigma_1=\frac{S_1-q_3}{p}\bmod p .
 \]
-(\(\sigma_1\) 항 주의: \(S_1\equiv q_3\)는 mod \(p\)뿐이라 \(pS_1\)의 \(p^2\) 자리 기여를 빼먹기 쉽다.)
+(Caution on the \(\sigma_1\) term: \(S_1\equiv q_3\) holds only mod \(p\), so it is easy to miss the \(p^2\)-place contribution of \(pS_1\).)
 
-## 4. t-합 항등식 후보 T1·T2·T3 (수치 확인, 증명은 미완)
+## 4. Candidate t-sum identities T1·T2·T3 (numerically checked, proof incomplete)
 
 - **T1** \(S_1\equiv q_3+p\bigl(r_3-\frac{q_3^2}{2}-\beta\bigr)\pmod{p^2}\)
-  (특히 \(S_1\equiv q_3\pmod p\): \(p\) 자리 소멸). 동등형: \(S_1+p\beta\equiv q_3+p(r_3-q_3^2/2)\pmod{p^2}\),
-  즉 전 구간 \(\sum_{1\le t<p}\alpha_t\)의 절단값 (band2에서 \(\alpha_t/p\equiv-(3t-p-1)!/(3^{3t}(t!)^3)\)).
+  (in particular \(S_1\equiv q_3\pmod p\): the \(p\) place vanishes). Equivalent form: \(S_1+p\beta\equiv q_3+p(r_3-q_3^2/2)\pmod{p^2}\),
+  i.e. the truncated value of the full-range \(\sum_{1\le t<p}\alpha_t\) (in band2, \(\alpha_t/p\equiv-(3t-p-1)!/(3^{3t}(t!)^3)\)).
 - **T2** \(S_1'\equiv\frac12\bigl(\frac p3\bigr)B_{p-2}(1/3)\pmod p\).
-  동등형 수치 확인: \(S_1'\equiv\sum_{j=1}^{p-1}\binom{2j}{j}/j^2\) (Liu Lemma 3.2의 합)
+  Equivalent forms checked numerically: \(S_1'\equiv\sum_{j=1}^{p-1}\binom{2j}{j}/j^2\) (the sum in Liu Lemma 3.2)
   \(\equiv H_{\lfloor p/3\rfloor}^{(2)}=\sum_{j\le p/3}1/j^2\pmod p\).
-- **T3** \(S_1H-S_1'+\beta-\frac{q_3^2}{2}\equiv0\pmod p\) (\(M_2\) 계수 소멸).
+- **T3** \(S_1H-S_1'+\beta-\frac{q_3^2}{2}\equiv0\pmod p\) (vanishing of the \(M_2\) coefficient).
 
-검증: T1·T3는 소수 \(5\le p\le997\) (166개) 전부, T2는 Bernoulli 직접 계산으로 \(5\le p\le199\) 전부,
-동등형 두 개는 \(p\le997\) 전부 통과.
+Verification: T1·T3 for all primes \(5\le p\le997\) (166 primes), T2 by direct Bernoulli computation for all \(5\le p\le199\),
+and the two equivalent forms for all \(p\le997\) passed.
 
-**조건부 함의**: T1 ⇒ \(p\) 항 소멸과 \(\sigma_1=r_3-q_3^2/2-\beta\); T3 ⇒ \(M_2\) 계수 0.
-그러면 \(p^2\) 계수는 \(nS_1'M_1=3n^2S_1'u_{n-1}\)만 남아, T2로 목표식
-\(\frac32n^2u_{n-1}\bigl(\frac p3\bigr)B_{p-2}(1/3)\)가 된다.
+**Conditional implication**: T1 ⇒ vanishing of the \(p\) term and \(\sigma_1=r_3-q_3^2/2-\beta\); T3 ⇒ the \(M_2\) coefficient is 0.
+Then the \(p^2\) coefficient is only \(nS_1'M_1=3n^2S_1'u_{n-1}\), which by T2 becomes the target formula
+\(\frac32n^2u_{n-1}\bigl(\frac p3\bigr)B_{p-2}(1/3)\).
 
-증명 경로 힌트 (휴리스틱): \(\alpha_t=\frac1{3t}\cdot\frac{(3t)!}{(t!)^327^t}\)이고
-\(\sum_t\frac{(3t)!}{(t!)^327^t}z^t={}_2F_1(\frac13,\frac23;1;z)\)이므로 \(S_1,S_1',S_1H\)는
-\(z=1\)에서 로그 특이성을 갖는 초등기하 적분의 \(p\)-진 절단이다. T1은 로그 계수(\(q_3,r_3\)),
-T2는 상수항(Bernoulli), T3는 그 둘의 양립 조건으로 읽힌다. Dwork/Gross–Koblitz형
-\(\Gamma_p\) 전개 또는 \(\alpha_t\) 점화식 + 부분합(creative telescoping)으로 T1–T3를 노리는 것이 자연스럽다.
+Hint for a proof route (heuristic): \(\alpha_t=\frac1{3t}\cdot\frac{(3t)!}{(t!)^327^t}\) and
+\(\sum_t\frac{(3t)!}{(t!)^327^t}z^t={}_2F_1(\frac13,\frac23;1;z)\), so \(S_1,S_1',S_1H\) are
+\(p\)-adic truncations of a hypergeometric integral with a logarithmic singularity at \(z=1\). T1 reads as the log coefficient (\(q_3,r_3\)),
+T2 as the constant term (Bernoulli), and T3 as the compatibility condition between the two. Aiming at T1–T3 via a Dwork/Gross–Koblitz-type
+\(\Gamma_p\) expansion or an \(\alpha_t\) recurrence + summation by parts (creative telescoping) is natural.
 
-## 코드 (`numeric.py` 전문)
+## Code (full text of `numeric.py`)
 
 ```python
 #!/usr/bin/env python3
@@ -320,7 +318,7 @@ if __name__=="__main__":
     check_explicit(); check_bands(); check_t_identities(); check_k_sums()
 ```
 
-## 실행 결과
+## Run results
 
 ```
 [explicit mod p^3] primes 5..199, n=1..60: 2640 cases, failures=0 []

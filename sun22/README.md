@@ -1,10 +1,10 @@
-# Sun Conjecture 22 — 일반 홀수 n
+# Sun Conjecture 22 — General Odd n
 
-(42k+5) 이항계수 세제곱 합 초합동식을 일반 홀수 n으로 확장한 증명이다.
+This is a proof extending the (42k+5) cubed-binomial-coefficient supercongruence to general odd n.
 
-- 수준: 종이 증명 + 수치 검증. Lean 없음.
-- **보조정리 인용 필수**: 핵심 항등식과 이중근 인수분해는 2026-12월 노트(iis:2612.01590) §7에서 가져온 선행 결과이며, 이 기록의 기여는 중간점 추정을 s=v_p(n)으로 통일해 일반 홀수 n까지 닫은 부분뿐이다. 인용 없이 전체를 새 결과로 주장하면 안 된다.
-- 신규성: 일반 홀수 n 증명을 "못 찾음" 수준이다 (novelty.md 참조). n=1과 소수 거듭제곱 경우는 선행 결과다.
-- 파일: proof.md (증명), novelty.md (신규성 확인 기록), verify.md (적대적 검증), verify.py (수치 검증).
+- Level: paper proof + numerical verification. No Lean.
+- **Citation of the lemmas is essential**: the key identity and the double-root factorization are prior results taken from §7 of the December 2026 note (iis:2612.01590), and the contribution of this record is only the part that closes the argument for general odd n by unifying the midpoint estimate with s=v_p(n). Without that citation, the whole result must not be claimed as new.
+- Novelty: at the level of "no proof for general odd n was found" (see novelty.md). The cases n=1 and prime powers are prior results.
+- Files: proof.md (proof), novelty.md (novelty-check record), verify.md (adversarial verification), verify.py (numerical verification).
 
-저자: Hoechang Ray Kim, 2026-12-29.
+Author: Hoechang Ray Kim, 2026-12-29.

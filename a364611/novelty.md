@@ -1,29 +1,29 @@
-# A364611 D(p) 경계 공식 신규성 재확인
+# A364611 D(p) boundary formulas: novelty recheck
 
-확인일: 2026-12-29. 대상 공식(p≥5): a_p(p^m−1)=2^((p−1)m−1), a_p(p^m−2)=3^(m−1)·2^((p−2)m−1).
-결론: 선행 공식·증명을 찾지 못함("못 찾음" 수준, 신규성 확정 아님). 단 아래 정정 2건 있음.
+Date checked: 2026-12-29. Formulas in question (p≥5): a_p(p^m−1)=2^((p−1)m−1), a_p(p^m−2)=3^(m−1)·2^((p−2)m−1).
+Conclusion: no prior formula or proof was found (at the level of "not found", not a confirmation of novelty). There are, however, the two corrections below.
 
-## 정정 (기존 목록과 다름)
+## Corrections (differing from the earlier list)
 
-- D(7) 항목이 있다: A364628. 기존 "D(7) 등 없음"은 틀림. A364611·A356867 교차참조에 명시돼 있다.
-- 첫 공식의 p=3 특수경우는 이미 기록돼 있다: A356867에 a(3^n−1)=2^(2n−1) (Karttunen, 2023-09-17). 즉 첫 공식은 그 일반화이며 패턴 자체는 선행 기록에서 바로 보인다. 둘째 공식은 p=3에서 a(3^n−2)=10^(n−1)로 형태가 달라 일반형이 기록된 바 없다.
+- There is an entry for D(7): A364628. The earlier claim that there is "no entry for D(7), etc." is wrong. It is explicitly listed in the cross-references of A364611 and A356867.
+- The p=3 special case of the first formula is already on record: A356867 contains a(3^n−1)=2^(2n−1) (Karttunen, 2023-09-17). So the first formula is a generalization of it, and the pattern itself is immediately visible from the prior record. The second formula takes a different form at p=3, a(3^n−2)=10^(n−1), and its general form has not been recorded.
 
-## 확인 목록
+## Sources checked
 
-| 날짜 | 확인처 | 결과 |
+| Date | Source checked | Result |
 |---|---|---|
-| 2026-12-29 | OEIS A364611 internal 직접 열람 (https://oeis.org/A364611/internal) | 최신 개정 #37, 2023-09-17. 정의·댓글 1줄·Mathematica·교차참조(A005940, A356867, A364628)뿐. 공식 없음 |
-| 2026-12-29 | OEIS A364611 편집 이력 (https://oeis.org/history?seq=A364611) | 최초 등록 과정(2023-09)의 diff만 확인됨. 공식 추가·삭제 흔적 없음 |
-| 2026-12-29 | OEIS A364628(D(7)) internal·편집 이력 | 최신 #25, 2023-09-17. 정의·댓글·프로그램뿐, 공식 없음. 편집 이력은 등록·b-file 설치뿐 |
-| 2026-12-29 | OEIS A356867(D(3)) internal 직접 열람 | 최신 #64, 2025-07-01. Karttunen 순열성 논증, a(3^m+1), a(3^n−1)=2^(2n−1), a(3^n−2)=10^(n−1) 추측 등 p=3 공식만. p≥5 경계 공식 없음 |
-| 2026-12-29 | SeqFan 아카이브 검색 (site:list.seqfan.eu에 Doudna/A356867/A364611/Sycamore; 일반 웹 "seqfan Doudna") | 관련 결과 없음. 단 아카이브가 검색엔진에 잘 색인되지 않아 "없음"이 아니라 "검색에서 안 나옴"으로 기록 |
-| 2026-12-29 | framing 문헌: OEIS A005940(D(2)) internal 직접 열람 | 2진 전개 닫힌 형태, Sycamore 재귀 정의(2022-09-23), Kutz 1981 "Two unusual sequences" 링크뿐. 일반 p·경계 공식 없음 |
-| 2026-12-29 | framing 대조: A356867 공식군 vs 대상 공식 | 첫 공식은 p=3 기록식의 일반화(위 정정). 둘째 공식은 p=3 형태와 달라 기존 식의 특수경우가 아님. 순열성은 Karttunen 논증이 일반 p로 전이돼 주장 제외 유지 |
-| 2026-12-29 | Zenodo 재검색 (site:zenodo.org "A364611"/"A356867"/"Doudna sequence", 공식 문자열) | 관련 기록 없음. CRISPR·무관한 탐욕 수열 논문만 |
-| 2026-12-29 | SSRN 재검색 (site:ssrn.com 같은 키워드, "greedy permutation" 조합) | 관련 기록 없음. 무관한 순열 알고리즘 논문만 |
-| 2026-12-29 | 일반 웹 공식 문자열 검색 ("a(5^m-1)" 등 + Doudna/A364611) | 관련 결과 없음 |
+| 2026-12-29 | OEIS A364611 internal page read directly (https://oeis.org/A364611/internal) | Latest revision #37, 2023-09-17. Only the definition, a one-line comment, Mathematica code, and cross-references (A005940, A356867, A364628). No formula |
+| 2026-12-29 | OEIS A364611 edit history (https://oeis.org/history?seq=A364611) | Only the diffs from the initial submission process (2023-09) were seen. No trace of a formula being added or removed |
+| 2026-12-29 | OEIS A364628 (D(7)) internal page and edit history | Latest #25, 2023-09-17. Only the definition, comment, and program; no formula. The edit history shows only the submission and b-file installation |
+| 2026-12-29 | OEIS A356867 (D(3)) internal page read directly | Latest #64, 2025-07-01. Only p=3 formulas: Karttunen's permutativity argument, a(3^m+1), a(3^n−1)=2^(2n−1), the conjecture a(3^n−2)=10^(n−1), etc. No boundary formula for p≥5 |
+| 2026-12-29 | SeqFan archive search (site:list.seqfan.eu for Doudna/A356867/A364611/Sycamore; general web search "seqfan Doudna") | No relevant results. However, the archive is poorly indexed by search engines, so this is recorded as "did not show up in search", not "does not exist" |
+| 2026-12-29 | Framing literature: OEIS A005940 (D(2)) internal page read directly | Only the closed form via binary expansion, Sycamore's recursive definition (2022-09-23), and a link to Kutz 1981, "Two unusual sequences". No general-p or boundary formula |
+| 2026-12-29 | Framing comparison: the A356867 family of formulas vs. the formulas in question | The first formula is a generalization of the recorded p=3 formula (see the correction above). The second formula differs in form from the p=3 case and is not a special case of an existing formula. Permutativity is excluded from the claim, since Karttunen's argument transfers to general p |
+| 2026-12-29 | Zenodo re-search (site:zenodo.org for "A364611"/"A356867"/"Doudna sequence", formula strings) | No relevant records. Only CRISPR and unrelated greedy-sequence papers |
+| 2026-12-29 | SSRN re-search (site:ssrn.com with the same keywords, and combined with "greedy permutation") | No relevant records. Only unrelated permutation-algorithm papers |
+| 2026-12-29 | General web search for formula strings ("a(5^m-1)", etc., plus Doudna/A364611) | No relevant results |
 
-## 남은 공백
+## Remaining gaps
 
-- SeqFan 아카이브 본문 직접 검색은 못 함(색인 부재). 메일링리스트에 공식이 적혔을 가능성 배제 못 함.
-- OEIS 편집 이력은 diff 요약 열람 수준이며, 삭제된 초안 댓글까지 전수 확인한 것은 아님.
+- The body of the SeqFan archive could not be searched directly (lack of indexing). The possibility that the formula was written on the mailing list cannot be ruled out.
+- The OEIS edit history was examined only at the level of diff summaries; deleted draft comments were not checked exhaustively.

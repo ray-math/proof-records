@@ -1,76 +1,69 @@
-# 점검 결과 1: Erdős #1011, n=44·45
+# Review Result 1: Erdős #1011, n=44·45
 
-- 확인한 날짜: 2026-12-24
-- 에이전트: Claude Code (1번 에이전트)
-- 점검 기준 커밋: `2756274` (증명 파일은 `20e4561` 이후 변경 없음)
-- 범위: `paper/review-request-44-45.md`의 "토큰 아끼는 점검 범위" 6항목.
-  배치 모듈, vendor 코드 본문은 읽지 않았고 전체 재빌드도 하지 않았다.
-- `review-result-2.md`는 이 커밋에 없었고, 보지 않았다.
+- Date checked: 2026-12-24
+- Agent: Claude Code (Agent 1)
+- Commit reviewed: `2756274` (proof files unchanged since `20e4561`)
+- Scope: the 6 items in the "token-saving review scope" of `paper/review-request-44-45.md`.
+  I did not read the batch modules or the vendor code, and I did not do a full rebuild.
+- `review-result-2.md` was not in this commit, and I did not look at it.
 
-## 요약
+## Summary
 
-| # | 항목 | 판정 |
+| # | Item | Verdict |
 |---|---|---|
-| 1 | 보고서 전체 | **문제 있음** |
-| 2 | 최종 정리 진술과 `thresholds` 정의 | 진술·숫자 **통과**, 정의 일치 **확인 불가** |
-| 3 | 금지 토큰 grep | 레포에 있는 두 파일 **통과**, 나머지 소스 **확인 불가** |
-| 4 | 공리 | **확인 불가** (작성자 기록만 있음) |
-| 5 | 신규성 (n=44·45 기록 유무) | Palomar는 **통과** (기록 없음), 나머지 두 사이트는 **확인 불가** (접속 불가) |
-| 6 | 범위 과장 | n=25~39, 41~43, 46은 **통과**. n=40의 빌드 완료 기록과 n=44·45의 "누구나 빌드해 확인"은 **문제 있음** |
+| 1 | Report as a whole | **Problems found** |
+| 2 | Final theorem statements and the `thresholds` definition | Statements and numbers **pass**; agreement of the definition **could not be verified** |
+| 3 | Forbidden-token grep | The two files present in the repo **pass**; the remaining source **could not be verified** |
+| 4 | Axioms | **Could not be verified** (only the author's record exists) |
+| 5 | Novelty (whether n=44·45 are already on record) | Palomar **passes** (no record); the other two sites **could not be verified** (inaccessible) |
+| 6 | Overstatement of scope | n=25~39, 41~43, 46 **pass**. The build-completion record for n=40 and the claim that n=44·45 can be checked by "anyone building it" are **problems** |
 
-가장 큰 문제: **증명이 의존하는 소스가 레포에 없다.** 수학적 오류를 찾은 것은
-아니지만, 지금 레포만으로는 제3자가 두 정리를 검증할 수 없다.
+The biggest problem: **the source the proof depends on is not in the repo.** This is not a mathematical error I found, but with the repo as it stands, a third party cannot verify the two theorems.
 
-## 1. 보고서: 문제 있음
+## 1. Report: problems found
 
-**1-a. 의존 소스 누락 (공개를 막는 문제).** 추적되는 #1011 Lean 파일은
-`ProofLab/Erdos1011Branches4544.lean`, `ProofLab/Erdos1011Hard44.lean` 둘뿐이다.
-두 파일이 직접 import하는 모듈 14개 중 13개가 없다. 있는 것은 Hard44가
-부르는 Branches4544 하나다. 원격의 다른 브랜치와 과거 커밋에도 없다.
+**1-a. Missing dependency source (a problem that blocks publication).** The only tracked #1011 Lean files are
+`ProofLab/Erdos1011Branches4544.lean` and `ProofLab/Erdos1011Hard44.lean`.
+Of the 14 modules the two files import directly, 13 are missing. The only one present is Branches4544, called by Hard44. They are not in other remote branches or past commits either.
 
-- 없는 직접 import: `Erdos1011UniverseJunction`, `U8L5Q31Hit`, `U8L5Q32Common`,
+- Missing direct imports: `Erdos1011UniverseJunction`, `U8L5Q31Hit`, `U8L5Q32Common`,
   `U8L5Q31ACommon`, `U8L5Q31BCommon`, `U10L5Ext6Common`, `U10L9Common`,
   `U10L7Q58Complete`, `U10L5Q62Complete`, `U10L5Q57Complete`, `U10L7Q58Common`,
-  `U10L5Q62Common`, `U10L5Q57Common` (모두 `ProofLab.Erdos1011…`)
-- 보고서 90행이 말하는 `vendor/erdos1011/`(라이선스·귀속 표기 포함)도 없다.
+  `U10L5Q62Common`, `U10L5Q57Common` (all `ProofLab.Erdos1011…`)
+- The `vendor/erdos1011/` mentioned on line 90 of the report (including license and attribution notices) is also missing.
 
-**1-b. 6절의 재현 명령이 동작할 수 없다.**
+**1-b. The reproduction commands in Section 6 cannot work.**
 
-- 180행 `lake build ProofModules`: `lakefile.toml`에 이 타깃이 없다.
-- 181행 `scripts/erdos1011/build_closure_parallel.py`, 191~193행
-  `constructions.py`, `pricing45.py`, `pricing44.py`: `scripts/erdos1011/`가 없다.
+- Line 180, `lake build ProofModules`: this target is not in `lakefile.toml`.
+- Line 181, `scripts/erdos1011/build_closure_parallel.py`, and lines 191~193,
+  `constructions.py`, `pricing45.py`, `pricing44.py`: `scripts/erdos1011/` does not exist.
 
-**1-c. CI 서술이 사실과 다르다 (168~169행).** "업로드되지 않아 자동 검증이
-돌지 않는다"고 했지만 `.github/workflows/ci.yml`은 레포에 있고 실행된다.
-main의 `20e4561`, `d96d9b9`, `37b6960` 실행은 모두 **실패**했다.
-내용을 확인한 실행 `51489717957`(`37b6960`)의 원인은 `check_sources.py`다.
+**1-c. The description of CI does not match the facts (lines 168~169).** It says CI "was not uploaded, so automatic verification does not run," but `.github/workflows/ci.yml` is in the repo and does run.
+The runs for main's `20e4561`, `d96d9b9`, and `37b6960` all **failed**.
+The cause in the run I inspected, `51489717957` (`37b6960`), is `check_sources.py`.
 
-- 두 파일이 `ProofLab.lean`에서 import되지 않아 빌드에서 빠짐
-- 두 파일의 선언이 `namespace ProofLab…` 밖에 있음
+- The two files are not imported from `ProofLab.lean`, so they are left out of the build
+- The declarations in the two files lie outside `namespace ProofLab…`
 
-이 단계에서 멈춰 Lean 빌드는 건너뛰었다. 로컬에서도 같은 실패가 나고,
-`gen_status.py --check`도 실패한다. `AGENTS.md` 1번 규칙은 이 검사를
-통과하지 않은 것을 "Lean 통과"라고 쓰지 못하게 한다.
+It stopped at this stage and skipped the Lean build. The same failure occurs locally, and
+`gen_status.py --check` also fails. Rule 1 of `AGENTS.md` forbids calling anything that has not passed this check "Lean-verified."
 
-**1-d. 레포 규칙과 어긋난다.** 두 정리가 `ProofLab/Claims.lean`에 없다.
-`AGENTS.md` 2번(상태 주장은 Claims에만)과 10번(논문에는 Claims의 `proved`만)에
-어긋난다.
+**1-d. Conflict with repo rules.** The two theorems are not in `ProofLab/Claims.lean`.
+This conflicts with `AGENTS.md` rule 2 (status claims go only in Claims) and rule 10 (papers may use only `proved` entries from Claims).
 
-**1-e. 문제 없는 부분.** 367/386과 366/385의 +1 변환, 허용량 표(107~108행)는
-직접 계산한 값과 같다.
+**1-e. Parts with no problem.** The +1 conversion for 367/386 and 366/385, and the allowance table (lines 107~108), match the values I computed directly.
 
-## 2. 정리 진술: 통과 / 정의 일치: 확인 불가
+## 2. Theorem statements: pass / agreement of the definition: could not be verified
 
-- `erdos1011_exact_45` (Branches4544 1024행):
-  `IsLeast (Erdos1011.thresholds 5 45) ((45 - 6) ^ 2 / 4 + 6)`, 값 386.
-- `erdos1011_exact_44` (Hard44 771행):
-  `IsLeast (Erdos1011.thresholds 5 44) ((44 - 6) ^ 2 / 4 + 6)`, 값 367.
-- 둘 다 진술에 가정이 없다. n=44는 조건부 `erdos1011_exact_44_of_hard`에
-  `erdos1011_tenHard44`를 넣어 닫으며, 이 항도 가정 없이 선언돼 있다.
-- `thresholds` 정의는 레포에 **없다**. 그래서 보고서 23행의 "Formal Conjectures의
-  정의를 그대로 쓴다"는 확인할 수 없다.
-- Formal Conjectures 쪽 정의(커밋 `5f2098d`,
-  `FormalConjectures/ErdosProblems/1011.lean`)는 다음과 같다.
+- `erdos1011_exact_45` (Branches4544, line 1024):
+  `IsLeast (Erdos1011.thresholds 5 45) ((45 - 6) ^ 2 / 4 + 6)`, value 386.
+- `erdos1011_exact_44` (Hard44, line 771):
+  `IsLeast (Erdos1011.thresholds 5 44) ((44 - 6) ^ 2 / 4 + 6)`, value 367.
+- Neither statement has any hypothesis. For n=44, the conditional `erdos1011_exact_44_of_hard` is closed by feeding in
+  `erdos1011_tenHard44`, and this term is also declared without hypotheses.
+- The `thresholds` definition is **not** in the repo. So the claim on line 23 of the report, "uses the Formal Conjectures definition as is," cannot be verified.
+- The Formal Conjectures definition (commit `5f2098d`,
+  `FormalConjectures/ErdosProblems/1011.lean`) is as follows.
 
   ```lean
   def thresholds (r n : ℕ) : Set ℕ :=
@@ -78,100 +71,78 @@ main의 `20e4561`, `d96d9b9`, `37b6960` 실행은 모두 **실패**했다.
       m ≤ G.edgeSet.ncard → r ≤ G.chromaticNumber → ¬ G.CliqueFree 3}
   ```
 
-  작성자의 정의가 이것과 같다면, 두 진술은 r=5, n=44·45 경우와 정확히 맞고
-  최대 간선 수 366/385도 따라 나온다.
+  If the author's definition is the same as this, the two statements match the r=5, n=44·45 cases exactly, and the maximum edge counts 366/385 also follow.
 
-## 3. grep: 있는 파일은 통과, 나머지는 확인 불가
+## 3. grep: files present pass, the rest could not be verified
 
-`git grep -nE 'sorry|admit|native_decide|axiom' -- '*.lean'` 결과:
+Results of `git grep -nE 'sorry|admit|native_decide|axiom' -- '*.lean'`:
 
-- #1011 두 파일: `#print axioms` 명령 9줄뿐이다. 금지 토큰은 없다.
-- `theorems/*.lean`의 `sorry`와 `Audit.lean`의 언급은 #1011과 무관하다.
-- 생성 모듈과 vendor는 레포에 없어 검색하지 못했다. 보고서 160행의 "소스에
-  grep 0건"은 전체 소스에 대해 확인되지 않았다.
+- The two #1011 files: only 9 lines of `#print axioms` commands. No forbidden tokens.
+- The `sorry` in `theorems/*.lean` and the mention in `Audit.lean` are unrelated to #1011.
+- The generated modules and vendor code are not in the repo, so I could not search them. The report's line 160 claim of "0 grep hits in the source" is not verified for the full source.
 
-## 4. 공리: 확인 불가
+## 4. Axioms: could not be verified
 
-- 의존 모듈이 없어 `#print axioms`를 실행할 수 없었다.
-- 작성자 기록: `STATUS.md` 234·235·240행은 두 정리가 표준 3개
-  (propext, Classical.choice, Quot.sound)만 쓴다고 적는다.
-- 그 출력은 맥미니의 전체 빌드가 아니라 **클라우드 빌드**의 것이다(240행).
-  그 빌드는 배치 모듈 1,736개를 빈 스텁으로 바꾼 상태였다(233행).
-  보고서 158행에는 이 사정이 없다.
-- 스텁 때문에 숨은 공리가 가려지는지 Lean 4.37.1에서 작은 예제로 시험했다.
-  중간 모듈을 실제 배치로 빌드한 뒤 배치만 빈 파일로 바꿔도, 숨긴 공리와
-  `sorryAx`가 그대로 출력됐다. 따라서 스텁만으로 기록이 무효가 되지는 않는다.
-  다만 중간 모듈이 실제 배치로 빌드됐다는 전제에 기댄다.
-- 권고: 맥미니의 2,201/2,201 빌드에서 나온 `#print axioms` 원문과 빌드 로그를
-  레포에 남긴다.
+- With the dependency modules missing, I could not run `#print axioms`.
+- Author's record: lines 234, 235, and 240 of `STATUS.md` state that the two theorems use only the standard three
+  (propext, Classical.choice, Quot.sound).
+- That output is from a **cloud build**, not the Mac mini's full build (line 240).
+  That build had 1,736 batch modules replaced with empty stubs (line 233).
+  Line 158 of the report does not mention this circumstance.
+- I tested with a small example in Lean 4.37.1 whether stubs could mask hidden axioms.
+  Even after building the intermediate modules against the real batches and then replacing only the batches with empty files, the hidden axiom and
+  `sorryAx` were still printed as-is. So the stubs alone do not invalidate the record.
+  It does, however, rest on the premise that the intermediate modules were built against the real batches.
+- Recommendation: keep in the repo the verbatim `#print axioms` output and build log from the Mac mini's 2,201/2,201 build.
 
-## 5. 신규성: Palomar 통과, 나머지 두 곳 확인 불가
+## 5. Novelty: Palomar passes, the other two sites could not be verified
 
-**Palomar (2026-12-24 조회, 등록 결과 4,132건 기준).** 공개 검색 API
-(`data.palomar-registry.org/api/v1/results`)를 검색어 6개로 조회했다.
-`1011`과 `Erdos1011`에 걸린 기록은 두 건뿐이고, n=44·45를 확정한 기록은 없다.
+**Palomar (queried 2026-12-24, based on 4,132 registered results).** I queried the public search API
+(`data.palomar-registry.org/api/v1/results`) with 6 search terms. Only two records match `1011` and `Erdos1011`, and there is no record settling n=44·45.
 
-- `PALOMAR-2026-12-23-000135` (Nicolas Fernando Martini, 2026-12-23 등록):
-  n=46의 하한 406은 405간선 그래프로 증명하고, `IsLeast (thresholds 5 46) 406`은
-  n=47의 상한(426)을 **명시적 가정**으로 둔다. 초록 끝에 "The orders 25 to 45
-  for r = 5 remain open."이라고 적혀 있다. 보고서 48~57행의 귀속, 조건부 서술,
-  인용문이 모두 맞다.
-- `PALOMAR-2026-11-28-000008` (Prabhav Agrawal, 2026-11-28 등록): n≥47의 공식을
-  증명했고 Kitamura의 n≥80을 확장했다고 적는다. 보고서와 맞다.
+- `PALOMAR-2026-12-23-000135` (Nicolas Fernando Martini, registered 2026-12-23):
+  proves the n=46 lower bound 406 with a 405-edge graph, and takes
+  `IsLeast (thresholds 5 46) 406` with the n=47 upper bound (426) as an **explicit hypothesis**. The abstract ends with "The orders 25 to 45
+  for r = 5 remain open." The attribution, conditional description, and quotation on lines 48~57 of the report are all correct.
+- `PALOMAR-2026-11-28-000008` (Prabhav Agrawal, registered 2026-11-28): proved the formula for n≥47 and states that it extends Kitamura's n≥80. This matches the report.
 
-**확인 불가.** erdosproblemaday.com과 erdosproblems.com은 이 세션의 네트워크
-설정이 막아 열지 못했다. 두 곳의 n=44·45 기록 유무와 Martini의 제출일
-(2026-12-20), 검토일(2026-12-21)은 확인하지 못했다.
+**Could not be verified.** erdosproblemaday.com and erdosproblems.com were blocked by this session's network settings, so I could not open them. I could not verify whether those two sites have records for n=44·45, or Martini's submission date (2026-12-20) and review date (2026-12-21).
 
-보조로 확인한 것:
+Supplementary checks:
 
-- 일반 웹 검색 6회에서 n=44·45를 확정했다는 주장을 찾지 못했다.
-- Formal Conjectures 파일(위 커밋)에는 r=5의 n=22~24와 n≥47만 있다.
-- #1011을 다룬 GitHub 이슈 3건(1337isnot1337/solved-conjectures 1344·1348,
-  CGandGameEngineLearner/goldbach-proofs 7735)에도 n=44·45의 값은 없다.
-  7735는 모든 (r, n)에 대한 유한 합 공식을 제안하지만 검토 전이고 수치가 없다.
+- In 6 general web searches, I found no claim to have settled n=44·45.
+- The Formal Conjectures file (commit above) contains only n=22~24 and n≥47 for r=5.
+- The 3 GitHub issues dealing with #1011 (1337isnot1337/solved-conjectures 1344·1348,
+  CGandGameEngineLearner/goldbach-proofs 7735) also do not give values for n=44·45.
+  7735 proposes a finite-sum formula for all (r, n), but it is unreviewed and gives no numbers.
 
-**검색에서 나오지 않았다는 것은 선행 기록이 없다는 증명이 아니다.**
+**Not appearing in search results is not a proof that no prior record exists.**
 
-## 6. 범위 과장
+## 6. Overstatement of scope
 
-통과 (보고서 서술 기준):
+Pass (based on the report's wording):
 
-- n=41~43은 "계산 인증서 수준, Lean 미완"으로 적었고, n=40~43을 확정된 정리로
-  인용하지 말라고 했다(71~73행, 82~83행).
-- n=25~39는 열려 있다고 적었다(79행).
-- n=46은 우선권을 주장하지 않는다고 적었다(48~55행).
+- n=41~43 are described as "at the computational-certificate level, Lean incomplete," with a warning not to cite n=40~43 as settled theorems (lines 71~73, 82~83).
+- n=25~39 are described as open (line 79).
+- For n=46, it states that no priority is claimed (lines 48~55).
 
-문제 있음:
+Problems found:
 
-- 70행의 n=40 "모듈 빌드 3,337/3,337 완료"는 뒷받침하는 기록이 레포에 없다.
-  `STATUS.md`에 남은 마지막 진행 수치는 1,692/3,337이다(122행). 완료 로그를
-  남기거나 문구를 고쳐야 한다.
-- 166~168행의 "신뢰는 누구나 빌드해 확인할 수 있다는 점"에서 온다는 말은
-  1-a, 1-b 때문에 지금은 사실이 아니다. 비공개 레포라는 점과도 맞지 않는다.
-- 4행과 74~75행의 "기계 검증됨", "Lean 검증 완료"는 작성자 기계에서의
-  결과다. 독립 재현이 없다는 사실을 함께 적어야 한다.
+- Line 70's claim for n=40, "module build 3,337/3,337 complete," has no supporting record in the repo.
+  The last progress figure remaining in `STATUS.md` is 1,692/3,337 (line 122). Either keep a completion log or fix the wording.
+- The statement on lines 166~168 that "trust comes from the fact that anyone can build and check it" is, because of 1-a and 1-b, currently not true. It also does not fit with this being a private repo.
+- "Machine-verified" and "Lean verification complete" on line 4 and lines 74~75 are results from the author's machine. The fact that there is no independent reproduction should be stated alongside.
 
-## 부록: 범위가 좁혀지기 전에 확인한 것
+## Appendix: checks done before the scope was narrowed
 
-좁은 범위가 추가되기 전에 원래 프롬프트대로 확인한 내용이다. 위 판정의 근거로
-쓰지 않았다.
+This is what I checked under the original prompt, before the narrower scope was added. I did not use it as grounds for the verdicts above.
 
-- **하한:** 23정점 71간선 Mycielski 그래프의 간선 하나를 blow-up한 그래프를
-  따로 만들어 검사했다. n=44에서 366개, n=45에서 385개 간선이고, 삼각형이
-  없으며, SAT 풀이로 4-채색 불가, 5-채색 가능이다. 하한 366/385는 맞다.
-- **n=25~27:** 22정점 그래프의 blow-up으로 97/106/116을 재현했다. 모두 삼각형이
-  없고 4-채색 불가이며, 공식값 95/105/115보다 크다.
-- **방법 서술 차이:** 보고서 130행은 결합 bound와 가격 최적화만으로 n=45가
-  닫힌다고 한다. Lean의 n=45 증명은 n=44와 같은 보조정리를 쓰며 coverage
-  조건(`hcov`)도 사용한다. 4.2절을 코드에 맞춰 고치는 것이 좋다.
-- **Kitamura 귀속:** 공개 레포의 README와 최종 정리가 n≥80으로, 보고서와 맞다.
-- **Agrawal 레포는 읽지 못했다.** 축소 논법과 하한 구성의 귀속은 확인하지 못했다.
+- **Lower bound:** I separately constructed and checked the graph obtained by blowing up one edge of the 23-vertex, 71-edge Mycielski graph. It has 366 edges at n=44 and 385 at n=45, is triangle-free, and by SAT solving is not 4-colorable but is 5-colorable. The lower bounds 366/385 are correct.
+- **n=25~27:** I reproduced 97/106/116 by blowing up a 22-vertex graph. All are triangle-free and not 4-colorable, and larger than the formula values 95/105/115.
+- **Discrepancy in the method description:** Line 130 of the report says n=45 is closed by the combined bound and price optimization alone. The Lean proof for n=45 uses the same lemma as n=44 and also uses a coverage condition (`hcov`). Section 4.2 should be revised to match the code.
+- **Kitamura attribution:** The public repo's README and final theorem say n≥80, matching the report.
+- **I could not read Agrawal's repo.** I did not verify the attribution of the reduction argument and the lower-bound construction.
 
-## 전체 판정
+## Overall verdict
 
-**지금 상태로는 공개 기록으로 올리지 않는 것이 좋다.** 전체 소스(생성 모듈,
-vendor, 빌드 스크립트)를 올려 제3자가 빌드할 수 있게 하고, 1-b와 1-c의 서술을
-고치고, 남은 두 사이트에서 신규성을 확인한 뒤에는 올릴 수 있다. 그때 붙일 고지: "작성자
-기계에서 빌드함, 외부 독립 재현 없음, 신규성은 검색 시점 기준이며 부재의 증명이
-아님, 하한 구성과 축소 틀은 기존 결과, n=46 우선권은 주장하지 않음."
+**In its current state, it is better not to post this as a public record.** Upload the full source (generated modules, vendor code, build scripts) so a third party can build it, fix the descriptions in 1-b and 1-c, and check novelty on the remaining two sites; after that, it can be posted. The notice to attach then: "Built on the author's machine, no external independent reproduction, novelty is as of the search date and is not a proof of absence, the lower-bound construction and reduction framework are prior results, no priority claimed for n=46."

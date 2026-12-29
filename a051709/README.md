@@ -1,9 +1,9 @@
-# A051709 — σ(n)+φ(n)−2n=k 해의 유한성
+# A051709 — Finiteness of solutions to σ(n)+φ(n)−2n=k
 
-고정된 k≥3에 대해 σ(n)+φ(n)−2n=k인 n은 유한 개뿐이며 n≤(k−1)^3임을 증명했다.
+We proved that for fixed k≥3, there are only finitely many n with σ(n)+φ(n)−2n=k, and that n≤(k−1)^3.
 
-- 수준: 종이 증명 + 수치 검증. Lean 없음.
-- 신규성: "증명을 못 찾음" 수준이다 (novelty.md 참조). **최초 증명이라고 단정하지 않는다.** 증명이 짧아 기존 기록에 있을 가능성을 배제하지 못했다.
-- 파일: proof.md (증명), novelty.md (신규성 확인 기록), verify.md (적대적 검증), verify.py (수치 검증).
+- Level: paper proof + numerical verification. No Lean.
+- Novelty: at the level of "no proof found" (see novelty.md). **We do not claim this is the first proof.** Since the proof is short, we could not rule out the possibility that it already exists in the record.
+- Files: proof.md (proof), novelty.md (record of the novelty check), verify.md (adversarial verification), verify.py (numerical verification).
 
-저자: Hoechang Ray Kim, 2026-12-29.
+Author: Hoechang Ray Kim, 2026-12-29.

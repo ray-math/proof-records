@@ -1,136 +1,134 @@
-# A051709: $\sigma(n)+\varphi(n)-2n=k$ ($k\ge 3$) 해의 유한성과 bound
+# A051709: Finiteness and bound for solutions to $\sigma(n)+\varphi(n)-2n=k$ ($k\ge 3$)
 
-$f(n)=\sigma(n)+\varphi(n)-2n$ 으로 둔다. $\omega(n)$은 $n$의 서로 다른
-소인수의 개수다.
+Put $f(n)=\sigma(n)+\varphi(n)-2n$. Let $\omega(n)$ be the number of distinct
+prime factors of $n$.
 
-## 정리
+## Theorem
 
-고정된 각 정수 $k\ge 3$에 대해 $f(n)=k$인 양의 정수 $n$은 유한 개뿐이며,
-실제로 모든 해는
+For each fixed integer $k\ge 3$, there are only finitely many positive integers $n$ with $f(n)=k$;
+in fact, every solution satisfies
 
 $$n\le (k-1)^3$$
 
-을 만족한다. 등호는 $n=p^3$ ($p$ 소수, 이때 $k=p+1$)인 경우에만 성립한다.
+Equality holds only when $n=p^3$ ($p$ prime, in which case $k=p+1$).
 
-## 준비
+## Preliminaries
 
-**소수 거듭제곱.** $a\ge 1$이면 $\sigma(p^a)=1+p+\cdots+p^a$,
-$\varphi(p^a)=p^a-p^{a-1}$이므로
+**Prime powers.** For $a\ge 1$, $\sigma(p^a)=1+p+\cdots+p^a$ and
+$\varphi(p^a)=p^a-p^{a-1}$, so
 
 $$f(p^a)=1+p+\cdots+p^{a-2},$$
 
-단 $a=1$이면 빈 합으로 $0$, $a=2$이면 $1$이다. 특히 $f(p^a)\ge 0$이다.
-또 $u(m)=\sigma(m)-m$, $v(m)=m-\varphi(m)$으로 두면 $f(m)=u(m)-v(m)$이고,
+where this is the empty sum $0$ for $a=1$ and $1$ for $a=2$. In particular, $f(p^a)\ge 0$.
+Also, putting $u(m)=\sigma(m)-m$ and $v(m)=m-\varphi(m)$, we have $f(m)=u(m)-v(m)$ and
 
 $$u(p^a)=1+p+\cdots+p^{a-1},\qquad v(p^a)=p^{a-1}.$$
 
-**곱셈 분해.** $\gcd(m,t)=1$이면 $\sigma,\varphi$의 곱셈성에서
-$\sigma(mt)=(m+u(m))(t+u(t))$, $\varphi(mt)=(m-v(m))(t-v(t))$이므로
-전개하면
+**Multiplicative decomposition.** If $\gcd(m,t)=1$, multiplicativity of $\sigma,\varphi$ gives
+$\sigma(mt)=(m+u(m))(t+u(t))$ and $\varphi(mt)=(m-v(m))(t-v(t))$, so
+expanding gives
 
 $$f(mt)=t\,f(m)+m\,f(t)+u(m)u(t)+v(m)v(t). \tag{*}$$
 
-$n=1$이면 $f(n)=0$이라 $k\ge 3$인 해가 아니므로, $\omega(n)\ge 1$인
-경우만 보면 된다.
+For $n=1$, $f(n)=0$, so $n=1$ is not a solution with $k\ge 3$; it therefore suffices to consider
+the case $\omega(n)\ge 1$.
 
-## 경우 1: $\omega(n)=1$, 즉 $n=p^a$
+## Case 1: $\omega(n)=1$, i.e. $n=p^a$
 
-$f(p)=0$, $f(p^2)=1$이므로 $k=f(n)\ge 3$이면 $a\ge 3$이다. 이때
+Since $f(p)=0$ and $f(p^2)=1$, if $k=f(n)\ge 3$ then $a\ge 3$. In this case
 
 $$k-1=p+p^2+\cdots+p^{a-2}\ge p^{a-2},$$
 
-따라서 $(k-1)^3\ge p^{3a-6}\ge p^a=n$이다 ($a\ge 3$이면 $3a-6\ge a$).
-$a=3$이면 $k-1=p$, $n=p^3$으로 등호가 성립하고, $a>3$이면
-$k-1>p^{a-2}$이고 $3a-6>a$라 부등호가 엄격하다.
+so $(k-1)^3\ge p^{3a-6}\ge p^a=n$ (for $a\ge 3$, $3a-6\ge a$).
+For $a=3$, $k-1=p$ and $n=p^3$, so equality holds; for $a>3$,
+$k-1>p^{a-2}$ and $3a-6>a$, so the inequality is strict.
 
-## 경우 2: $\omega(n)=2$, 즉 $n=p^a q^b$ ($p\ne q$ 소수, $a,b\ge 1$)
+## Case 2: $\omega(n)=2$, i.e. $n=p^a q^b$ ($p\ne q$ primes, $a,b\ge 1$)
 
-$a=b=1$이면 $(*)$에서 $f(p)=f(q)=0$, $u=v=1$이라 $f(n)=2$이며
-$k\ge 3$과 모순이다. 따라서 지수 중 하나는 $2$ 이상이고, 이름을 바꿔
-$a\ge 2$로 둘 수 있다.
+If $a=b=1$, then by $(*)$, $f(p)=f(q)=0$ and $u=v=1$, so $f(n)=2$, contradicting
+$k\ge 3$. Hence one of the exponents is at least $2$, and swapping names we may
+assume $a\ge 2$.
 
-$(*)$를 $m=p^a$, $t=q^b$에 적용한다:
+Apply $(*)$ with $m=p^a$, $t=q^b$:
 
 $$f(n)=q^b f(p^a)+p^a f(q^b)+u(p^a)u(q^b)+v(p^a)v(q^b).$$
 
-각 항을 아래로 bound한다. $A=p^{a-2}q^b$, $B=p^{a-1}q^{b-1}$로 두면
+Bound each term from below. Put $A=p^{a-2}q^b$, $B=p^{a-1}q^{b-1}$. Then
 
-- $f(p^a)=1+\cdots+p^{a-2}\ge p^{a-2}$이라 $q^b f(p^a)\ge A$;
-- $f(q^b)\ge 0$이라 $p^a f(q^b)\ge 0$;
+- $f(p^a)=1+\cdots+p^{a-2}\ge p^{a-2}$, so $q^b f(p^a)\ge A$;
+- $f(q^b)\ge 0$, so $p^a f(q^b)\ge 0$;
 - $v(p^a)v(q^b)=p^{a-1}q^{b-1}=B$;
-- $a\ge 2$라 $u(p^a)=1+\cdots+p^{a-1}\ge p^{a-1}+1$이고
-  $u(q^b)=1+\cdots+q^{b-1}\ge q^{b-1}$이라
+- since $a\ge 2$, $u(p^a)=1+\cdots+p^{a-1}\ge p^{a-1}+1$, and
+  $u(q^b)=1+\cdots+q^{b-1}\ge q^{b-1}$, so
   $u(p^a)u(q^b)\ge B+q^{b-1}\ge B+1$.
 
-따라서 $f(n)\ge A+2B+1$이고, 산술–기하 평균으로
+Hence $f(n)\ge A+2B+1$, and by AM–GM,
 
 $$k-1=f(n)-1\ge A+B+B\ge 3(AB^2)^{1/3}.$$
 
-그런데 $AB^2=p^{3a-4}q^{3b-2}$이고, $a\ge 2$, $b\ge 1$이면
-$3a-4\ge a$, $3b-2\ge b$라 $AB^2\ge p^aq^b=n$이다. 즉 이 경우
-더 강하게
+But $AB^2=p^{3a-4}q^{3b-2}$, and for $a\ge 2$, $b\ge 1$,
+$3a-4\ge a$ and $3b-2\ge b$, so $AB^2\ge p^aq^b=n$. Thus in this case we get the
+stronger bound
 
-$$k-1\ge 3n^{1/3},\qquad n\le\left(\frac{k-1}{3}\right)^3<(k-1)^3$$
+$$k-1\ge 3n^{1/3},\qquad n\le\left(\frac{k-1}{3}\right)^3<(k-1)^3.$$
 
-이다.
+## Case 3: $\omega(n)\ge 3$
 
-## 경우 3: $\omega(n)\ge 3$
-
-$\sigma(n)/n=\prod_{p^a\Vert n}(1+1/p+\cdots+1/p^a)
-\ge\prod_{p\mid n}(1+1/p)$이고
-$\varphi(n)/n=\prod_{p\mid n}(1-1/p)$이다.
-$x_p=1/p$들의 기본대칭합을 $e_j$라 하면
-$\prod(1+x_p)+\prod(1-x_p)=2(1+e_2+e_4+\cdots)\ge 2+2e_2$이므로
+We have $\sigma(n)/n=\prod_{p^a\Vert n}(1+1/p+\cdots+1/p^a)
+\ge\prod_{p\mid n}(1+1/p)$ and
+$\varphi(n)/n=\prod_{p\mid n}(1-1/p)$.
+If $e_j$ are the elementary symmetric sums of the $x_p=1/p$, then
+$\prod(1+x_p)+\prod(1-x_p)=2(1+e_2+e_4+\cdots)\ge 2+2e_2$, so
 
 $$f(n)\ge 2n e_2=2\sum_{p<q,\ p,q\mid n}\frac{n}{pq}.$$
 
-서로 다른 소인수 셋 $p,q,r$을 고르면 오른쪽 합은 그 셋 사이의
-세 항 이상이므로, 산술–기하 평균으로
+Choosing three distinct prime factors $p,q,r$, the sum on the right is at least the
+three terms among them, so by AM–GM,
 
 $$f(n)\ge 2\left(\frac{n}{pq}+\frac{n}{pr}+\frac{n}{qr}\right)
 \ge 6\left(\frac{n^3}{(pqr)^2}\right)^{1/3}.$$
 
-$pqr\mid n$이라 $n=pqr\cdot s$ ($s\ge 1$ 정수)로 쓰면
-$n^3/(pqr)^2=ns^2\ge n$이다. 따라서 $f(n)\ge 6n^{1/3}$이고
-$k-1=f(n)-1\ge 6n^{1/3}-1>n^{1/3}$, 즉 $n<(k-1)^3$이다.
+Since $pqr\mid n$, writing $n=pqr\cdot s$ ($s\ge 1$ an integer) gives
+$n^3/(pqr)^2=ns^2\ge n$. Hence $f(n)\ge 6n^{1/3}$ and
+$k-1=f(n)-1\ge 6n^{1/3}-1>n^{1/3}$, i.e. $n<(k-1)^3$.
 
-## 결론
+## Conclusion
 
-모든 경우에 $n\le(k-1)^3$이므로 고정된 $k\ge 3$에 대한 해는
-유한 개뿐이다. 등호는 경우 1의 $a=3$, 즉 $n=p^3$ ($k=p+1$)에서만
-성립한다. $\square$
+In all cases $n\le(k-1)^3$, so for fixed $k\ge 3$ there are only finitely many
+solutions. Equality holds only for $a=3$ in Case 1, i.e. $n=p^3$ ($k=p+1$). $\square$
 
-비고: $k=0,1,2$는 각각 소수, 소수의 제곱, 서로 다른 두 소수의 곱
-등의 무한족을 포함하므로 $k\ge 3$ 조건이 정확히 경계다.
-신규성은 후보 조사 파일(`next-candidates-20261229d.md` D3절)의 확인
-범위에서 "증명을 못 찾음" 수준이며, 우선권을 주장하지 않는다.
+Remark: $k=0,1,2$ each contain infinite families (primes, prime squares, products of
+two distinct primes, respectively), so the condition $k\ge 3$ is exactly the threshold.
+Novelty is at the level of "no proof found" within the scope of the check in the candidate
+survey file (section D3 of `next-candidates-20261229d.md`), and we claim no priority.
 
-## 수치 검증
+## Numerical verification
 
-`verify.py` (선형 체로 $\varphi,\sigma,\omega$, 제곱인자 없음을 계산,
-정수 연산만 사용; 체 자체는 $n\le 500$에서 약수 합·서로소 개수
-직접 계산과 대조함)로 $n\le 2{,}000{,}000$ 전수 확인:
+Exhaustive check for $n\le 2{,}000{,}000$ using `verify.py` (a linear sieve computing
+$\varphi,\sigma,\omega$ and squarefreeness, using integer arithmetic only; the sieve itself
+was checked against direct computation of divisor sums and counts of coprime residues for
+$n\le 500$):
 
-- 위반 0건: $f(n)\ge 3\Rightarrow n\le(f(n)-1)^3$,
-  $\omega=2$이고 제곱인자가 있으면 $(f(n)-1)^3\ge 27n$,
-  $\omega\ge 3$이면 $f(n)^3\ge 216n$,
-  $\omega=2$이고 제곱인자가 없으면 $f(n)=2$.
-- $\max n/(f(n)-1)^3=1.0$ ($f(n)\ge 3$), 등호 경우는
-  $p^3\le 2{,}000{,}000$인 소수 세제곱 30개와 정확히 일치.
-- bound 덕분에 아래 $3\le k\le 30$ 해 목록은 완전하다
-  ($n\le 29^3=24{,}389$면 충분하므로):
+- 0 violations: $f(n)\ge 3\Rightarrow n\le(f(n)-1)^3$;
+  if $\omega=2$ and $n$ has a squared factor, $(f(n)-1)^3\ge 27n$;
+  if $\omega\ge 3$, $f(n)^3\ge 216n$;
+  if $\omega=2$ and $n$ is squarefree, $f(n)=2$.
+- $\max n/(f(n)-1)^3=1.0$ ($f(n)\ge 3$), and the equality cases agree exactly with the
+  30 prime cubes $p^3\le 2{,}000{,}000$.
+- Thanks to the bound, the list of solutions below for $3\le k\le 30$ is complete
+  (it suffices to take $n\le 29^3=24{,}389$):
 
-| $k$ | 해 $n$ |
+| $k$ | solutions $n$ |
 |---|---|
 | 3 | 8 |
 | 4 | 27 |
-| 5 | (없음) |
+| 5 | (none) |
 | 6 | 125 |
 | 7 | 16 |
 | 8 | 12, 343 |
 | 9 | 18 |
 | 10 | 20 |
-| 11 | (없음) |
+| 11 | (none) |
 | 12 | 28, 45, 1331 |
 | 13 | 50, 81 |
 | 14 | 63, 75, 2197 |
@@ -138,15 +136,15 @@ $k-1=f(n)-1\ge 6n^{1/3}-1>n^{1/3}$, 즉 $n<(k-1)^3$이다.
 | 16 | 44 |
 | 17 | 98 |
 | 18 | 52, 99, 147, 175, 4913 |
-| 19 | (없음) |
+| 19 | (none) |
 | 20 | 24, 30, 117, 245, 6859 |
-| 21 | (없음) |
+| 21 | (none) |
 | 22 | 68, 275 |
-| 23 | (없음) |
+| 23 | (none) |
 | 24 | 42, 76, 153, 325, 12167 |
 | 25 | 242 |
 | 26 | 40, 171, 363, 539 |
-| 27 | (없음) |
+| 27 | (none) |
 | 28 | 70, 92, 425, 605, 637 |
 | 29 | 338 |
 | 30 | 54, 105, 207, 475, 507, 847, 24389 |

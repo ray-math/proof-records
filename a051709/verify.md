@@ -1,49 +1,49 @@
-# A051709 증명 적대 검증
+# A051709 adversarial verification of the proof
 
-## 판정
+## Verdict
 
-**통과.** 수학적 오류 없음. 정리($k\ge3$이면 해 유한, $n\le(k-1)^3$, 등호는 $n=p^3$뿐)와 수치 표 모두 독립 확인됨. 아래 사소한 지적 2건은 증명의 빈틈이 아님.
+**Pass.** No mathematical errors. The theorem (for $k\ge3$ there are finitely many solutions, $n\le(k-1)^3$, with equality only for $n=p^3$) and the numerical table were both independently confirmed. The two minor points below are not gaps in the proof.
 
-## 준비 단계
+## Preliminaries
 
-- 소수 거듭제곱: $\sigma(p^a)+\varphi(p^a)-2p^a=(1+\cdots+p^a)+(p^a-p^{a-1})-2p^a=1+\cdots+p^{a-2}$ ($a=1$이면 $0$, $a=2$이면 $1$). $u(p^a)=1+\cdots+p^{a-1}$, $v(p^a)=p^{a-1}$도 맞음.
-- 곱셈 분해 $(*)$: $\sigma(mt)=(m+u(m))(t+u(t))$, $\varphi(mt)=(m-v(m))(t-v(t))$ 전개하면 $mt$ 항이 소멸해 $f(mt)=tf(m)+mf(t)+u(m)u(t)+v(m)v(t)$. 맞음. 수치로도 서로소 $m,t\le300$ 전수 확인.
+- Prime powers: $\sigma(p^a)+\varphi(p^a)-2p^a=(1+\cdots+p^a)+(p^a-p^{a-1})-2p^a=1+\cdots+p^{a-2}$ ($0$ for $a=1$, $1$ for $a=2$). $u(p^a)=1+\cdots+p^{a-1}$ and $v(p^a)=p^{a-1}$ are also correct.
+- Multiplicative decomposition $(*)$: expanding $\sigma(mt)=(m+u(m))(t+u(t))$ and $\varphi(mt)=(m-v(m))(t-v(t))$, the $mt$ terms cancel, giving $f(mt)=tf(m)+mf(t)+u(m)u(t)+v(m)v(t)$. Correct. Also checked numerically exhaustively for coprime $m,t\le300$.
 
-## 경우 1: $\omega=1$, $n=p^a$
+## Case 1: $\omega=1$, $n=p^a$
 
-- $k\ge3$이면 $a\ge3$ ($f(p)=0$, $f(p^2)=1$). $k-1=p+\cdots+p^{a-2}\ge p^{a-2}$, $(k-1)^3\ge p^{3a-6}\ge p^a=n$ ($3a-6\ge a\iff a\ge3$). 맞음.
-- 등호: $a=3$이면 $k-1=p$, $n=p^3$, $k=p+1\ge3$으로 실제 등호. $a>3$이면 $k-1>p^{a-2}$이고 $3a-6>a$라 두 단계 모두 엄격. 등호 조건 정확함.
+- If $k\ge3$ then $a\ge3$ ($f(p)=0$, $f(p^2)=1$). $k-1=p+\cdots+p^{a-2}\ge p^{a-2}$, $(k-1)^3\ge p^{3a-6}\ge p^a=n$ ($3a-6\ge a\iff a\ge3$). Correct.
+- Equality: for $a=3$, $k-1=p$, $n=p^3$, $k=p+1\ge3$, giving actual equality. For $a>3$, $k-1>p^{a-2}$ and $3a-6>a$, so both steps are strict. The equality condition is exact.
 
-## 경우 2: $\omega=2$, $n=p^aq^b$
+## Case 2: $\omega=2$, $n=p^aq^b$
 
-- $a=b=1$이면 $(*)$에서 $f=2$라 제외 맞음. 이름 바꿔 $a\ge2$ 가능(비대칭 bound라 이 지정이 핵심인데 정당함).
-- 항별 bound 전부 맞음: $q^bf(p^a)\ge p^{a-2}q^b=A$ ($a=2$에서 등호), $p^af(q^b)\ge0$, $v(p^a)v(q^b)=B$ 정확히, $u(p^a)\ge p^{a-1}+1$ ($a=2$에서 등호), $u(q^b)\ge q^{b-1}$ ($b=1$에서 등호)이라 곱 $\ge B+q^{b-1}\ge B+1$. 합쳐 $f\ge A+2B+1$.
-- AM-GM: $k-1\ge A+B+B\ge3(AB^2)^{1/3}$ 맞음. $AB^2=p^{3a-4}q^{3b-2}\ge p^aq^b=n$ ($2a-4\ge0$, $2b-2\ge0$). 따라서 $n\le((k-1)/3)^3<(k-1)^3$. 엄격성은 $1/3$ 인자에서 오므로 AM-GM 등호 여부와 무관하게 성립. (참고: 실제로는 $A=B\Rightarrow p=q$라 AM-GM 자체도 항상 엄격하지만 필요 없음.)
+- If $a=b=1$, $(*)$ gives $f=2$, so exclusion is correct. Swapping names to assume $a\ge2$ is legitimate (this designation is key since the bound is asymmetric, but it is justified).
+- All term-by-term bounds are correct: $q^bf(p^a)\ge p^{a-2}q^b=A$ (equality at $a=2$), $p^af(q^b)\ge0$, $v(p^a)v(q^b)=B$ exactly, $u(p^a)\ge p^{a-1}+1$ (equality at $a=2$), $u(q^b)\ge q^{b-1}$ (equality at $b=1$), so the product is $\ge B+q^{b-1}\ge B+1$. Combining, $f\ge A+2B+1$.
+- AM-GM: $k-1\ge A+B+B\ge3(AB^2)^{1/3}$ is correct. $AB^2=p^{3a-4}q^{3b-2}\ge p^aq^b=n$ ($2a-4\ge0$, $2b-2\ge0$). Hence $n\le((k-1)/3)^3<(k-1)^3$. Strictness comes from the $1/3$ factor, so it holds regardless of equality in AM-GM. (Note: in fact $A=B\Rightarrow p=q$, so AM-GM itself is always strict too, but this is not needed.)
 
-## 경우 3: $\omega\ge3$
+## Case 3: $\omega\ge3$
 
-- $\sigma(n)/n=\prod(1+1/p+\cdots+1/p^a)\ge\prod(1+1/p)$ (인자별, 양수), $\varphi(n)/n=\prod(1-1/p)$. $\prod(1+x_p)+\prod(1-x_p)=2(1+e_2+e_4+\cdots)\ge2+2e_2$라 $f\ge2ne_2=2\sum_{p<q}n/(pq)$. 맞음 ($e_4$ 이후 항은 음이 아님).
-- 세 소인수 $p,q,r$의 쌍 3항만 남기는 것, AM-GM으로 $2(\frac{n}{pq}+\frac{n}{pr}+\frac{n}{qr})\ge6(n^3/(pqr)^2)^{1/3}$ 모두 맞음. $pqr\mid n$이라 $n=pqrs$, $n^3/(pqr)^2=ns^2\ge n$. 따라서 $f\ge6n^{1/3}$.
-- $k-1\ge6n^{1/3}-1>n^{1/3}$: $n\ge30$이라 자명하나 근거 한 줄이 생략됨(빈틈 아님). 큐브해 $n<(k-1)^3$ 엄격.
+- $\sigma(n)/n=\prod(1+1/p+\cdots+1/p^a)\ge\prod(1+1/p)$ (factor by factor, all positive), $\varphi(n)/n=\prod(1-1/p)$. Since $\prod(1+x_p)+\prod(1-x_p)=2(1+e_2+e_4+\cdots)\ge2+2e_2$, we get $f\ge2ne_2=2\sum_{p<q}n/(pq)$. Correct (the terms from $e_4$ onward are nonnegative).
+- Keeping only the 3 pair terms for three prime factors $p,q,r$, and AM-GM giving $2(\frac{n}{pq}+\frac{n}{pr}+\frac{n}{qr})\ge6(n^3/(pqr)^2)^{1/3}$, are both correct. Since $pqr\mid n$, $n=pqrs$ and $n^3/(pqr)^2=ns^2\ge n$. Hence $f\ge6n^{1/3}$.
+- $k-1\ge6n^{1/3}-1>n^{1/3}$: obvious since $n\ge30$, but the one-line justification is omitted (not a gap). Cubing gives the strict inequality $n<(k-1)^3$.
 
-## 결론·비고
+## Conclusion and remarks
 
-- 세 경우 모두 $n\le(k-1)^3$, 등호는 경우 1의 $a=3$뿐. 유한성 결론 맞음.
-- $k=0,1,2$ 무한족(소수, 소수 제곱, 서로 다른 두 소수 곱) 맞음.
-- 신규성 주장은 검증 범위 밖(문서도 "증명을 못 찾음" 수준으로만 표기).
+- In all three cases $n\le(k-1)^3$, with equality only for $a=3$ in Case 1. The finiteness conclusion is correct.
+- The infinite families for $k=0,1,2$ (primes, prime squares, products of two distinct primes) are correct.
+- The novelty claim is outside the scope of this verification (the document itself marks it only at the level of "no proof found").
 
-## 수치 독립 재구현
+## Independent numerical reimplementation
 
-원본 `verify.py`(선형 체)를 쓰지 않고, 최소소인수 체 + $n$별 소인수분해 공식 $\varphi=n\prod(1-1/p)$, $\sigma=\prod\frac{p^{a+1}-1}{p-1}$로 재구현. 이 구현 자체는 $n\le2000$에서 약수 합·서로소 개수 직접 계산과 대조해 검증.
+Without using the original `verify.py` (linear sieve), this was reimplemented using a smallest-prime-factor sieve plus the factorization formulas $\varphi=n\prod(1-1/p)$ and $\sigma=\prod\frac{p^{a+1}-1}{p-1}$ for each $n$. This implementation itself was verified against direct computation of divisor sums and counts of coprime residues for $n\le2000$.
 
-$n\le2{,}000{,}000$ 전수 결과, 위반 0건:
+Exhaustive results for $n\le2{,}000{,}000$, 0 violations:
 
-- $f(n)\ge0$ 전체; $f(n)\ge3\Rightarrow n\le(f(n)-1)^3$.
-- 중간 bound까지 전부 확인: $\omega=2$ 제곱인자 있으면 $f\ge A+2B+1$, $(f-1)^3\ge27AB^2\ge27n$; $\omega\ge3$이면 $f\ge2\sum n/(pq)$, $f^3\ge216n$, $n<(f-1)^3$; $\omega=2$ 제곱인자 없으면 $f=2$.
-- $\max n/(f(n)-1)^3=1$ 정확히, 등호 경우는 소수 세제곱 30개와 정확히 일치.
-- $3\le k\le30$ 해 표가 proof.md 표와 항목별로 완전 일치 (예: $k=8$: 12, 343; $k=12$: 28, 45, 1331; $k=20$: 24, 30, 117, 245, 6859; $k=5,11,19,21,23,27$ 해 없음). 완전성은 bound $n\le29^3=24{,}389$로 보장됨.
+- $f(n)\ge0$ throughout; $f(n)\ge3\Rightarrow n\le(f(n)-1)^3$.
+- All intermediate bounds also confirmed: if $\omega=2$ with a squared factor, $f\ge A+2B+1$ and $(f-1)^3\ge27AB^2\ge27n$; if $\omega\ge3$, $f\ge2\sum n/(pq)$, $f^3\ge216n$, and $n<(f-1)^3$; if $\omega=2$ and squarefree, $f=2$.
+- $\max n/(f(n)-1)^3=1$ exactly, and the equality cases agree exactly with the 30 prime cubes.
+- The table of solutions for $3\le k\le30$ agrees entry by entry with the table in proof.md (e.g. $k=8$: 12, 343; $k=12$: 28, 45, 1331; $k=20$: 24, 30, 117, 245, 6859; no solutions for $k=5,11,19,21,23,27$). Completeness is guaranteed by the bound $n\le29^3=24{,}389$.
 
-## 사소한 지적
+## Minor points
 
-1. proof.md 수치 절의 "체는 $n\le500$에서 직접 계산과 대조함"은 현재 `verify.py` 파일 안에 해당 코드가 없음(별도 실행이었을 수 있음). 위 독립 재구현이 $n\le2000$ 대조로 이를 대체하므로 결과 신뢰도에는 영향 없음.
-2. 경우 3의 $6n^{1/3}-1>n^{1/3}$ 근거 생략 — $n\ge2\cdot3\cdot5$ 한 줄이면 충분.
+1. The statement in the numerical section of proof.md that "the sieve was checked against direct computation for $n\le500$" has no corresponding code in the current `verify.py` file (it may have been a separate run). The independent reimplementation above replaces this with a check for $n\le2000$, so there is no effect on the reliability of the results.
+2. The justification for $6n^{1/3}-1>n^{1/3}$ in Case 3 is omitted — one line, $n\ge2\cdot3\cdot5$, would suffice.
