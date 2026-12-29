@@ -5,7 +5,7 @@ and is listed in the index table in the root `README.md`.
 
 A record folder contains:
 
-- `README.md` — title, date, statement of the result, novelty level
+- `README.md` — title, byline (`Hoechang Ray Kim, YYYY-MM-DD.`), statement of the result, novelty level
   (which sources were checked and what was not found), verification
   method and its limits, and a list of the files in the folder.
 - `note.md` (or `proof.md`) — the full paper proof.
@@ -14,7 +14,7 @@ A record folder contains:
 
 Rules:
 
-- No author byline in record folders; the date alone is recorded.
+- Every record folder carries the byline `Hoechang Ray Kim, YYYY-MM-DD.` under its title.
 - No personal names other than the repository owner's in record
   titles, bylines, or index entries. Prior work is credited by
   citation as usual.

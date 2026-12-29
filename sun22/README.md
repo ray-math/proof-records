@@ -9,4 +9,3 @@ This is a proof extending the (42k+5) cubed-binomial-coefficient supercongruence
 - Novelty: at the level of "no proof for general odd n was found" (see novelty.md). The cases n=1 and prime powers are prior results.
 - Files: proof.md (proof), novelty.md (novelty-check record), verify.md (adversarial verification), verify.py (numerical verification).
 
-Author: Hoechang Ray Kim, 2026-12-29.
