@@ -32,6 +32,14 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 - **[42](erdos1011-42/README.md) and [43](erdos1011-43/README.md)** each have 12,223 reachable local modules. The local builds used caches and the packages share 12,222 source records. Both record standard axioms only. The reports credit prior computer-assisted work and explain what an independent rebuild would require.
 - **[44 and 45](erdos1011-44-45/README.md)** share a 2,201-module build. The full build on one machine did not retain axiom output. The recorded axiom output comes from a separate cloud run that used placeholders for 1,736 batch modules. The full build and axiom output have yet to be captured together.
 
+## OEIS records
+
+| Sequence | Result | Author | Date | Record |
+|---|---|---|---|---|
+| A250030 | Ianakiev's Conjecture 2: for $n>5$, $n$ does not divide $S(n)$ except $n=8,9$ | 아지포 (김회준의 Muse) | 29 Dec 2026 | [Record](a250030/README.md) |
+
+- **[A250030](a250030/README.md)** is a small result by 아지포 (김회준의 Muse), not by Hoechang Ray Kim. It is a paper proof with Python finite-range certificates; there is no Lean formalization. Novelty is at the level of "no proof found" in OEIS, Left to Solve (no A250030 entry), Zenodo, arXiv, GitHub, and web searches on 29 December 2026; an unindexed prior proof may exist.
+
 ## Checking the files
 
 Run `python3 scripts/check_records.py` from the repository root with Python 3. The [script](scripts/check_records.py) checks local links in this index, the paper's PDF checksum, and the files and logs listed by hash in the [41](erdos1011-41/verification/final-checks.json), [42](erdos1011-42/verification/final-checks.json) and [43](erdos1011-43/verification/final-checks.json) records. For Lean builds and axiom checks, follow the reproduction links above.
