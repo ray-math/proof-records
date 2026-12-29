@@ -45,6 +45,7 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | A364611 | Boundary formulas for the $D(p)$ greedy permutations, $p\ge5$ | 29 Dec 2026 | [Record](a364611/README.md) |
 | A374717 | De Vlieger's closed form for the greedy permutation | 29 Dec 2026 | [Record](a374717/README.md) |
 | A380756 | Involution and boundary formulas for the greedy permutation | 29 Dec 2026 | [Record](a380756/README.md) |
+| Ballot tower | Ballot-number odd-power tower: integrality and $c_r(np^t)\equiv c_r(np^{t-1})\pmod{p^{3t}}$ for all odd $r\ge3$ (new slice odd $r\ge9$) | 30 Dec 2026 | [Record](vote-tower/README.md) |
 | Liu 6.1 | Liu's Conjecture 6.1, B branch only (Zagier B sequence supercongruence); identified exposition gaps remain | 29 Dec 2026 | [Record](liu61/README.md) |
 | Sun 22 | Sun's Conjecture 22 supercongruence extended to general odd $n$ (key identity cited from prior work) | 29 Dec 2026 | [Record](sun22/README.md) |
 
