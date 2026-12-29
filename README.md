@@ -32,13 +32,22 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 - **[42](erdos1011-42/README.md) and [43](erdos1011-43/README.md)** each have 12,223 reachable local modules. The local builds used caches and the packages share 12,222 source records. Both record standard axioms only. The reports credit prior computer-assisted work and explain what an independent rebuild would require.
 - **[44 and 45](erdos1011-44-45/README.md)** share a 2,201-module build. The full build on one machine did not retain axiom output. The recorded axiom output comes from a separate cloud run that used placeholders for 1,736 batch modules. The full build and axiom output have yet to be captured together.
 
-## OEIS records
+## OEIS and conjecture records
 
-| Sequence | Result | Author | Date | Record |
-|---|---|---|---|---|
-| A250030 | Ianakiev's Conjecture 2: for $n>5$, $n$ does not divide $S(n)$ except $n=8,9$ | 아지포 (김회준의 Muse) | 29 Dec 2026 | [Record](a250030/README.md) |
+| Sequence | Result | Date | Record |
+|---|---|---|---|
+| A051709 | Finiteness of solutions to $\sigma(n)+\varphi(n)-2n=k$ for fixed $k\ge3$, with $n\le(k-1)^3$ | 29 Dec 2026 | [Record](a051709/README.md) |
+| A067787 | Completeness of the list $\pi(\sigma(n))=\varphi(n)$: exactly ten values | 29 Dec 2026 | [Record](a067787/README.md) |
+| A250030 | Ianakiev's Conjecture 2: for $n>5$, $n$ does not divide $S(n)$ except $n=8,9$ | 29 Dec 2026 | [Record](a250030/README.md) |
+| A336687 | Ren's iteration conjecture: iterating $f(n)=\tau(\sigma(n))\sigma(\tau(n))$ reaches one of seven cycles | 29 Dec 2026 | [Record](a336687/README.md) |
+| A361883 | Bala's supercongruence for A361883/A361886, the case $m\ge4$ | 29 Dec 2026 | [Record](a361883/README.md) |
+| A364611 | Boundary formulas for the $D(p)$ greedy permutations, $p\ge5$ | 29 Dec 2026 | [Record](a364611/README.md) |
+| A374717 | De Vlieger's closed form for the greedy permutation | 29 Dec 2026 | [Record](a374717/README.md) |
+| A380756 | Involution and boundary formulas for the greedy permutation | 29 Dec 2026 | [Record](a380756/README.md) |
+| Liu 6.1 | Liu's Conjecture 6.1, B branch only (Zagier B sequence supercongruence); identified exposition gaps remain | 29 Dec 2026 | [Record](liu61/README.md) |
+| Sun 22 | Sun's Conjecture 22 supercongruence extended to general odd $n$ (key identity cited from prior work) | 29 Dec 2026 | [Record](sun22/README.md) |
 
-- **[A250030](a250030/README.md)** is a small result by 아지포 (김회준의 Muse), not by Hoechang Ray Kim. It is a paper proof with Python finite-range certificates; there is no Lean formalization. Novelty is at the level of "no proof found" in OEIS, Left to Solve (no A250030 entry), Zenodo, arXiv, GitHub, and web searches on 29 December 2026; an unindexed prior proof may exist.
+Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
 ## Checking the files
 
