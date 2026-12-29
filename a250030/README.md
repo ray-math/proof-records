@@ -1,6 +1,6 @@
 # OEIS A250030 — Ianakiev's Conjecture 2
 
-2026-12-29.
+Hoechang Ray Kim, 2026-12-29.
 
 ## Statement
 

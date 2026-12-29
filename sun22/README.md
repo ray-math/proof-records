@@ -1,5 +1,7 @@
 # Sun Conjecture 22 — General Odd n
 
+Hoechang Ray Kim, 2026-12-29.
+
 This is a proof extending the (42k+5) cubed-binomial-coefficient supercongruence to general odd n.
 
 - Level: paper proof + numerical verification. No Lean.

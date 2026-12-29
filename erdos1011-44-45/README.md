@@ -1,5 +1,7 @@
 # Erdős #1011 (r=5): exact maximum edges for n=44 and n=45
 
+Hoechang Ray Kim, 2026-12-24.
+
 Triangle-free graphs that need five colours, on 44 and 45 vertices,
 have at most 366 and 385 edges respectively, and both bounds are
 sharp. See `report.md` for the full report, novelty disclosure

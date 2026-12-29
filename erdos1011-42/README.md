@@ -1,5 +1,7 @@
 # Erdős Problem #1011, r = 5, n = 42: exact maximum 329 edges
 
+Hoechang Ray Kim, 2026-12-26.
+
 **Local standalone package verification completed 26 December 2026, 17:04 KST.**
 
 For triangle-free graphs on 42 vertices with chromatic number at least five, the exact maximum is 329 edges, and the triangle-forcing threshold is 330. See [the mathematical report](report.md). Formal theorem: `erdos1011_exact_42`.

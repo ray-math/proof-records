@@ -1,5 +1,7 @@
 # Erdős Problem #1011, r = 5, n = 41: exact maximum 311 edges
 
+Hoechang Ray Kim, 2026-12-28.
+
 **Local Lean kernel check completed 28 December 2026.**
 
 For triangle-free graphs on 41 vertices with chromatic number at least five, the exact maximum is 311 edges, and the triangle-forcing threshold is 312. See [the mathematical report](report.md) and [the final formal statement](lean/ProofLab/Erdos1011N41ExactActual.lean).
