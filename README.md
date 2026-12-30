@@ -49,6 +49,7 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | Liu 6.1 | Liu's Conjecture 6.1, B branch only (Zagier B sequence supercongruence); identified exposition gaps remain | 29 Dec 2026 | [Record](liu61/README.md) |
 | Sun 22 | Sun's Conjecture 22 supercongruence extended to general odd $n$ (key identity cited from prior work) | 29 Dec 2026 | [Record](sun22/README.md) |
 | σ(n)=2φ(n) | Squarefree solutions with exactly four prime factors: exactly eight values | 30 Dec 2026 | [Record](sigma2phi/README.md) |
+| σ(n)=4φ(n) | Even solutions with exactly three prime factors: exponents are 1, divisor parametrization | 30 Dec 2026 | [Record](sigma4phi/README.md) |
 
 Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
