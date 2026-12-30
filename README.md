@@ -50,6 +50,7 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | Sun 22 | Sun's Conjecture 22 supercongruence extended to general odd $n$ (key identity cited from prior work) | 29 Dec 2026 | [Record](sun22/README.md) |
 | σ(n)=2φ(n) | Squarefree solutions with exactly four prime factors: exactly eight values | 30 Dec 2026 | [Record](sigma2phi/README.md) |
 | A357963 | Permutation and primes in natural order for the new-prime-divisor greedy sequence | 30 Dec 2026 | [Record](a357963/README.md) |
+| σ(n)=4φ(n) | Even solutions with exactly three prime factors: exponents are 1, divisor parametrization | 30 Dec 2026 | [Record](sigma4phi/README.md) |
 
 Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
