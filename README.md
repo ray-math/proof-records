@@ -41,8 +41,11 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | A075997 | Residue form of the alternating floor sum $\lfloor n/2\rfloor-\lfloor n/3\rfloor+\cdots$ | 30 Dec 2026 | [Record](a075997/README.md) |
 | A158993 | Completeness of the zeroless digit-$\varphi$ list: exactly fifteen values | 30 Dec 2026 | [Record](a158993/README.md) |
 | A250030 | Ianakiev's Conjecture 2: for $n>5$, $n$ does not divide $S(n)$ except $n=8,9$ | 29 Dec 2026 | [Record](a250030/README.md) |
+| A285487 | $\limsup a(n)/n\le1$ (upper half of the conjecture $a(n)\sim n$ only) | 30 Dec 2026 | [Record](a285487/README.md) |
 | A307091 | Supercongruence $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for the alternating sum of squared binomial coefficients, all primes $p\ge3$ | 30 Dec 2026 | [Record](a307091/README.md) |
 | A307740 | Every multiply-perfect number is a term: $k\mid\operatorname{lcm}(\tau(k),\sigma(k))$ | 30 Dec 2026 | [Record](a307740/README.md) |
+| A333593 | Bala $B<0$ slice: $p^{3r}$ tower for $1\le A<b$, $p\ge5$ | 30 Dec 2026 | [Record](a333593/README.md) |
+| A333905 | Closed-form correction: Barker recurrence holds for $n>8$, not $n>6$ | 29 Dec 2026 | [Record](a333905/README.md) |
 | A336687 | Ren's iteration conjecture: iterating $f(n)=\tau(\sigma(n))\sigma(\tau(n))$ reaches one of seven cycles | 29 Dec 2026 | [Record](a336687/README.md) |
 | A357057 | Boundary-ratio prime pattern for the Doudna variant A356886: repeated prime, then growing runs of single primes | 30 Dec 2026 | [Record](a357057/README.md) |
 | A361883 | Bala's supercongruence for A361883/A361886, the case $m\ge4$ | 29 Dec 2026 | [Record](a361883/README.md) |
@@ -50,11 +53,16 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | A374717 | De Vlieger's closed form for the greedy permutation | 29 Dec 2026 | [Record](a374717/README.md) |
 | A377193 | Conjecture (ii): terms with the same squarefree kernel appear in increasing order | 30 Dec 2026 | [Record](a377193/README.md) |
 | A380756 | Involution and boundary formulas for the greedy permutation | 29 Dec 2026 | [Record](a380756/README.md) |
+| Guo–Schlosser 3 | Conjecture 3, case $d=3$: truncated sum $\equiv0\pmod{\Phi_n^2}$ for $n\equiv5\pmod6$ | 30 Dec 2026 | [Record](guo-schlosser3/README.md) |
 | Liu 6.1 | Liu's Conjecture 6.1, B branch only (Zagier B sequence supercongruence); identified exposition gaps remain | 29 Dec 2026 | [Record](liu61/README.md) |
+| Sun 1.2(i) | Remaining slice of Sun's Conjecture 1.2(i) completed ($p\equiv2\pmod3$, $a>1$, incl. $p=3$) | 30 Dec 2026 | [Record](sun12/README.md) |
 | Sun 22 | Sun's Conjecture 22 supercongruence extended to general odd $n$ (key identity cited from prior work) | 29 Dec 2026 | [Record](sun22/README.md) |
 | σ(n)=2φ(n) | Squarefree solutions with exactly four prime factors: exactly eight values | 30 Dec 2026 | [Record](sigma2phi/README.md) |
 | A357963 | Permutation and primes in natural order for the new-prime-divisor greedy sequence | 30 Dec 2026 | [Record](a357963/README.md) |
 | σ(n)=4φ(n) | Even solutions with exactly three prime factors: exponents are 1, divisor parametrization | 30 Dec 2026 | [Record](sigma4phi/README.md) |
+| lattice5d | Completeness gap in 5-dimensional free admissible lattices closed (85 types); Zenodo DOI 10.5281/zenodo.25761042 | 29 Dec 2026 | [Record](lattice5d/README.md) |
+| σ(n)=aφ(n) | Squarefree, $\omega=4$, $a\ge3$: exactly 20 solutions | 30 Dec 2026 | [Record](sigma-aphi/README.md) |
+| vote-tower | Vote-number odd power sums: new slice $r\ge9$, uniform odd $r\ge3$ | 30 Dec 2026 | [Record](vote-tower/README.md) |
 
 Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
