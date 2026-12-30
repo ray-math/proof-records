@@ -46,10 +46,10 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | A364611 | Boundary formulas for the $D(p)$ greedy permutations, $p\ge5$ | 29 Dec 2026 | [Record](a364611/README.md) |
 | A374717 | De Vlieger's closed form for the greedy permutation | 29 Dec 2026 | [Record](a374717/README.md) |
 | A380756 | Involution and boundary formulas for the greedy permutation | 29 Dec 2026 | [Record](a380756/README.md) |
-| Guo–Schlosser 3 | Conjecture 3 of Guo–Schlosser (2019), case $d=3$: truncated $(q,q^2,q^3;q^6)$ sum $\equiv0\pmod{\Phi_n(q)^2}$ for $n\equiv5\pmod6$ | 30 Dec 2026 | [Record](guo-schlosser3/README.md) |
 | Liu 6.1 | Liu's Conjecture 6.1, B branch only (Zagier B sequence supercongruence); identified exposition gaps remain | 29 Dec 2026 | [Record](liu61/README.md) |
 | Sun 22 | Sun's Conjecture 22 supercongruence extended to general odd $n$ (key identity cited from prior work) | 29 Dec 2026 | [Record](sun22/README.md) |
 | σ(n)=2φ(n) | Squarefree solutions with exactly four prime factors: exactly eight values | 30 Dec 2026 | [Record](sigma2phi/README.md) |
+| A357963 | Permutation and primes in natural order for the new-prime-divisor greedy sequence | 30 Dec 2026 | [Record](a357963/README.md) |
 
 Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
