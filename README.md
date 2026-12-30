@@ -48,13 +48,13 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | A361883 | Bala's supercongruence for A361883/A361886, the case $m\ge4$ | 29 Dec 2026 | [Record](a361883/README.md) |
 | A364611 | Boundary formulas for the $D(p)$ greedy permutations, $p\ge5$ | 29 Dec 2026 | [Record](a364611/README.md) |
 | A374717 | De Vlieger's closed form for the greedy permutation | 29 Dec 2026 | [Record](a374717/README.md) |
+| A377193 | Conjecture (ii): terms with the same squarefree kernel appear in increasing order | 30 Dec 2026 | [Record](a377193/README.md) |
 | A380756 | Involution and boundary formulas for the greedy permutation | 29 Dec 2026 | [Record](a380756/README.md) |
 | Liu 6.1 | Liu's Conjecture 6.1, B branch only (Zagier B sequence supercongruence); identified exposition gaps remain | 29 Dec 2026 | [Record](liu61/README.md) |
 | Sun 22 | Sun's Conjecture 22 supercongruence extended to general odd $n$ (key identity cited from prior work) | 29 Dec 2026 | [Record](sun22/README.md) |
 | σ(n)=2φ(n) | Squarefree solutions with exactly four prime factors: exactly eight values | 30 Dec 2026 | [Record](sigma2phi/README.md) |
 | A357963 | Permutation and primes in natural order for the new-prime-divisor greedy sequence | 30 Dec 2026 | [Record](a357963/README.md) |
 | σ(n)=4φ(n) | Even solutions with exactly three prime factors: exponents are 1, divisor parametrization | 30 Dec 2026 | [Record](sigma4phi/README.md) |
-| σ(n)=aφ(n), a≥3 | Squarefree solutions with exactly four prime factors: exactly twenty values, a=11 empty | 30 Dec 2026 | [Record](sigma-aphi/README.md) |
 
 Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
