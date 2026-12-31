@@ -1,0 +1,27 @@
+name = "binary-flats"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["ProofLab", "Audit"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "ProofLab"
+# Keep legacy Lean headers. Lake 4.37 replays the module migration warning
+# along each import path, producing gigabytes of duplicate CI logs.
+allowNonModules = true
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Reference015"
