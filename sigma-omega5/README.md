@@ -57,9 +57,13 @@ complete.
 - arXiv, Zenodo, SSRN: site-restricted searches for the
   $\sigma(n)/\varphi(n)$ ratio with squarefree and $\omega$
   conditions returned nothing on this classification.
-- OEIS: searches for sequences defined by $\sigma(n)=2\varphi(n)$
-  or $\varphi(n)\mid\sigma(n)$ surfaced the framing literature and
-  unrelated entries; no sequence listing these values was found.
-  This was search-based, so an unindexed table cannot be ruled out.
+- OEIS: A062699 (numbers $n$ with $\sigma(n)=2\varphi(n)$) lists
+  many of the $a=2$ values here among solutions of all forms, so
+  individual values are not new. What was not found, in A062699 or
+  elsewhere in the sources checked, is a complete list restricted
+  to squarefree $n$ with $\omega(n)=5$ (for $a=2$ or $a=3$); the
+  novelty claim is limited to that complete $\omega(n)=5$
+  classification. This was search-based, so an unindexed table
+  cannot be ruled out.
 - Left to Solve and isitsolved: searches for this equation found
   only neighbouring problems, not this classification.

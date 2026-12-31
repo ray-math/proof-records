@@ -36,7 +36,6 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 
 | Sequence | Result | Date | Record |
 |---|---|---|---|
-| A025529 | Composite cube counterexample to the recorded observation: $16843^3\mid a(16843^3-1)$; the main $n^2$ conjecture is untouched | 31 Dec 2026 | [Record](a025529/README.md) |
 | A051709 | Finiteness of solutions to $\sigma(n)+\varphi(n)-2n=k$ for fixed $k\ge3$, with $n\le(k-1)^3$ | 29 Dec 2026 | [Record](a051709/README.md) |
 | A067787 | Completeness of the list $\pi(\sigma(n))=\varphi(n)$: exactly ten values | 29 Dec 2026 | [Record](a067787/README.md) |
 | A075997 | Residue form of the alternating floor sum $\lfloor n/2\rfloor-\lfloor n/3\rfloor+\cdots$ | 30 Dec 2026 | [Record](a075997/README.md) |
