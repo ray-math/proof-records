@@ -36,11 +36,13 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 
 | Sequence | Result | Date | Record |
 |---|---|---|---|
+| A025529 | Composite cube counterexample to the recorded observation: $16843^3\mid a(16843^3-1)$; the main $n^2$ conjecture is untouched | 31 Dec 2026 | [Record](a025529/README.md) |
 | A051709 | Finiteness of solutions to $\sigma(n)+\varphi(n)-2n=k$ for fixed $k\ge3$, with $n\le(k-1)^3$ | 29 Dec 2026 | [Record](a051709/README.md) |
 | A067787 | Completeness of the list $\pi(\sigma(n))=\varphi(n)$: exactly ten values | 29 Dec 2026 | [Record](a067787/README.md) |
 | A075997 | Residue form of the alternating floor sum $\lfloor n/2\rfloor-\lfloor n/3\rfloor+\cdots$ | 30 Dec 2026 | [Record](a075997/README.md) |
 | A158993 | Completeness of the zeroless digit-$\varphi$ list: exactly fifteen values | 30 Dec 2026 | [Record](a158993/README.md) |
 | A250030 | Ianakiev's Conjecture 2: for $n>5$, $n$ does not divide $S(n)$ except $n=8,9$ | 29 Dec 2026 | [Record](a250030/README.md) |
+| A275288 | Five power conjectures proved: $a(2^n)=3\cdot2^n$, $a(3^n)=2\cdot3^n$, $a(5^n)=4\cdot5^n$, $a(6^n)=6^n$, $a(7^n)=4\cdot7^n$ | 31 Dec 2026 | [Record](a275288/README.md) |
 | A285487 | $\limsup a(n)/n\le1$ (upper half of the conjecture $a(n)\sim n$ only) | 30 Dec 2026 | [Record](a285487/README.md) |
 | A307091 | Supercongruence $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for the alternating sum of squared binomial coefficients, all primes $p\ge3$ | 30 Dec 2026 | [Record](a307091/README.md) |
 | A307740 | Every multiply-perfect number is a term: $k\mid\operatorname{lcm}(\tau(k),\sigma(k))$ | 30 Dec 2026 | [Record](a307740/README.md) |
@@ -63,6 +65,7 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | lattice5d | Completeness gap in 5-dimensional free admissible lattices closed (85 types); Zenodo DOI 10.5281/zenodo.25761042 | 29 Dec 2026 | [Record](lattice5d/README.md) |
 | σ(n)=aφ(n) | Squarefree, $\omega=4$, $a\ge3$: exactly 20 solutions | 30 Dec 2026 | [Record](sigma-aphi/README.md) |
 | vote-tower | Vote-number odd power sums: new slice $r\ge9$, uniform odd $r\ge3$ | 30 Dec 2026 | [Record](vote-tower/README.md) |
+| σ(n)=aφ(n), ω=5 | Squarefree with exactly five prime factors: 40 solutions for $a=2$, 27 for $a=3$ | 31 Dec 2026 | [Record](sigma-omega5/README.md) |
 
 Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
