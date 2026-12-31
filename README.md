@@ -65,6 +65,7 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | σ(n)=aφ(n) | Squarefree, $\omega=4$, $a\ge3$: exactly 20 solutions | 30 Dec 2026 | [Record](sigma-aphi/README.md) |
 | vote-tower | Vote-number odd power sums: new slice $r\ge9$, uniform odd $r\ge3$ | 30 Dec 2026 | [Record](vote-tower/README.md) |
 | σ(n)=aφ(n), ω=5 | Squarefree with exactly five prime factors: 40 solutions for $a=2$, 27 for $a=3$ | 31 Dec 2026 | [Record](sigma-omega5/README.md) |
+| σ(n)=aφ(n), ω=6 | Squarefree with exactly six prime factors: 557 solutions for $a=2$, 276 for $a=3$ | 31 Dec 2026 | [Record](sigma-omega6/README.md) |
 
 Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
