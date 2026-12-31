@@ -1,0 +1,32 @@
+{
+    "challenge_sha256": "d117e6d2f946a0b800736511156ac68f7e60caf45dd529a7d6228206f6af04c5",
+    "checks": {
+        "con-leche": [
+            "ProofLab.GeGrowth.Check.attainment",
+            "ProofLab.GeGrowth.Check.classification",
+            "ProofLab.GeGrowth.Check.corollary",
+            "ProofLab.GeGrowth.Check.equality",
+            "ProofLab.GeGrowth.Check.lemmaThree",
+            "ProofLab.GeGrowth.Check.lowerBound"
+        ],
+        "con-ron": [
+            "ProofLab.GeGrowth.Check.attainment",
+            "ProofLab.GeGrowth.Check.classification",
+            "ProofLab.GeGrowth.Check.corollary",
+            "ProofLab.GeGrowth.Check.equality",
+            "ProofLab.GeGrowth.Check.lemmaThree",
+            "ProofLab.GeGrowth.Check.lowerBound"
+        ]
+    },
+    "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "reference_manifest_sha256": "a295dfb05bd8fb27074932299a6f105e3697c8e0099f85c61907bf7bcfc7947c",
+    "solution_sha256": "361085ed51bef0f3b1622b86bdb8f03f0f9dd52c388c0f4302e4bb46ca668ae6",
+    "targets": [
+        "ProofLab.GeGrowth.Check.classification",
+        "ProofLab.GeGrowth.Check.corollary",
+        "ProofLab.GeGrowth.Check.lowerBound",
+        "ProofLab.GeGrowth.Check.equality",
+        "ProofLab.GeGrowth.Check.attainment",
+        "ProofLab.GeGrowth.Check.lemmaThree"
+    ]
+}

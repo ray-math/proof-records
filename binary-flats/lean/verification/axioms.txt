@@ -1,0 +1,6 @@
+'ProofLab.GeGrowth.Check.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLab.GeGrowth.Check.corollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLab.GeGrowth.Check.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLab.GeGrowth.Check.equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLab.GeGrowth.Check.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProofLab.GeGrowth.Check.lemmaThree' depends on axioms: [propext, Classical.choice, Quot.sound]
