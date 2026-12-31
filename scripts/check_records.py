@@ -42,15 +42,20 @@ def check_receipt(receipt):
 
 def main():
     check_index()
-    paper = ROOT / "sharp-matching"
+    for name in ("sharp-matching", "binary-flats"):
+        check_preprint(name)
+    print("Index links and preprint checksums OK")
+    for name in ("erdos1011-41", "erdos1011-42", "erdos1011-43"):
+        check_receipt(ROOT / name / "verification" / "final-checks.json")
+
+
+def check_preprint(name):
+    paper = ROOT / name
     metadata = (paper / "README.md").read_text(encoding="utf-8")
     digest = re.search(r"PDF SHA-256 `([a-f0-9]{64})`", metadata)
     if not digest:
         raise ValueError("Missing PDF checksum")
-    check_hash(paper / "sharp-matching.pdf", digest[1])
-    print("Index links and preprint checksum OK")
-    for name in ("erdos1011-41", "erdos1011-42", "erdos1011-43"):
-        check_receipt(ROOT / name / "verification" / "final-checks.json")
+    check_hash(paper / f"{name}.pdf", digest[1])
 
 
 if __name__ == "__main__":
