@@ -4,6 +4,12 @@ Mathematical preprints and Lean proof records by Hoechang Ray Kim. Earlier repor
 
 ## Preprints and companion note
 
+**[Extremal abelian square-free words on four letters](abelian-spectrum/README.md)**
+
+[Paper · PDF, 9 pages](abelian-spectrum/abelian-spectrum.pdf) · [Lean verification](abelian-spectrum/README.md#verification) · v1 · 1 January 2027
+
+How long can a word avoid adjacent anagrams if every single-letter insertion creates one? On four letters every length from 12 onwards occurs, with exponentially many examples at each length. This extends the [earlier fixed-cap construction](abelian-extremal/README.md). External peer review is pending.
+
 **[Binary flats at the critical growth rate](binary-flats/README.md)**
 
 [Paper · PDF, 6 pages](binary-flats/binary-flats.pdf) · [Full proof](binary-flats/proof.md) · [Lean verification](binary-flats/README.md#what-the-computer-checked) · v1 · 1 January 2027
@@ -61,6 +67,7 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | A374717 | De Vlieger's closed form for the greedy permutation | 29 Dec 2026 | [Record](a374717/README.md) |
 | A377193 | Conjecture (ii): terms with the same squarefree kernel appear in increasing order | 30 Dec 2026 | [Record](a377193/README.md) |
 | A380756 | Involution and boundary formulas for the greedy permutation | 29 Dec 2026 | [Record](a380756/README.md) |
+| Abelian length spectrum | Exact length spectrum and exponential lower bounds for extremal words on four letters | 1 Jan 2027 | [Record](abelian-spectrum/README.md) |
 | Binary flats | Critical-rate classification and sharp lower bound $1/2$ for nonfree minimal infinite families | 1 Jan 2027 | [Record](binary-flats/README.md) |
 | Guo–Schlosser 3 | Conjecture 3, case $d=3$: truncated sum $\equiv0\pmod{\Phi_n^2}$ for $n\equiv5\pmod6$ | 30 Dec 2026 | [Record](guo-schlosser3/README.md) |
 | Liu 6.1 | Liu's Conjecture 6.1, B branch only (Zagier B sequence supercongruence); identified exposition gaps remain | 29 Dec 2026 | [Record](liu61/README.md) |
@@ -85,4 +92,4 @@ Run `python3 scripts/check_records.py` from the repository root with Python 3. T
 
 ## Licenses
 
-The [binary flats preprint](binary-flats/README.md#citation-and-license) and the [sharp matching preprint and companion note](sharp-matching/README.md#citation-and-license) use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Repository code and formal proof reports use the [MIT license](LICENSE). Vendored sources retain their own terms, including the [Apache-2.0 license](erdos1011-44-45/vendor/erdos1011/LICENSE) and [notice](erdos1011-44-45/vendor/erdos1011/NOTICE) for Agrawal's Erdős #1011 infrastructure.
+The [abelian spectrum preprint](abelian-spectrum/README.md#citation-and-license), the [binary flats preprint](binary-flats/README.md#citation-and-license) and the [sharp matching preprint and companion note](sharp-matching/README.md#citation-and-license) use [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Repository code and formal proof reports use the [MIT license](LICENSE). Vendored sources retain their own terms, including the [Apache-2.0 license](erdos1011-44-45/vendor/erdos1011/LICENSE) and [notice](erdos1011-44-45/vendor/erdos1011/NOTICE) for Agrawal's Erdős #1011 infrastructure.

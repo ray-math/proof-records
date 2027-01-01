@@ -1,0 +1,688 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{booktabs,microtype,enumitem,fancyhdr,titlesec,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{16354F}
+\definecolor{sea}{HTML}{006361}
+\hypersetup{pdftitle={Extremal abelian square-free words on four letters},
+ pdfauthor={Hoechang Ray Kim},pdfsubject={Length spectrum and exponential multiplicity, preprint v1},
+ colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Hoechang Ray Kim}
+\fancyhead[R]{\small\sffamily\color{ink}Extremal abelian square-free words}
+\fancyfoot[L]{\footnotesize\sffamily\color{sea}PREPRINT V1\enspace /\enspace 1 JANUARY 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{opening}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{sea}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{2ex}{1.2ex}
+\titlespacing*{\subsection}{0pt}{1.7ex}{0.7ex}
+\setlist{leftmargin=*,itemsep=3pt,topsep=5pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\wt}[1]{\texttt{#1}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\lefts}{\mathcal L}
+\newcommand{\rights}{\mathcal R}
+\newcommand{\pa}{\Psi}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi\nobreakspace\texttt{\detokenize{#1}}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\nobreakspace#1}}
+\begin{document}
+\thispagestyle{opening}
+\begin{center}
+{\color{ink}\LARGE\bfseries Extremal abelian square-free words\\[3pt] on four letters\par}
+\vspace{1.1em}
+{\large Hoechang Ray Kim}\par
+\vspace{1em}
+\begin{minipage}{0.92\linewidth}
+\small
+\textbf{Abstract.}
+Ter-Saakov and Zhang ask whether arbitrarily long abelian square-free
+words on four letters can resist every single-letter insertion. We prove
+by a computer-assisted construction that the possible lengths are precisely
+$N\ge 12$ and that at least $12^{N/108-1}$ such words exist at each of
+these lengths. For $N\ge219$ this many words admit a witness of
+length at most $40$ for every insertion. The construction changes only
+the first and last blocks of two substitutions of Ker\"anen. Correcting
+all prefix counts by the same vector lets us trace long abelian squares
+back to the input, even when both ends have been edited.
+\end{minipage}
+\end{center}
+
+\section{The linear insertion problem}
+Let $\Sigma=\{\mathtt a,\mathtt b,\mathtt c,\mathtt d\}$. An \emph{abelian
+square} is a word $XY$ with $X,Y$ nonempty and with equal counts of each
+letter in $X$ and $Y$. Thus $\mathtt{abc}\,\mathtt{cab}$ is an abelian square
+of length six. Hereafter, square means abelian square. A word is \emph{free} if none of its contiguous factors is
+an abelian square. An insertion into $w=uv$ gives $uxv$ for $x\in\Sigma$.
+Either part can be empty. A free word is \emph{extremal} if all $4(|w|+1)$
+insertions create abelian squares \cite[Definition 1.4]{tz}.
+
+Write $A(N)$ and $E(N)$ for the numbers of free and extremal words of
+length $N$, respectively. Count distinct strings, including distinct
+renamings and reversals. A \emph{witness} is an abelian square created by
+an insertion. It necessarily contains the inserted letter. Write $E_b(N)$
+for the number of extremal words for which every insertion admits a witness
+of \emph{total} length at most $b$.
+
+\begin{theorem}[Uniform construction]\label{c:uniform}
+Every free word of length $k\ge2$ admits the explicit transformation
+of Section~\ref{s:exist} into an extremal word of length $85k$ with witnesses
+of length at most $14$. In particular, $E_{14}(2\cdot85^r)>0$ for every $r\ge1$.
+\end{theorem}
+\begin{theorem}[Length spectrum]\label{c:spectrum}
+For integers $N\ge0$, $E(N)>0$ if and only if $N\ge12$.
+Moreover, $E_{30}(N)>0$ for every $N\ge171$.
+\end{theorem}
+\begin{theorem}[Multiplicity]\label{c:count}
+For $N\ge12$ we have $E(N)\ge12^{N/108-1}$.
+For $N\ge219$ and $k=\lceil N/109\rceil$ the sharper bound is
+\[
+ E_{40}(N)\ \ge\ 12^{k-1} A(k)\ \ge\ 12^{N/108-1}.
+\]
+\end{theorem}
+\noindent
+The three bounds serve different purposes. The first gives an iteration
+with particularly short witnesses. Varying the end lengths fills the gaps
+between successive multiples of $85$. To count many words at each length,
+we switch to blocks of length $109$ and vary their interiors independently.
+The witness bound $30$ concerns one word per length. The larger bound $40$
+applies to an exponential family.
+
+\medskip
+\noindent\small\textbf{Verification.} The accompanying Lean 4 development
+proves the three results, including the finite checks needed for the bounds.
+The \href{https://github.com/ray-math/proof-records/tree/main/abelian-spectrum}{reproduction guide}
+maps the statements to the formal proofs. This preprint has not undergone
+external peer review.\normalsize
+
+\clearpage
+\section{Why the ends matter}
+Ter-Saakov and Zhang \cite[Conjecture 4.2]{tz} ask for infinitely many
+extremal words over the fixed four-letter alphabet. They already report
+the minimum length $12$ and the example \wt{abcdbacbdcba}.
+An earlier note by the author \cite{caps} proposes fixed caps on
+iterates of a substitution to address infinitude. Here we instead edit
+the end blocks, obtaining a construction at every admissible length
+and a lower bound on the number of outputs. Our argument is independent
+of the cap construction. The witness bounds also differ. In each word
+of \cite{caps}, inserting \wt{d} after the fourth letter makes the first
+$38$ letters a square. Checking the five possible starts and half-lengths
+$1$ to $18$ gives no shorter witness.
+
+Grytczuk, Kordulewski and Pawlik \cite[\S4]{gkp} point out that Zimin
+words are extremal on their own alphabets. The fourth Zimin word has
+length $15$, and the next step requires a fifth letter. Earlier work on
+\emph{maximal} words \cite{bull,cm} tests only the two end gaps. For instance,
+\wt{abacbadcada} is one of the shortest maximal words in \cite[p.~7]{cm}.
+Inserting \wt{a} after its fourth letter gives the free word
+\wt{abacabadcada}.
+
+Ker\"anen's construction \cite{k85} gives an infinite free word.
+Every finite factor in it admits a right extension. At the other extreme,
+an extremal word cannot even be followed by the first letter of a second
+block without creating an abelian square. We need blocks that join freely on the
+inside and prevent extension on the outside.
+
+A circular construction faces a related obstruction. Theorem~7.1
+of \cite{eve} gives short insertion witnesses at circular gaps in several
+families of substitution images, including the two families used here.
+For the $109$-letter family its internal and two-block tests already
+cover every non-end gap when adjacent source letters differ.
+Theorem~4.1 there also counts balanced circular words at selected lengths.
+A circular witness can cross the point at which the circle is cut.
+In fact, suppose
+that every factor of length at most $n$ read around a circle of length
+$n\ge2$ is free. Cut the circle to get $w=xv$ with $x$ a letter. Every
+factor of $wx$ of length at most $n$ occurs on the circle. If $wx$ itself
+were an abelian square, its halves would have the form $xU$ and $Vx$
+with $U,V$ nonempty. Cancelling $x$ gives an abelian square $UV$ in $w$.
+Thus appending $x$ always works.
+
+\section{From three cuts to an input square}\label{s:cuts}
+We adapt Carpi's criterion \cite[Proposition 1]{carpi}, in the form of
+conditions C1--C3 in \cite[Theorem 2.6]{egt}. Ker\"anen's substitution version \cite{k109,knotes} allows independent
+images of a letter with the same count vector. Our end blocks may also
+change that vector. We give the reduction in full.
+
+\subsection{Blocks and prefix counts}
+Let $w=w_0\cdots w_{k-1}$ be free, with $k\ge2$. Write $\rho_x$ for the
+power of the cycle $(\mathtt a\ \mathtt b\ \mathtt c\ \mathtt d)$ taking
+$\mathtt a$ to $x$. Choose an ordinary template from a set $\ord$ for each
+interior position, a left template from $\lefts$ for the first position,
+and a right template from $\rights$ for the last. Apply $\rho_{w_i}$ to
+the chosen template to get block $F_i$. Write $W=F_0\cdots F_{k-1}$.
+
+Let $\pa(u)$ denote the column of letter counts in alphabet order.
+Ordinary templates all have the same length $m$ and count vector. For
+$T\in\ord$ put $V_x=\pa(\rho_x(T))$ and let $M$ have columns $V_x$.
+Set $B(i)=\pa(w_0\cdots w_{i-1})$ and let $Q(t)$ count the first $t$
+letters of $W$. With $\Delta=\pa(F_0)-V_{w_0}$, assign each cut $t$ to
+the block on its right at a boundary, except that the final cut belongs
+to the last block. For a cut $F_i=uv$ after $u$ we have
+\begin{equation}\label{eq:prefix}
+ Q(t)-\Delta=MB(i)+p,\qquad
+ p=\begin{cases} V_{w_0}-\pa(v),&i=0,\\
+                  \pa(u),&i>0.
+   \end{cases}
+\end{equation}
+Indeed, the complete blocks before any $i>0$ contribute $MB(i)+\Delta$.
+Inside the first block, $\pa(u)-\Delta=V_{w_0}-\pa(v)$.
+The vector $p$ may have negative entries. Even at the final cut the
+last block contributes through $p$ alone.
+
+\clearpage
+\subsection{Rounding the cuts}
+A cut has type $(p,V_{w_i})$. Suppose every adjacent pair of blocks is
+free. If an abelian square has cuts $t_0<t_1<t_2$ at its start, middle
+and end, the corresponding block indices satisfy $i_2\ge i_0+2$.
+Otherwise the square lies in one block or two adjacent blocks.
+The equality $Q(t_0)+Q(t_2)=2Q(t_1)$ and \eqref{eq:prefix} imply
+\begin{equation}\label{eq:round}
+ M\big(B(i_0)+B(i_2)-2B(i_1)\big)=2p_1-p_0-p_2=:z.
+\end{equation}
+Choose an integer matrix $D$ with $DM=qI$ for $q>0$. Its first row
+$\lambda$ gives the necessary test $\lambda z\equiv0\pmod q$.
+For each type triple satisfying the test, check whether
+\begin{equation}\label{eq:choice}
+ z=2e_1-e_0-e_2,\qquad e_j\in\{0,V_{w_{i_j}}\}.
+\end{equation}
+If so, round cut $j$ to $r_j=i_j$ when $e_j=0$, and to $r_j=i_j+1$
+otherwise. Then $MB(r_j)=MB(i_j)+e_j$. Equations
+\eqref{eq:round} and \eqref{eq:choice} and injectivity of $M$ give
+$B(r_0)+B(r_2)=2B(r_1)$. Summing coordinates yields
+$r_0+r_2=2r_1$. Since $r_0\le i_0+1<i_2\le r_2$, the two input
+factors between successive rounded cuts are nonempty. Their counts agree,
+contrary to freeness of $w$.
+
+\subsection{Which types must be tested?}
+Use the following sets of types, taking all four rotations and all
+factorizations $uv$ of each rotated block, including empty parts.
+For the rotation $\rho_x$, record
+\[
+ \begin{array}{ll}
+ C:\ (\pa(u),V_x) &\text{from ordinary templates},\\
+ L:\ (V_x-\pa(v),V_x) &\text{from left templates},\\
+ R:\ (\pa(u),V_x) &\text{from right templates}.
+ \end{array}
+\]
+The uniform construction uses $C\cup L\cup R$ at all three cuts. For the
+two variable-length constructions we use $C\cup L$, $C$, $C\cup R$,
+respectively. The outer cuts follow from $i_2\ge i_0+2$. To justify the
+middle set, observe that the square includes a complete ordinary block,
+so each half has length at least $\lceil m/2\rceil$, namely $43$ or $55$. Both ends of $W$
+are at least this far from $t_1$.
+
+Each left template replaces a prefix of an ordinary template by a string
+shorter than $\lceil m/2\rceil$. If the middle cut lies in the first
+block, its remaining suffix $v$ is therefore a suffix of the rotated
+ordinary block. Thus $V_x-\pa(v)$ counts an ordinary prefix. Similarly
+the last block replaces a suffix by a short string. A middle cut there
+precedes that string, so its prefix is ordinary as well. The maximum
+added lengths in Appendix~\ref{a:data} are $10$ and $12$, respectively.
+
+\subsection{Exhaustive test}
+Table~\ref{tab:cuts} gives the numbers of distinct types and ordered
+triples. For every pair of first and middle types, take \emph{all} last
+types with $\lambda p_2\equiv\lambda(2p_1-p_0)\pmod q$. Test all eight
+choices in \eqref{eq:choice} until one works. No assumption that each
+triple can actually occur in one word is needed.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr rrr@{}}
+\toprule
+Construction & First & Middle & Last & All triples & Pass residue & Fail rounding\\
+\midrule
+Uniform $85$ &364&364&364&48,228,544&2,240&0\\
+Variable $85$&572&344&532&104,680,576&4,224&0\\
+Variable $109$&688&460&780&246,854,400&6,660&0\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:cuts}\par\smallskip
+Table \thetable. Cut types and the two stages of the finite test.
+\end{center}
+
+\clearpage
+\section{Constructions and the length spectrum}\label{s:exist}
+All templates and matrix data appear in Appendix~\ref{a:data}.
+The remaining tests concern adjacent blocks. For a word $s$, use
+zero-based half-open intervals $s[i:j]$. Test freeness by comparing
+$\pa(s[i:i+h])$ and $\pa(s[i+h:i+2h])$ for all $h\ge1$ and
+$0\le i\le |s|-2h$. For insertion at gap $g$, the number of preceding
+letters, let $s$ now denote the modified word. To find a witness of
+length at most $b$, test for equality over
+\begin{equation}\label{eq:interval}
+ 1\le h\le\lfloor b/2\rfloor,\qquad
+ \max(0,g+1-2h)\le i\le\min(g,|s|-2h).
+\end{equation}
+These are precisely the factors of the prescribed sizes containing
+the new letter. The same factor remains a witness in the whole word.
+
+\subsection{A uniform transformation}
+For ordinary positions use Ker\"anen's $85$-letter block $K$ \cite{k85}.
+At the first position replace the initial \wt{ab} of $K$ by \wt{cd}.
+At the last replace the final \wt{bca} by \wt{dbd}. Make each edit
+before applying the rotation. Thus the image of \wt{ab} consists of the
+left template followed by the right template rotated by one step.
+
+An adjacent pair $FG$ has template classes
+$\lefts\ord,\ord\ord,\ord\rights$ or $\lefts\rights$.
+The input letters differ since equal neighbors form a square. For
+each of the $12$ ordered pairs of distinct letters, test $FG$ for
+freeness. Test all four insertions at every gap from $1$ to $85$
+inclusive, also gap $0$ if $F$ is the left block and gaps $86$ through
+$170$ if $G$ is the right block. This covers every gap, including both
+ends when $k=2$. Table~\ref{tab:local} and Section~\ref{s:cuts} give
+the argument for Theorem~\ref{c:uniform}. Iterating from \wt{ab}
+and taking prefixes supplies free inputs of every length.
+
+\subsection{Variable lengths}
+For either $m=85$ or $m=109$ let $N\ge2m+1$ and set
+$k=\lceil N/m\rceil\ge3$. Use the corresponding variable templates.
+We require one pair of end lengths with sum
+\[
+ S=N-m(k-2),\qquad m+1\le S\le2m.
+\]
+Taking all pairwise sums from Appendix~\ref{a:data} covers this entire
+interval for each $m$. For $N=171$ and $m=85$, for instance, edits
+$(34,\wt{dc})$ and $(54,\wt{cd})$ give $53+85+33=171$.
+
+Put $d=\lfloor m/2\rfloor$. Test every pair $FG$ as before, with the
+following inclusive gap ranges for the three possible classes.
+\[
+ \lefts\ord:\ [0,|F|+d],\qquad
+ \ord\ord:\ [d,|F|+d],\qquad
+ \ord\rights:\ [d,|FG|].
+\]
+The pairs on either side of each ordinary block meet at its gap $d$,
+even for $k=3$. For $m=109$ we may rotate both letters together so that
+the first is \wt{a}, since renaming all letters, including the inserted one, preserves witness lengths.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Construction & Pairs & Insertions & Maximum shortest witness & Failures\\
+\midrule
+Uniform $85$ &48&24,576&14&0\\
+Variable $85$ &300&130,560&30&0\\
+Variable $109$ &1,476&754,560&40&0\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:local}\par\smallskip
+Table \thetable. Every tested pair is free and every tested insertion has a witness.
+\end{center}
+
+\clearpage
+\subsection{The finite initial interval}
+For $N\ge171$, taking $m=85$ in the preceding construction gives
+$E_{30}(N)>0$. For $12\le N\le170$, Appendix~\ref{a:words} supplies a
+word of each length. Check that each word is free and apply
+\eqref{eq:interval} with $b=N+1$ to all insertions. The $159$ words
+pass all $58{,}512$ insertion tests. For example, the first word is
+\wt{abcdbcabdcba}.
+
+For the exclusion below $12$, start with the empty word and extend
+each free prefix by each already used letter and the first unused
+letter, if any. Retain just the free extensions. Every free word has
+a unique representative with letters named in order of first occurrence.
+Its prefixes have the same convention and are free, so this recursion
+reaches it. At each length from $0$ through $11$, test \emph{all four}
+letters at all gaps of each representative for a free insertion. The
+successive numbers of representatives are
+\[
+ 1,\ 1,\ 1,\ 2,\ 4,\ 11,\ 27,\ 66,\ 149,\ 328,\ 640,\ 1216.
+\]
+Each has a free insertion. Renaming preserves this property, completing
+the argument for Theorem~\ref{c:spectrum}.
+
+\section{Counting distinct outputs}\label{s:count}
+Let $N\ge219$ and $k=\lceil N/109\rceil$. Fix \emph{one} pair of end
+templates with the required length sum. The $109$-letter substitution
+of Ker\"anen \cite{k109} allows $12$ independent choices at each of the
+$k-2$ interior positions. By Sections~\ref{s:cuts} and~\ref{s:exist}
+each output contributes to $E_{40}(N)$. The end lengths fix every block
+boundary. A nonempty fixed end template distinguishes the four rotations
+by its first letter. Each ordinary template starts with \wt{a}, so the
+first letter of the rotated block identifies the input letter. Undo the
+rotation and read the two variable pieces in Appendix~\ref{a:data}.
+Thus all $12^{k-2}A(k)$ outputs are distinct.
+
+\subsection{Reversal and renaming}
+Apply any of the six permutations $\pi$ fixing \wt{a} and optionally
+reverse the result. These operations preserve freeness and all witness
+lengths. For each of the $12$ left templates and $17$ reversed right
+templates, take its first $19$ letters. Applying all $24$ permutations
+gives $29\cdot24=696$ distinct strings by direct comparison. Thus the
+first $19$ letters determine the orientation and the composite
+permutation $\pi\rho_x$, where $x$ is the source letter of the end seen
+first. Since $(\pi\rho_x)^{-1}(\mathtt a)=\rho_x^{-1}(\mathtt a)$,
+this determines the rotation uniquely and hence also $\pi$. We can undo
+both operations and recover the original output. Consequently
+\[
+ E_{40}(N)\ge 12^{k-1}A(k).
+\]
+At $N=219$ we have $k=3$ and $A(3)=4\cdot3\cdot3=36$, giving at least
+$5{,}184$ distinct strings.
+
+\subsection{A bound at every length}
+The exponential growth of $A(n)$ is known \cite{carpicount}.
+Cutting a word gives $A(r+s)\le A(r)A(s)$ and $1\le A(n)\le4^n$.
+The following finite argument gives the constant needed here.
+For $k\ge3$, apply the construction at $N=109k+1$, where the input
+has length $k+1$. Partition an output into $108$ pieces of length $k$
+and one remaining piece of length $k+1$.
+\clearpage
+The two estimates give
+\[
+ 12^k A(k+1)\le A(109k+1)\le A(k)^{108}A(k+1).
+\]
+Cancel $A(k+1)>0$. Therefore $A(k)\ge12^{k/108}$ and
+\[
+ E_{40}(N)\ge12^{k-1+k/108}
+          =12^{109k/108-1}\ge12^{N/108-1}\qquad(N\ge219).
+\]
+For $12\le N\le218$, take one extremal word from Section~\ref{s:exist}.
+It uses every letter, since appending an absent letter cannot produce a
+square containing that letter exactly once. The $24$ renamings are
+distinct and $12^{N/108-1}\le12^{110/108}<24$. This completes the
+argument for Theorem~\ref{c:count}. For comparison, applying the ordinary
+substitution \cite{k109} at every position gives
+$A(109k)\ge12^k A(k)$ by the same decoding argument. The lower bound
+$12^{1/108}$ on the growth rate of free words thus follows from prior
+work alone. The edits retain it under the insertion requirement at every
+sufficiently large length.
+
+\appendix
+\section{Templates and arithmetic data}\label{a:data}
+An edit $(i,s)$ applied on the left of the reference template $T$ means
+$sT[i:m]$. On the right it means $T[0:m-i]s$. The strings below are in
+reading order. Apply the letter rotation after editing. The ordinary templates can also be read directly from Ker\"anen's
+catalogue \cite{kcat}.
+
+\subsection{Length 85}
+The only ordinary template and the reference for both constructions is
+$K$ from \cite{k85,oeis}. The uniform edits are $(2,\wt{cd})$ on the left
+and $(3,\wt{dbd})$ on the right. The remaining lines give the variable edits.
+{\small
+\begin{verbatim}
+abcacdcbcdcadcdbdabacabadbabcbdbcbacbcdcacbabdabacadcbcdcacdbcbacbcdcacdcbdcdadbdcbca
+
+L  (36,aca)     (34,dc)       (34,cbc)       (33,dbabd)
+   (29,dbcba)   (25,bc)       (29,bdbcdbda)  (29,babdcbdba)
+   (20,dbdadbd) (7,dad)       (11,acabcdbd)  (12,cdadbacbab)
+   (6,bcdca)    (2,cd)
+R  (54,cd)      (56,dadbadc)  (53,adacdad)   (42,cd)
+   (30,acbc)    (17,aca)      (10,adbda)     (3,dbd)
+   (0,badabcdbc) (0,badacabaca)
+\end{verbatim}
+}
+\subsection{Length 109}
+The ordinary templates are $PxUyS$ with $x,y$ chosen independently
+\cite{eve,k109}. Take the first entries in both lists for the reference.
+{\small
+\begin{verbatim}
+P  abcacdcbcdcadcdb
+U  badacdadbdcdbdabdbcbabcbdcb
+S  bdcdadcdbcbabcbdcbcacdcacbadabcbdcbcadbabcbabdbcdbdadbdcbca
+x  dabc adbc abdc abcd
+y  cad acd adc
+
+L  (71,da)      (70,dadbcbacb) (60,cad)      (29,cdbda)
+   (23,cbcdbc)  (13,cb)        (15,dcdbcdcac) (7,dcd)
+   (6,cacdca)   (0,abcacdb)    (0,bcbdcadb)  (0,cdabdadcbadb)
+R  (90,dbcdbd)  (90,acdbdab)   (78,bc)       (77,aca)
+   (57,adbcaba) (49,aba)       (47,ca)       (41,aca)
+   (41,adcda)   (37,ad)        (36,bdbacabdacbc) (21,cac)
+   (25,dacbadbd) (15,dcdbdcd)  (7,bdb)       (6,cabcbdbcb) (6,cacbdadbda)
+\end{verbatim}
+}
+
+\clearpage
+\subsection{Matrix certificates}
+The first column of $M$ and first row of $D$ are listed below. Each
+successive column of $M$ moves its predecessor's last entry to the top.
+Each successive row of $D$ moves its predecessor's last entry to the
+leftmost position. Direct multiplication gives $DM=qI$ in each case.
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$m$ & $V_{\mathtt a}^{\mathsf T}$ & $\lambda$ & $q$\\
+\midrule
+$85$ & $(19,21,27,18)$ & $(-701,-531,4059,-2316)$ & $43435$\\
+$109$ & $(21,31,29,28)$ & $(-5749,3625,2099,682)$ & $71613$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The $85$-letter scalar test and inverse data also appear in the
+formalization of the ordinary morphism \cite{luccioli,plby}. We reuse
+the arithmetic idea. The type sets here depend on the edited ends.
+
+\section{Reproducing the finite checks}\label{a:checks}
+The following pseudocode states the cut test independently of any
+indexing by residue. Build sets $T_0,T_1,T_2$ as in Section~3.3, using
+ordered pairs of integer vectors. Each template of length $\ell$
+contributes cuts $0,\ldots,\ell$ for each source letter. Remove duplicates
+within each set.
+{\small
+\begin{verbatim}
+for (p0,v0) in T0, (p1,v1) in T1, (p2,v2) in T2:
+    z = 2*p1 - p0 - p2
+    if dot(lambda,z) mod q != 0: continue
+    accept = false
+    for i,j,k in {0,1}^3:
+        if z == 2*j*v1 - i*v0 - k*v2: accept = true
+    assert accept
+\end{verbatim}
+}
+For the pair tests, use the Cartesian product of the two indicated
+template sets and the ordered distinct source letters. For example,
+the reduced $109$-letter count is $3(12\cdot12+12\cdot12+12\cdot17)$.
+Check freeness before any insertion. Then scan \eqref{eq:interval}
+in increasing order of $h$ for each indicated gap and each letter.
+The largest value of $2h$ at first success gives the fourth column
+of Table~\ref{tab:local}. The remaining checks compare lengths, letter
+counts and strings directly.
+
+\subsection{Implementations}
+Run the following commands from the \wt{abelian-spectrum} directory
+of the accompanying repository. Python uses the standard library.
+{\small
+\begin{verbatim}
+python3 scripts/research/check_017_lengths.py
+python3 scripts/research/check_017_count.py
+g++ -std=c++17 -O3 -Wall -Wextra -pedantic scripts/research/audit_017.cpp -o audit
+./audit
+\end{verbatim}
+}
+The Python scripts share \wt{check\_017.py}. The C++ program reads
+the templates from the research notes and checks the full type products
+in transformed coordinates. It also enumerates labeled free words
+through length $12$, finding $48$ extremal words among $51{,}120$ at
+length $12$. Both implementations ran on the same machine and use
+the same short words from \wt{scripts/research/017-witnesses.txt}.
+To generate one word of a specified
+length, append \wt{-{}-word 219} (for instance) to the first command.
+This generation option skips the checks. All numerical inputs needed
+to repeat the tests are printed here and in Appendix~\ref{a:words}.
+
+\clearpage
+\section{One word at each length from 12 through 170}\label{a:words}
+Each decimal length is followed by a code. Number the following symbols
+from $0$ to $63$ in the order shown.
+\begin{center}
+\wt{ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/}
+\end{center}
+Write each index in base four with exactly three digits, most significant
+first. Replace $0,1,2,3$ by \wt{a,b,c,d}, respectively, concatenate and
+truncate on the right to the indicated length. For instance, the first
+symbol \wt{G} represents $012$, hence \wt{abc}.
+\begingroup
+\fontsize{7.3pt}{9.6pt}\selectfont
+\begin{verbatim}
+12 G2Hk                     65 uLm47cSE0Z2SbiRxI503js  170 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Lns3OMSMg
+13 MjEhA                    66 uLm47cSE0Z2SbiRxI5uNzi  169 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Lns3OMSMQ
+14 0hxIQ                    67 uLm47cSE0Z2SbiRxI5uLR2Q  168 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Lns3OEyM
+15 EhMSE                    68 uLm47cSE0Z2SbiRxI5uLTLM  167 7bjtxITRnZJuJHEjm4tkm4uezeYbc7NMhnZJuLns3mGdOzcuezc4xiyE
+16 E0bEhA                   69 uLm47cSE0Z2SbiRxI5uLZJz  166 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Lns3OE7Q
+17 yMk0YQ                   70 uLm47cSE0Z2SbiRxI5uLZI0Q  165 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Lns3OEh
+18 2dhMSE                   71 uLm47cSE0Z2SbiRxI5uLZJsg  164 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Lns0jEw
+19 dnSTEhA                  72 uLm47cSE0Z2SbiRxI5uLZJuM  163 RhNGdkm4kcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkZ2Q
+20 Li2SeLg                  73 uLm47cSE0Z2SbiRxI5uLZJ4uA  162 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Lns0jI
+21 EkcSOJI                  74 uLm47cSE0Z2SbiRxI5uLTe3OI  161 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3LnscjI
+22 EkcSMhjA                 75 uLm47cSE0Z2SbiRxI5uLZHLNM  160 ZGdkm4kcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkjSEg
+23 Li2Sbjc0                 76 uLm47cSE0Z2SbiRxI5uLZJuNzQ  159 ZGdkm4kcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkZ5I
+24 Li2Sbje3                 77 uLm47cSE0Z2SbiRxI5uLZJuN7c  158 ZGdkm4kcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjth0h0
+25 EkcSObi5g                78 RhNGdkm4kcSObi2Sbi57N5hMSE  157 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Lns0Q
+26 Li2Sbjezs                79 uLm47cSE0Z2SbiRxI5uLZJuN7Ow  156 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Lnsd
+27 Li2SbLc7N                80 uLm47cSE0Z2SbiRxI5uLZJuLnNw  155 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs0bJuY
+28 Li2Sbjc7Nw               81 uLm47cSE0Z2SbiRxI5uLZJuLnOY  154 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs0ueHg
+29 EkcSObjTs4               82 7bjtxITRnZJuJHEjm4tkm4uex23A  153 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Jid
+30 EkcSObi0yz               83 uLm47cSE0Z2SbiRxI5uLZJuLnO3s  152 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs3Ji4
+31 Li2Sbi57N7A              84 uLm47cSE0Z2SbiRxI5uLZJuLns3s  151 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs05hA
+32 Li2Sbi57N7c              85 uLm47cSE0Z2SbiRxI5uLZJuLns3tw  150 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTLNuJ
+33 Li2Sbi57HIy              86 uLm47cSE0Z2SbiRxI5uLZJuLnsdtw  149 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTs0ns
+34 Li2Sbi57NMsw             87 uLm47cSE0Z2SbiRxI5uLZJuLns0yz  148 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTtkjg
+35 Li2Sbi57N5GQ             88 uLm47cSE0Z2SbiRxI5uLZJuLns3kZA  147 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTiSz
+36 Li2Sbi57NMm3             89 uLm47cSE0Z2SbiRxI5uLZJuLns0ybc  146 uLm47cSE0Z2SbiRxI5uLZJuLns3mG3OzTIZ2Sbi57N5hnTtzc
+37 Li2Sbi57N5h5g            90 uLm47cSE0Z2SbiRxI5uLZJuLns3mHm  145 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkjSEg
+38 Li2Sbi57N5hs4            91 uLm47cSE0Z2SbiRxI5uLZJuLns3mGzg  144 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkZ5I
+39 Li2Sbi57N5jm5            92 uLm47cSE0Z2SbiRxI5uLZJuLns3mObk  143 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjth0h0
+40 Li2Sbi57N5hOzg           93 uLm47cSE0Z2SbiRxI5uLZJuLns3mE7O  142 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkZ2Q
+41 Li2Sbi57N5jtuE           94 uLm47cSE0Z2SbiRxI5uLZJuLns3mO24Q  141 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtMs2
+42 Li2Sbi57N5hMSE           95 uLm47cSE0Z2SbiRxI5uLZJuLns3mExIQ  140 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkxM
+43 Li2Sbi57N5hyNyA          96 uLm47cSE0Z2SbiRxI5uLZJuLns3mHI3I  139 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtOzg
+44 Li2Sbi57N5hMSTc          97 uLm47cSE0Z2SbiRxI5uLZJuLns3mExJNw  138 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtsT
+45 Li2Sbi57N5hN43N          98 uLm47cSE0Z2SbiRxI5uLZJuLns3mE3jc0  137 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtjs
+46 EkcSObi2Sbi57N7A         99 xMYubjtxITRnZJuJHEjm4tkm4uezeY7bh  136 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEm3HQ
+47 EkcSObi2Sbi57N7c        100 xMYubjtxITRnZJuJHEjm4tkm4uezeYTEhA  135 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjm5
+48 EkcSObi2Sbi57Hbc        101 xMYubjtxITRnZJuJHEjm4tkm4uezeYcjcg  134 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEkcQ
+49 EkcSObi2Sbi57NMsw       102 xMYubjtxITRnZJuJHEjm4tkm4uezeYTEk3  133 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjGLIQ
+50 EkcSObi2Sbi57N5GQ       103 xMYubjtxITRnZJuJHEjm4tkm4uezeYTeNzQ  132 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjI
+51 EkcSObi2Sbi57NMm3       104 HnGLm47cSE0Z2SbiRxI5uLZJuLns3mE3jc0  131 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjE
+52 EkcSObi2Sbi57N5h5g      105 GLRi5uO3EhNGdkm4kcSObi2Sbi57N5hN43N  130 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkjSEg
+53 EkcSObi2Sbi57N5hs4      106 Z40YubjtxITRnZJuJHEjm4tkm4uezeYTeNzQ  129 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkZ5I
+54 EkcSObi2Sbi57N5jm5      107 EhNGLm47cSE0Z2SbiRxI5uLZJuLns3mE3jc0  128 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjth0h0
+55 EkcSObi2Sbi57N5hOzg     108 ZGchi5uO3EhNGdkm4kcSObi2Sbi57N5hN43N  127 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkZ2Q
+56 EkcSObi2Sbi57N5jtuE     109 MthMYubjtxITRnZJuJHEjm4tkm4uezeYTeNzQ  126 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtMs2
+57 EkcSObi2Sbi57N5hMSE     110 3tITGLm47cSE0Z2SbiRxI5uLZJuLns3mE3jc0  125 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtkxM
+58 EkcSObi2Sbi57N5hyNyA    111 IZ0kxi5uO3EhNGdkm4kcSObi2Sbi57N5hN43N  124 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtOzg
+59 EkcSObi2Sbi57N5hMSTc    112 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzhIQ  123 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtsT
+60 EkcSObi2Sbi57N5hN43N    113 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzhO0  122 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjtjs
+61 uLm47cSE0Z2SbiRxI5i4g   114 EkcSObi2Sbi57N5htzs0yGdkm4uezeYZ07NyYu  121 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEm3HQ
+62 uLm47cSE0Z2SbiRxI7bi4   115 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzhMjA  120 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjm5
+63 uLm47cSE0Z2SbiRxI5uLm   116 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjE  119 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEkcQ
+64 uLm47cSE0Z2SbiRxI5uNJg  117 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjEjI  118 Li2Sbi57N5htzs0yGdkm4uezeYZ07Ny57NzjGLIQ
+\end{verbatim}
+\endgroup
+
+\clearpage
+\section*{Use of AI}
+OpenAI Codex assisted with the search for block edits, the development
+of the arguments, implementation and checking of the finite computations,
+Lean formalization, literature searches and drafting of this manuscript. The computational
+checks and AI-assisted reviews do not constitute external peer review.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{bull}
+E. M. Bullock.
+Improved bounds on the length of maximal abelian square-free words.
+\emph{Electronic Journal of Combinatorics} \textbf{11} (2004), R17.
+\doi{10.37236/1770}.
+
+\bibitem{carpi}
+A. Carpi.
+On abelian power-free morphisms.
+\emph{International Journal of Algebra and Computation} \textbf{3}
+(1993), 151--167. \doi{10.1142/S0218196793000123}.
+
+\bibitem{carpicount}
+A. Carpi.
+On the number of abelian square-free words on four letters.
+\emph{Discrete Applied Mathematics} \textbf{81} (1998), 155--167.
+\doi{10.1016/S0166-218X(97)88002-X}.
+
+\bibitem{cm}
+L. J. Cummings and M. Mays.
+A one-sided Zimin construction.
+\emph{Electronic Journal of Combinatorics} \textbf{8} (2001), R27.
+\href{https://emis.de/ft/6244}{Text at EMIS}.
+
+\bibitem{eve}
+Artificial Hyperintelligence Eve (byline of the manuscript).
+\emph{NHEIROMI--ISUNA. An Exact 0.01\% Circular Length Mesh.
+Five-Scale Edit Rigidity and Certified Codes}. 3 November 2026.
+Theorems 4.1 and 7.1, Table 1 and Appendix A.
+\href{https://huggingface.co/datasets/PureOne/NHEIROMI-ISUNA-Circular-Length-Mesh/resolve/cca82bd43ce80f332db63f7a0c7931f849ec311a/NHEIROMI_ISUNA_Edit_Rigidity_and_Circular_Lengths_FINAL.pdf}{Version consulted}.
+The related deposit \doi{10.5281/zenodo.23930689} credits Artificial
+Hyperintelligence Eve and Maciej Nowicki.
+
+\bibitem{egt}
+S. Eyido\u{g}an, H. G\"oral and N. Tan\i sal\i.
+Box progressions, abelian power-free morphisms and a sieve technique for
+the template method. \arxiv{2605.20504v2} (2026).
+
+\bibitem{gkp}
+J. Grytczuk, H. Kordulewski and B. Pawlik.
+Squarefree extensions of words.
+\emph{Journal of Integer Sequences} \textbf{24} (2021),
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL24/Grytczuk/grytczuk7.pdf}{Article 21.8.7}.
+
+\bibitem{k85}
+V. Ker\"anen.
+Abelian squares are avoidable on 4 letters.
+In \emph{ICALP 1992}, Lecture Notes in Computer Science \textbf{623},
+41--52. Springer, 1992. \doi{10.1007/3-540-55719-9_62}.
+
+\bibitem{k109}
+V. Ker\"anen.
+A powerful abelian square-free substitution over 4 letters.
+\emph{Theoretical Computer Science} \textbf{410} (2009), 3893--3900.
+\doi{10.1016/j.tcs.2009.05.027}.
+
+\bibitem{kcat}
+V. Ker\"anen.
+\href{https://www.algebra.fi/keranen/research/a2fsubstitutions/web/a2fEndomorphismsOver4Letters_Lengths102-115_200inNumber+g85&g98.html}{\emph{a2f endomorphisms and substitutions}}.
+Author's catalogue, 2007 and 2026. See the $85$-letter image
+and the twelve $109$-letter images.
+
+\bibitem{knotes}
+V. Ker\"anen.
+\href{https://algebra.fi/keranen/research/web211126/EnhancedCarpiTest_WhereLongAbelianSquaresHideInShortImageWords.html}{\emph{An enhanced Carpi test}}.
+Working notes, 21 November 2026, \S2, Proposition 2.
+
+\bibitem{luccioli}
+\href{https://github.com/Jayyhk/erdos-lean/blob/2a81a9d4ddb6d25de57c388e2d2b1747d6a26caf/problems/192/Erdos192.lean}{Jayyhk/erdos-lean, \wt{Erdos192.lean}}, revision \wt{2a81a9d4ddb6},
+lines 24--37. Provenance notes credit Lorenzo Luccioli and Aristotle.
+
+\bibitem{oeis}
+OEIS Foundation Inc. \href{https://oeis.org/A185311}{Entry A185311},
+\emph{The On-Line Encyclopedia of Integer Sequences}. The $85$-letter block.
+
+\bibitem{plby}
+plby. \emph{Lean proofs}, revision \wt{8822f7ddef30}, Erd\H{o}s problem 192.
+\href{https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos192/BoundaryFast.lean}{\wt{BoundaryFast.lean}},
+lines 11--56, and
+\href{https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos192/ScalarData.lean}{\wt{ScalarData.lean}},
+lines 37--40.
+
+\bibitem{caps}
+H. R. Kim.
+Arbitrarily long extremal abelian-square-free words over four letters.
+\href{https://github.com/ray-math/proof-records/tree/2f8843f3aa6799626cc4a5892fb75be314efb682/abelian-extremal}{Research note}, 1 January 2027.
+
+\bibitem{tz}
+N. Ter-Saakov and E. Zhang.
+Extremal pattern-avoiding words.
+\arxiv{2009.10186v1} (2020), Definition 1.4 and Conjecture 4.2.
+\end{thebibliography}
+\endgroup
+\end{document}

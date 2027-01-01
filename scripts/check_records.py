@@ -42,7 +42,7 @@ def check_receipt(receipt):
 
 def main():
     check_index()
-    for name in ("sharp-matching", "binary-flats"):
+    for name in ("sharp-matching", "binary-flats", "abelian-spectrum"):
         check_preprint(name)
     print("Index links and preprint checksums OK")
     for name in ("erdos1011-41", "erdos1011-42", "erdos1011-43"):
