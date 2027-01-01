@@ -48,6 +48,7 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | A158993 | Completeness of the zeroless digit-$\varphi$ list: exactly fifteen values | 30 Dec 2026 | [Record](a158993/README.md) |
 | A250030 | Ianakiev's Conjecture 2: for $n>5$, $n$ does not divide $S(n)$ except $n=8,9$ | 29 Dec 2026 | [Record](a250030/README.md) |
 | A275288 | Five power conjectures proved: $a(2^n)=3\cdot2^n$, $a(3^n)=2\cdot3^n$, $a(5^n)=4\cdot5^n$, $a(6^n)=6^n$, $a(7^n)=4\cdot7^n$ | 31 Dec 2026 | [Record](a275288/README.md) |
+| A295433 | Linear-form divisibilities $6n-1$, $12n-1$, $8n+1$ with sharp constants 35 and 95095 | 31 Dec 2026 | [Record](a295433/README.md) |
 | A285487 | $\limsup a(n)/n\le1$ (upper half of the conjecture $a(n)\sim n$ only) | 30 Dec 2026 | [Record](a285487/README.md) |
 | A307091 | Supercongruence $a(np^r)\equiv a(np^{r-1})\pmod{p^{2r}}$ for the alternating sum of squared binomial coefficients, all primes $p\ge3$ | 30 Dec 2026 | [Record](a307091/README.md) |
 | A307740 | Every multiply-perfect number is a term: $k\mid\operatorname{lcm}(\tau(k),\sigma(k))$ | 30 Dec 2026 | [Record](a307740/README.md) |
