@@ -85,6 +85,12 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | Extremal abelian squares | Infinitely many extremal abelian-square-free words over four letters (Ter-Saakov–Zhang Conjecture 4.2) | 1 Jan 2027 | [Record](abelian-extremal/README.md) |
 | Liang–Wu path isolation | Counterexample at $k=25$ (also $k=26,27$): twice-subdivided GP(8,3) has $\iota(G,P_{25})\ge5>144/29$; remaining open range $9\le k\le24$ | 1 Jan 2027 | [Record](liang-wu-k25/README.md) |
 
+| A086552 | Part (2) of the conjecture is false: least $x$ with $\tau(x)/\tau(x-1)=17$ is $x=983040$, but $x-1=241\cdot4079$ is composite | 1 Jan 2027 | [Record](a086552/README.md) |
+
+| A349890 | Triangle is a permutation of the positive integers; stated recurrence also proved | 1 Jan 2027 | [Record](a349890/README.md) |
+
+| A365028 | Two parameterised binomial-sum identities proved in stronger arbitrary-parameter form (supercongruence not addressed) | 1 Jan 2027 | [Record](a365028/README.md) |
+
 Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
 ## Checking the files
