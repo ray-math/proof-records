@@ -74,6 +74,8 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | vote-tower | Vote-number odd power sums: new slice $r\ge9$, uniform odd $r\ge3$ | 30 Dec 2026 | [Record](vote-tower/README.md) |
 | σ(n)=aφ(n), ω=5 | Squarefree with exactly five prime factors: 40 solutions for $a=2$, 27 for $a=3$ | 31 Dec 2026 | [Record](sigma-omega5/README.md) |
 | σ(n)=aφ(n), ω=6 | Squarefree with exactly six prime factors: 557 solutions for $a=2$, 276 for $a=3$ | 31 Dec 2026 | [Record](sigma-omega6/README.md) |
+| rich lines | $3n+4$ lines through at least $n$ of $n^2$ points for every even $n\ge6$, and $\liminf T_n(n^2)/n\ge3.05$ (hand proof + exact computation; no human refereeing, Lean only for $n=32$, even $n\le200$, and large-$n$ $3.01n$) | 1 Jan 2027 | [Record](rich-lines/README.md) |
+| Extremal abelian squares | Infinitely many extremal abelian-square-free words over four letters (Ter-Saakov–Zhang Conjecture 4.2) | 1 Jan 2027 | [Record](abelian-extremal/README.md) |
 
 Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
