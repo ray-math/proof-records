@@ -1,0 +1,35 @@
+{
+  "challenge_sha256": "1d685aeb17bb0348b02b4be8894c499f89538b0dac988cad722c8cf7a64efa7c",
+  "checks": {
+    "con-leche": [
+      "ProofLab.Claims.abelian_expansion",
+      "ProofLab.Claims.abelian_growth",
+      "ProofLab.Claims.abelian_iteration",
+      "ProofLab.Claims.abelian_lengths",
+      "ProofLab.Claims.abelian_short_growth",
+      "ProofLab.Claims.abelian_short_lengths",
+      "ProofLab.Claims.abelian_unbounded"
+    ],
+    "con-ron": [
+      "ProofLab.Claims.abelian_expansion",
+      "ProofLab.Claims.abelian_growth",
+      "ProofLab.Claims.abelian_iteration",
+      "ProofLab.Claims.abelian_lengths",
+      "ProofLab.Claims.abelian_short_growth",
+      "ProofLab.Claims.abelian_short_lengths",
+      "ProofLab.Claims.abelian_unbounded"
+    ]
+  },
+  "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "reference_manifest_sha256": "9884dbceb100f371f44d44dc610b909f350410ead22137ce3639067f21fffd08",
+  "solution_sha256": "e91d70017c2bf93cd8ab8724d98695564e9a1a85570fc04086e4e753b9c0c44b",
+  "targets": [
+    "ProofLab.Claims.abelian_unbounded",
+    "ProofLab.Claims.abelian_expansion",
+    "ProofLab.Claims.abelian_iteration",
+    "ProofLab.Claims.abelian_lengths",
+    "ProofLab.Claims.abelian_short_lengths",
+    "ProofLab.Claims.abelian_growth",
+    "ProofLab.Claims.abelian_short_growth"
+  ]
+}

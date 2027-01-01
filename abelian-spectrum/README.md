@@ -41,7 +41,7 @@ lake exe cache get
 LEAN_NUM_THREADS=1 python3 verification/check.py
 ```
 
-The script builds large certificate modules in sequence to limit memory use. It audits the library for axioms beyond propositional extensionality, classical choice and quotient soundness. It compiles the seven deliberately blank targets in isolation and compares the proof export against them using both con-leche and con-ron. No proof in the library imports the blank targets. Check the final list of seven names from each tool. These checks do not certify that a formal statement matches its mathematical interpretation.
+The script builds large certificate modules in sequence to limit memory use. It audits the library for axioms beyond propositional extensionality, classical choice and quotient soundness. It compiles the seven deliberately blank targets in isolation and compares the proof export against them using both con-leche and con-ron. No proof in the library imports the blank targets. The [verification report](lean/verification/report.json) lists all seven names accepted by each tool and the export hashes from one machine. The two tools shared the host and Lean installation. These checks do not certify that a formal statement matches its mathematical interpretation.
 
 ### Finite checks and word generator
 
