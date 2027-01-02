@@ -83,8 +83,9 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 | σ(n)=aφ(n), ω=6 | Squarefree with exactly six prime factors: 557 solutions for $a=2$, 276 for $a=3$ | 31 Dec 2026 | [Record](sigma-omega6/README.md) |
 | rich lines | $3n+4$ lines through at least $n$ of $n^2$ points for every even $n\ge6$, and $\liminf T_n(n^2)/n\ge3.05$ (hand proof + exact computation; no human refereeing, Lean only for $n=32$, even $n\le200$, and large-$n$ $3.01n$) | 1 Jan 2027 | [Record](rich-lines/README.md) |
 | Extremal abelian squares | Infinitely many extremal abelian-square-free words over four letters (Ter-Saakov–Zhang Conjecture 4.2) | 1 Jan 2027 | [Record](abelian-extremal/README.md) |
-| Liang–Wu path isolation | Counterexample at $k=25$ (also $k=26,27$): twice-subdivided GP(8,3) has $\iota(G,P_{25})\ge5>144/29$; remaining open range $9\le k\le24$ | 1 Jan 2027 | [Record](liang-wu-k25/README.md) |
-| Liang–Wu path isolation | Counterexample at $k=24$: non-uniformly subdivided GP(7,2) has $\iota(G,P_{24})=5>138/28$; remaining open range $9\le k\le23$ | 2 Jan 2027 | [Record](liang-wu-k24/README.md) |
+| Liang–Wu path isolation | Counterexample at $k=25$ (also $k=26,27$): twice-subdivided GP(8,3) has $\iota(G,P_{25})\ge5>144/29$; remaining open range then $9\le k\le24$ | 1 Jan 2027 | [Record](liang-wu-k25/README.md) |
+| Liang–Wu path isolation | Counterexample at $k=24$: non-uniformly subdivided GP(7,2) has $\iota(G,P_{24})=5>138/28$; remaining open range then $9\le k\le23$ | 2 Jan 2027 | [Record](liang-wu-k24/README.md) |
+| Liang–Wu path isolation | Conjecture holds at $k=9$: every connected graph $G\not\cong C_{12}$ has $\iota(G,P_9)\le 2m/13$; remaining open range $10\le k\le23$ | 2 Jan 2027 | [Record](liang-wu-k9/README.md) |
 
 | A086552 | Part (2) of the conjecture is false: least $x$ with $\tau(x)/\tau(x-1)=17$ is $x=983040$, but $x-1=241\cdot4079$ is composite | 1 Jan 2027 | [Record](a086552/README.md) |
 
