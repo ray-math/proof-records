@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173E56}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Symmetric 2-plex partitions for abelian groups with elementary abelian Sylow 2-subgroups},
+ pdfauthor={Hoechang Ray Kim},pdfsubject={Preprint v1}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}HOECHANG RAY KIM}
+\fancyhead[R]{\small\sffamily\color{ink}SYMMETRIC 2-PLEX PARTITIONS}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint v1 \enspace / \enspace 2 January 2027}
+\fancyfoot[R]{\sffamily\thepage}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Symmetric 2-plex partitions for abelian groups\\[3pt] with elementary abelian Sylow 2-subgroups\par}
+\vspace{9pt}
+{\large Hoechang Ray Kim\par}
+\vspace{5pt}
+{\small\itshape Preprint v1 $\cdot$ 2 January 2027 $\cdot$ Not peer reviewed}
+\end{center}
+\begin{abstract}
+A symmetric 2-plex in the addition table of a finite abelian group is a set of cells, closed under transposition, that meets every row, every column and every symbol exactly twice. Cavenagh and Wanless conjecture that the addition table of an abelian group of even order can be partitioned into symmetric 2-plexes, except for the elementary abelian 2-groups of order at least four and the cyclic groups of orders 4, 6 and 8. We give such a partition for every abelian group whose Sylow 2-subgroup is elementary abelian of order at least four and which is not itself a 2-group. If the order of the group is divisible by 3, 5 or 7, this already follows from the results of Cavenagh and Wanless. The new cases are those in which every odd prime factor of the order is at least 11. The proof fills a narrow band around the block diagonal by repeating a few small tables, which we print in full, and fills the rest of the addition table with transversals.
+\end{abstract}
+
+\sect{The result}
+All groups are finite and abelian, written additively. The \emph{addition table} $L(G)$ has the cells $(x,y)\in G\times G$, and the cell $(x,y)$ contains the symbol $x+y$. A \emph{$2$-plex} is a set of cells that contains exactly two cells in each row, two in each column and two with each symbol. It is \emph{symmetric} if it contains $(y,x)$ whenever it contains $(x,y)$. A \emph{partition} of $L(G)$ is a partition of all its cells. For $\Z_2$ the whole table is one symmetric 2-plex.
+
+Cavenagh and Wanless \cite{CW} relate partitions of symmetric Latin squares into symmetric 2-plexes to balanced tournament designs, and make the following conjecture.
+
+\medskip
+\noindent\textbf{Conjecture} (\cite[Conjecture 2]{CW}). \emph{For abelian groups $G$ of even order, $L(G)$ has a partition into symmetric 2-plexes unless $G$ is elementary abelian (other than $\Z_2$) or $G\in\{\Z_4,\Z_6,\Z_8\}$.}
+\medskip
+
+\noindent They show that if $G$ is an elementary abelian 2-group of order at least four, then $L(G)$ does not contain even one symmetric 2-plex \cite[Theorem 15]{CW}. We prove the following.
+
+\begin{theorem}\label{main}
+Let $G$ be a finite abelian group whose Sylow $2$-subgroup is elementary abelian of order at least four. If $G$ is not a $2$-group, then $L(G)$ has a partition into symmetric $2$-plexes.
+\end{theorem}
+
+\noindent\textbf{What is new.} Part of Theorem \ref{main} is already contained in \cite{CW}. For $p\in\{3,5,7\}$ that paper gives a partition of $L(\Z_2\times\Z_{2p})$ into symmetric 2-plexes each of which splits into two symmetric diagonals, where a \emph{diagonal} is a set of cells with exactly one cell in each row and each column. Its Lemma 25 carries this property from $H$ to $H\times\Z_2$, and its Lemma 24 then passes from a subgroup $H$ of even order to any abelian group containing $H$ with odd index. Both lemmas also ask for a partition of $L(H)$ into transversals, which exists here by the Hall--Paige theorem \cite[Theorem 1]{CW}. Starting from $H=\Z_2\times\Z_{2p}$, this proves Theorem \ref{main} whenever $|G|$ is divisible by 3, 5 or 7. The cases that this leaves, and that are new here, are those in which \emph{every odd prime factor of $|G|$ is at least} 11. The smallest is $\Z_2\times\Z_{22}$, of order 44. Our proof does not use this division into cases, and it is self-contained.
+
+\smallskip
+\noindent\textbf{What remains.} A public manuscript of Kelvin Research \cite{K}, dated 1 January 2027, gives a proof of the conjecture when the Sylow 2-subgroup is neither cyclic nor elementary abelian. It also uses \cite[Lemma 24]{CW}. Its method, an index-two extension that controls symbol counts, is different from ours. If that manuscript is correct, then together with Theorem \ref{main} and \cite[Theorem 15]{CW} it settles the conjecture for all $G$ whose Sylow 2-subgroup is not cyclic. We have read \cite{K} and found no error, but it is not peer reviewed and nothing below depends on it. This leaves the groups whose Sylow 2-subgroup is cyclic. We do not treat them, and at the date of this version we know of no proof that covers all of them. Partial results exist. For example, \cite[Theorem 17]{CW} turns a skew starter in $\Z_v$ into a partition of $L(\Z_{2v})$. Huang, Wang, Feng and Liu \cite[Theorem 1.1]{H} state that for $v\ge3$ such starters exist exactly when $v>5$ and $\gcd(v,6)=1$. We have not checked their proof, and we do not use the result.
+
+\smallskip
+\noindent\textbf{Idea of the proof.} Write $G=K\times\Z_n\times R$, where $K$ is an elementary abelian 2-group, $n\ge3$ is odd and $|R|$ is odd. The table $L(K\times\Z_n)$ is an $n\times n$ array of blocks, each of size $|K|\times|K|$. Blocks off the diagonal are easy, because $L(K)$ splits into transversals. The blocks on the diagonal are copies of $L(K)$, which contains no symmetric 2-plex at all, so they have to be completed by cells from elsewhere. We add one transversal from each block next to the diagonal. The resulting band can be coloured with $|K|/2+1$ colours using only local conditions, and this is done by hand-checkable tables for $|K|=4$ and $|K|=8$. Two extension lemmas give the general case.
+
+\sect{Two-plexes from transversals, and two extensions}
+A \emph{complete mapping} of $H$ is a bijection $\theta:H\to H$ for which $x\mapsto x+\theta(x)$ is also a bijection. For each $c\in H$ the cells $(x,\theta(x)+c)$ then form a \emph{transversal} $T_c$ of $L(H)$, meaning one cell in each row, in each column and with each symbol. The transversals $T_c$, $c\in H$, partition $L(H)$.
+
+If $\theta_i$ is a complete mapping of $H_i$ for $i=1,2$, then $(x_1,x_2)\mapsto(\theta_1(x_1),\theta_2(x_2))$ is one of $H_1\times H_2$. If $|A|$ is odd, then doubling is a bijection of $A$, so the identity is a complete mapping. If $K$ is elementary abelian of order $2^m\ge4$, identify it with the additive group of the field $\F_{2^m}$ and choose $\omega\in\F_{2^m}\setminus\{0,1\}$. Then $x\mapsto\omega x$ is a complete mapping, since $\omega$ and $1+\omega$ are nonzero. Hence every group $K\times A$ with $K$ elementary abelian of order $2^m\ge 4$ and $|A|$ odd has a complete mapping.
+
+In a symmetric set of cells the count in a column equals the count in the corresponding row. So for symmetric sets we only count rows and symbols.
+
+\begin{lemma}\label{trans}
+Let $\theta$ be a complete mapping of $H$, let $A$ have odd order, and let $d\in A$ with $d\neq0$. For $c\in H$ let $P_{d,c}$ consist of the cells
+\[
+ \big((h,u),\,(\theta(h)+c,\,u+d)\big)\qquad(h\in H,\ u\in A)
+\]
+of $L(H\times A)$ and their transposes. Each $P_{d,c}$ is a symmetric $2$-plex. For fixed $d$, the sets $P_{d,c}$, $c\in H$, partition the cells $((x,u),(y,v))$ with $v-u\in\{d,-d\}$.
+\end{lemma}
+\begin{proof}
+Since $|A|$ is odd, $d\ne-d$. So a listed cell, with $v-u=d$, is never the transpose of a listed cell. Row $(x,u)$ contains one listed cell, with $h=x$. It contains one transpose, from the listed cell in column $(x,u)$, where $h$ is determined by $\theta(h)+c=x$. Now take a symbol $(e,w)$. A listed cell has this symbol when $h+\theta(h)=e-c$ and $2u=w-d$, which has exactly one solution $(h,u)$. Its transpose is the second cell with this symbol. Finally, a cell $((x,u),(y,v))$ with $v-u=d$ is a listed cell of $P_{d,c}$ for exactly one $c$, namely $c=y-\theta(x)$, and transposition gives the cells with $v-u=-d$.
+\end{proof}
+
+\begin{lemma}[Odd extension]\label{odd}
+Suppose $H$ has a complete mapping and $L(H)$ has a partition into symmetric $2$-plexes. If $|A|$ is odd, then $L(H\times A)$ has a partition into symmetric $2$-plexes.
+\end{lemma}
+\begin{proof}
+For each 2-plex $P$ of the partition of $L(H)$ take the cells $((x,u),(y,u))$ with $(x,y)\in P$ and $u\in A$. This set is symmetric and has two cells in each row. A symbol $(e,w)$ forces $2u=w$, which determines $u$, and then there are two choices for $(x,y)\in P$. These sets cover the cells with $u=v$. Choose one element from each pair $\{d,-d\}$ of nonzero elements of $A$, and use Lemma \ref{trans} for the chosen $d$ and all $c\in H$ to cover the other cells.
+\end{proof}
+
+This is the direct product case of \cite[Lemma 24]{CW}. The next lemma adjoins $\Z_2^2$ in one step. By contrast, \cite[Lemma 25]{CW} adjoins $\Z_2$ but requires each 2-plex to split into two symmetric diagonals. Lemma \ref{klein} has no such requirement.
+
+\begin{lemma}[Adjoining $\Z_2^2$]\label{klein}
+Suppose $|H|$ is even, $H$ has a complete mapping and $L(H)$ has a partition into symmetric $2$-plexes. Then $L(H\times\Z_2^2)$ has a partition into symmetric $2$-plexes.
+\end{lemma}
+\begin{proof}
+Let $|H|=2r$ and $V=\Z_2^2$. Each 2-plex has $2|H|$ cells, so the partition of $L(H)$ consists of $r$ plexes $P_1,\dots,P_r$. Let $T_c$, $c\in H$, be the transversals above. For $u,v\in V$ call the cells $((x,u),(y,v))$ the \emph{block} $(u,v)$, and identify it with $L(H)$ through $(x,y)$.
+
+For each 2-element subset $\{u,v\}$ of $V$ there are two elements $j\in V\setminus\{u,v\}$, so there are $2r=|H|$ pairs $(i,j)$ with $1\le i\le r$ and $j\in V\setminus\{u,v\}$. Fix a bijection from these pairs to the transversals $T_c$, and fix an order of $u$ and $v$.
+
+For $1\le i\le r$ and $j\in V$ let $Q_{i,j}$ consist of $P_i$ in the block $(j,j)$ and, for each of the three 2-element subsets $\{u,v\}$ of $V\setminus\{j\}$, the transversal assigned to $(i,j)$ in the block $(u,v)$ together with its transpose in the block $(v,u)$. Here $u$ comes before $v$ in the chosen order. By construction the sets $Q_{i,j}$ are symmetric and partition $L(H\times V)$.
+
+Row $(x,j)$ has two cells in $Q_{i,j}$, both from $P_i$. For $u\neq j$, row $(x,u)$ has one cell in each of the two blocks $(u,v)$ with $v\in V\setminus\{j,u\}$. For a symbol $(e,w)$, the relevant blocks are $(u,u+w)$. If $w=0$, only the block $(j,j)$ is used, and $P_i$ gives two cells. If $w\neq0$, the set $V$ splits into two pairs $\{u,u+w\}$. One of them contains $j$ and contributes nothing. The other contributes a transversal and its transpose, hence two cells with the symbol.
+\end{proof}
+
+\sect{The band}\label{band}
+It remains to treat $K\times\Z_n$ for $K=\Z_2^2$ and $K=\Z_2^3$.
+
+\begin{proposition}\label{base}
+Let $K$ be $\Z_2^2$ or $\Z_2^3$ and let $n\ge3$ be odd. Then $L(K\times\Z_n)$ has a partition into symmetric $2$-plexes.
+\end{proposition}
+
+Let $g$ be a complete mapping of $K$ with $g(0)=0$. Every $d\neq 0$ in $\Z_n$ is $\pm d'$ for exactly one $d'\in\{1,\dots,\frac{n-1}2\}$. We use the 2-plexes $P_{d,c}$ of Lemma \ref{trans}, formed with $\theta=g$, for all $d\in\{1,\dots,\frac{n-1}2\}$ and $c\in K$ \emph{except} $(d,c)=(1,0)$. The cells not covered by them form the \emph{band}. It consists of
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item the \emph{diagonal cells} $((a,v),(b,v))$ with $a,b\in K$ and $v\in\Z_n$, and
+\item the \emph{link cells} $((a,v),(g(a),v+1))$ with $a\in K$ and $v\in\Z_n$, and their transposes.
+\end{itemize}
+We must partition the band into symmetric 2-plexes. Since $n\ge3$, the elements $v$, $v+1$ and $v-1$ are distinct, so each row meets the band in $|K|+2$ cells. Hence we need $r=|K|/2+1$ plexes. We describe them by colouring the band with the $r$ colours $0,1,\dots,r-1$.
+
+\medskip
+\noindent\textbf{Slots.} Put a band cell in \emph{slot} $t\in\Z_n$ if the second coordinate of its symbol is $t$. Since $n$ is odd, slot $t$ contains exactly one diagonal block, the one with $v=t/2$, and the link cells between $v=(t-1)/2$ and $v+1=(t+1)/2$, with their transposes. Here division by 2 is in $\Z_n$. We choose for each $t$ a symmetric table $D_t:K\times K\to\{0,\dots,r-1\}$ and a function $\ell_t:K\to\{0,\dots,r-1\}$, and colour
+\[
+ \big((a,\tfrac t2),(b,\tfrac t2)\big)\ \text{with } D_t(a,b),\qquad
+ \big((a,\tfrac{t-1}2),(g(a),\tfrac{t+1}2)\big)\ \text{and its transpose with } \ell_t(a).
+\]
+This colouring is symmetric. We now read off what the other two conditions mean.
+
+\emph{Rows.} Consider row $(a,v)$ and put $t=2v$. Its band cells are the $|K|$ diagonal cells, in slot $t$ with colours $D_t(a,b)$, the link cell to $(g(a),v+1)$, in slot $t+1$ with colour $\ell_{t+1}(a)$, and the transposed link cell to $(g^{-1}(a),v-1)$, in slot $t-1$ with colour $\ell_{t-1}(g^{-1}(a))$.
+
+\emph{Symbols.} Consider the symbol $(e,t)$. Its diagonal cells have colours $D_t(a,b)$ with $a+b=e$. There is exactly one $a_e\in K$ with $a_e+g(a_e)=e$, and the link cell for $a=a_e$ and its transpose both have colour $\ell_t(a_e)$.
+
+Therefore each colour class is a symmetric 2-plex if and only if, for every $t\in\Z_n$,
+\begin{align}
+ &\text{for each } a\in K, \text{ the } |K|+2 \text{ values } D_t(a,b)\ (b\in K),\ \ell_{t+1}(a),\ \ell_{t-1}(g^{-1}(a)) \notag\\[-2pt]
+ &\qquad\text{contain each colour exactly twice, and}\label{R}\\
+ &\text{for each } e\in K, \text{ the } |K| \text{ values } D_t(a,b) \text{ with } a+b=e\notag\\[-2pt]
+ &\qquad\text{contain each colour exactly twice, except that } \ell_t(a_e) \text{ does not occur.}\label{S}
+\end{align}
+
+\noindent\textbf{Three functions and five tables.} Condition \eqref{R} involves three consecutive slots and \eqref{S} only one. This allows us to use the same few tables for every $n$. Suppose we have functions $\alpha,\beta,\gamma:K\to\{0,\dots,r-1\}$. Number the slots $0,1,\dots,n-1$ and let
+\[
+ \ell_0=\alpha,\quad \ell_1=\beta,\quad \ell_2=\gamma,\quad
+ \ell_t=\alpha\ (t\ge3\text{ odd}),\quad \ell_t=\gamma\ (t\ge4\text{ even}).
+\]
+Since $n-1$ is even, $\ell_{n-1}=\gamma$. Read cyclically, the triples $(\ell_{t-1},\ell_t,\ell_{t+1})$ are
+\begin{equation}\label{five}
+ \begin{array}{c|ccccc}
+ t & 0 & 1 & 2 & 3,5,\dots,n-2 & 4,6,\dots,n-1\\\hline
+ (\ell_{t-1},\ell_t,\ell_{t+1}) & \gamma\alpha\beta & \alpha\beta\gamma & \beta\gamma\alpha & \gamma\alpha\gamma & \alpha\gamma\alpha
+ \end{array}
+\end{equation}
+For $n=3$ only the first three columns occur. So it is enough to have, for each of these five triples $\xi\eta\zeta$, one symmetric table $D_{\xi\eta\zeta}$ that satisfies \eqref{R} and \eqref{S} with $\ell_{t-1}=\xi$, $\ell_t=\eta$ and $\ell_{t+1}=\zeta$. We now give them.
+
+\medskip
+\noindent\textbf{How to read the tables.} Elements of $K$ are written as integers whose binary digits are the coordinates, so addition in $K$ is addition of binary digits without carrying. For example $3+6=5$ and $x+x=0$. Row $a$ of $D_{\xi\eta\zeta}$ is followed by the two further values $\zeta(a)$ and $\xi'(a)=\xi(g^{-1}(a))$. Condition \eqref{R} says that \emph{each full row, including these two values, contains every colour exactly twice}. The last line gives, in column $e$, the value $\eta(a_e)$. Condition \eqref{S} says that \emph{among the cells $(a,b)$ with $a+b=e$, every colour occurs exactly twice, except that the colour in the last line does not occur}. For $e=0$ these are the cells on the main diagonal. For $e\neq0$ the cells come in transposed pairs, so it is enough to see that the $|K|/2$ unordered pairs $\{a,a+e\}$ have different colours, none of them the omitted one.
+
+\medskip
+\noindent\textbf{The case $K=\Z_2^2$.} There are three colours. In the order $a=0,1,2,3$ take
+\[
+\begin{array}{l@{\qquad}l}
+ g=(0,2,3,1), & g^{-1}=(0,3,1,2),\\
+ a+g(a)=(0,3,1,2), & (a_e)_{e=0,1,2,3}=(0,2,3,1),\\
+ \alpha=\beta=(0,0,2,1), & \gamma=(0,0,1,2).
+\end{array}
+\]
+Because $\alpha=\beta$, the triples $\beta\gamma\alpha$ and $\alpha\gamma\alpha$ coincide and four tables suffice.
+\begin{center}\small\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}c|cccc|cc@{}}
+$D_{\gamma\alpha\beta}$&\textit{0}&\textit{1}&\textit{2}&\textit{3}&$\beta$&$\gamma'$\\\hline
+\textit{0}&1&1&2&2&0&0\\
+\textit{1}&1&2&1&0&0&2\\
+\textit{2}&2&1&1&0&2&0\\
+\textit{3}&2&0&0&2&1&1\\\hline
+omit&0&2&1&0&&\\
+\end{tabular}
+\hfill
+\begin{tabular}{@{}c|cccc|cc@{}}
+$D_{\alpha\beta\gamma}$&\textit{0}&\textit{1}&\textit{2}&\textit{3}&$\gamma$&$\alpha'$\\\hline
+\textit{0}&2&1&2&1&0&0\\
+\textit{1}&1&2&2&0&0&1\\
+\textit{2}&2&2&1&0&1&0\\
+\textit{3}&1&0&0&1&2&2\\\hline
+omit&0&2&1&0&&\\
+\end{tabular}
+\hfill
+\begin{tabular}{@{}c|cccc|cc@{}}
+$D_{\beta\gamma\alpha}$&\textit{0}&\textit{1}&\textit{2}&\textit{3}&$\alpha$&$\beta'$\\\hline
+\textit{0}&1&2&1&2&0&0\\
+\textit{1}&2&2&1&0&0&1\\
+\textit{2}&1&1&2&0&2&0\\
+\textit{3}&2&0&0&1&1&2\\\hline
+omit&0&1&2&0&&\\
+\end{tabular}
+\hfill
+\begin{tabular}{@{}c|cccc|cc@{}}
+$D_{\gamma\alpha\gamma}$&\textit{0}&\textit{1}&\textit{2}&\textit{3}&$\gamma$&$\gamma'$\\\hline
+\textit{0}&2&1&2&1&0&0\\
+\textit{1}&1&1&2&0&0&2\\
+\textit{2}&2&2&1&0&1&0\\
+\textit{3}&1&0&0&2&2&1\\\hline
+omit&0&2&1&0&&\\
+\end{tabular}
+\end{center}
+As an example, take $D_{\gamma\alpha\beta}$. Its full row $a=1$ is $1,2,1,0$ followed by $0,2$, and each of $0,1,2$ occurs twice. For the symbol $e=1$ the cells $(0,1),(1,0)$ have colour 1 and $(2,3),(3,2)$ have colour 0. The omitted colour is $\alpha(a_1)=\alpha(2)=2$, as the last line says.
+
+\medskip
+\noindent\textbf{The case $K=\Z_2^3$.} There are five colours. In the order $a=0,1,\dots,7$ take
+\[
+\begin{array}{l@{\qquad}l}
+ g=(0,2,4,6,3,1,7,5), & g^{-1}=(0,5,1,4,2,7,3,6),\\
+ a+g(a)=(0,3,6,5,7,4,1,2), & (a_e)_{e=0,\dots,7}=(0,6,7,1,5,3,2,4),\\
+ \alpha=(1,1,0,1,2,4,0,3), & \beta=(1,1,2,1,0,4,0,3),\\
+ \gamma=(1,2,3,4,1,0,1,0).
+\end{array}
+\]
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}c|cccccccc|cc@{}}
+$D_{\gamma\alpha\beta}$&\textit{0}&\textit{1}&\textit{2}&\textit{3}&\textit{4}&\textit{5}&\textit{6}&\textit{7}&$\beta$&$\gamma'$\\\hline
+\textit{0}&2&4&4&3&0&3&2&0&1&1\\
+\textit{1}&4&4&0&2&2&1&3&3&1&0\\
+\textit{2}&4&0&0&3&1&1&3&4&2&2\\
+\textit{3}&3&2&3&0&4&4&0&2&1&1\\
+\textit{4}&0&2&1&4&3&2&1&4&0&3\\
+\textit{5}&3&1&1&4&2&3&2&0&4&0\\
+\textit{6}&2&3&3&0&1&2&4&1&0&4\\
+\textit{7}&0&3&4&2&4&0&1&2&3&1\\\hline
+omit&1&0&3&1&4&1&0&2&&\\
+\end{tabular}
+\hspace{14pt}
+\begin{tabular}{@{}c|cccccccc|cc@{}}
+$D_{\alpha\beta\gamma}$&\textit{0}&\textit{1}&\textit{2}&\textit{3}&\textit{4}&\textit{5}&\textit{6}&\textit{7}&$\gamma$&$\alpha'$\\\hline
+\textit{0}&2&4&0&3&0&2&3&4&1&1\\
+\textit{1}&4&0&0&1&3&3&2&1&2&4\\
+\textit{2}&0&0&3&2&4&1&2&4&3&1\\
+\textit{3}&3&1&2&4&3&0&0&1&4&2\\
+\textit{4}&0&3&4&3&2&1&4&2&1&0\\
+\textit{5}&2&3&1&0&1&4&4&2&0&3\\
+\textit{6}&3&2&2&0&4&4&0&3&1&1\\
+\textit{7}&4&1&4&1&2&2&3&3&0&0\\\hline
+omit&1&0&3&1&4&1&2&0&&\\
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{@{}c|cccccccc|cc@{}}
+$D_{\beta\gamma\alpha}$&\textit{0}&\textit{1}&\textit{2}&\textit{3}&\textit{4}&\textit{5}&\textit{6}&\textit{7}&$\alpha$&$\beta'$\\\hline
+\textit{0}&2&3&3&0&4&0&2&4&1&1\\
+\textit{1}&3&3&4&2&1&2&0&0&1&4\\
+\textit{2}&3&4&0&4&1&2&3&2&0&1\\
+\textit{3}&0&2&4&2&3&4&3&1&1&0\\
+\textit{4}&4&1&1&3&0&0&4&3&2&2\\
+\textit{5}&0&2&2&4&0&3&1&1&4&3\\
+\textit{6}&2&0&3&3&4&1&4&2&0&1\\
+\textit{7}&4&0&2&1&3&1&2&4&3&0\\\hline
+omit&1&1&0&2&0&4&3&1&&\\
+\end{tabular}
+\hspace{14pt}
+\begin{tabular}{@{}c|cccccccc|cc@{}}
+$D_{\gamma\alpha\gamma}$&\textit{0}&\textit{1}&\textit{2}&\textit{3}&\textit{4}&\textit{5}&\textit{6}&\textit{7}&$\gamma$&$\gamma'$\\\hline
+\textit{0}&0&3&2&0&2&3&4&4&1&1\\
+\textit{1}&3&0&4&1&4&1&3&2&2&0\\
+\textit{2}&2&4&3&4&1&1&0&0&3&2\\
+\textit{3}&0&1&4&2&0&3&2&3&4&1\\
+\textit{4}&2&4&1&0&4&2&0&3&1&3\\
+\textit{5}&3&1&1&3&2&4&2&4&0&0\\
+\textit{6}&4&3&0&2&0&2&3&1&1&4\\
+\textit{7}&4&2&0&3&3&4&1&2&0&1\\\hline
+omit&1&0&3&1&4&1&0&2&&\\
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{@{}c|cccccccc|cc@{}}
+$D_{\alpha\gamma\alpha}$&\textit{0}&\textit{1}&\textit{2}&\textit{3}&\textit{4}&\textit{5}&\textit{6}&\textit{7}&$\alpha$&$\alpha'$\\\hline
+\textit{0}&3&0&4&4&3&0&2&2&1&1\\
+\textit{1}&0&2&3&3&1&2&4&0&1&4\\
+\textit{2}&4&3&0&2&4&3&1&2&0&1\\
+\textit{3}&4&3&2&0&0&1&3&4&1&2\\
+\textit{4}&3&1&4&0&3&4&2&1&2&0\\
+\textit{5}&0&2&3&1&4&2&0&1&4&3\\
+\textit{6}&2&4&1&3&2&0&4&3&0&1\\
+\textit{7}&2&0&2&4&1&1&3&4&3&0\\\hline
+omit&1&1&0&2&0&4&3&1&&\\
+\end{tabular}
+\end{center}
+As an example, take $D_{\gamma\alpha\beta}$ and the symbol $e=3$. The pairs $\{0,3\},\{1,2\},\{4,7\},\{5,6\}$ have colours $3,0,4,2$, and the last line gives the omitted colour 1.
+
+\begin{proof}[Proof of Proposition \ref{base}]
+The displayed maps $g$ and $a\mapsto a+g(a)$ are permutations of $K$, so $g$ is a complete mapping, and all displayed tables are symmetric. One checks \eqref{R} and \eqref{S} for the four tables with $|K|=4$ and the five tables with $|K|=8$, as explained above. By \eqref{five} every slot of $\Z_n$ then satisfies \eqref{R} and \eqref{S}, so the $r$ colour classes partition the band into symmetric 2-plexes. The sets $P_{d,c}$ with $(d,c)\ne(1,0)$ partition the remaining cells.
+\end{proof}
+
+\noindent The construction uses $r+|K|\cdot\frac{n-1}2-1=\frac{|K|n}2$ plexes, as it must. The tables were found by a computer search, but the proof uses only the tables themselves.
+
+\sect{Proof of Theorem \ref{main}}
+An isomorphism of groups carries symmetric 2-plexes to symmetric 2-plexes, so we may replace $G$ by an isomorphic group. Write $G\cong\Z_2^m\times A$ with $m\ge2$ and $|A|$ odd. As $G$ is not a 2-group, $A$ is nontrivial, so $A\cong\Z_n\times R$ with $n\ge3$ odd and $|R|$ odd.
+
+We show by induction on $m\ge2$ that $L(\Z_2^m\times\Z_n)$ has a partition into symmetric 2-plexes. For $m=2$ and $m=3$ this is Proposition \ref{base}. If $m\ge4$, then $H=\Z_2^{m-2}\times\Z_n$ has such a partition by induction. It also has a complete mapping and even order, so Lemma \ref{klein} applies to $H\times\Z_2^2\cong\Z_2^m\times\Z_n$.
+
+Finally $\Z_2^m\times\Z_n$ has a complete mapping, and Lemma \ref{odd} with $A$ replaced by $R$ gives a partition of $L(G)$.\hfill$\square$
+
+\medskip
+\noindent\textbf{Remark.} The hypothesis that $G$ is not a 2-group is needed, by \cite[Theorem 15]{CW}. In the proof it is used to have $n\ge3$, so that the elements $0$, $1$ and $-1$ of $\Z_n$ are distinct.
+
+\sect{What has been checked, and how}
+\noindent\textbf{Lean.} Theorem \ref{main} has been formalized in Lean 4 with its library mathlib. The formal statement is
+\begin{quote}\footnotesize\ttfamily
+theorem main (G : Type) [AddCommGroup G] [Fintype G] [DecidableEq G]\\
+\hspace*{1.5em}(h4 : 4 $\mid$ Fintype.card G) (h2 : $\forall$ x : G, 4 $\bullet$ x = 0 $\to$ 2 $\bullet$ x = 0)\\
+\hspace*{1.5em}(hne : $\exists$ x : G, 2 $\bullet$ x $\ne$ 0) :\\
+\hspace*{1.5em}$\exists$ F : Finpartition (univ : Finset (G $\times$ G)), $\forall$ P $\in$ F.parts, IsSymmTwoPlex P
+\end{quote}
+Here \texttt{IsSymmTwoPlex P} says that $P$ is closed under transposition and has exactly two cells in each row, in each column and with each symbol $x+y$. The three hypotheses are equivalent to those of Theorem \ref{main}. Indeed, \texttt{h2} says that $G$ has no element of order 4, that is, its Sylow 2-subgroup is elementary abelian. With \texttt{h4} that subgroup has order at least four. Given \texttt{h2}, \texttt{hne} says that $G$ is not a 2-group. Lean does not check this translation. It also does not check that \texttt{IsSymmTwoPlex} and \texttt{Finpartition}, the library's notion of a partition into nonempty sets, express the definitions of Section 1. A reader has to compare these.
+The formal proof follows the argument above, with the tables stored as numerals and checked by the Lean kernel. It uses no axioms beyond the three standard ones of Lean (propositional extensionality, choice and quotient soundness).
+
+The \href{https://github.com/ray-math/proof-records/tree/main/symmetric-plexes/lean}{Lean package} published with this paper was built on one machine, with mathlib compiled from source, and its axioms were audited. The statement with a blank proof was compiled separately, and the external checkers \texttt{con-leche} and \texttt{con-ron} both accepted the proof of that statement. The two checkers ran on the same machine and share the Lean installation.
+
+\smallskip
+\noindent\textbf{Direct computation.} A short program, \texttt{scripts/check\_partitions.py}, reads the tables from the source of this paper. It compares them with those in the Lean files, checks \eqref{R} and \eqref{S}, builds complete partitions as described here, and counts rows, columns and symbols from the definition. It does this for $\Z_2^2\times\Z_n$ and $\Z_2^3\times\Z_n$ with $n$ odd, $3\le n\le 23$, and for $\Z_2^4\times\Z_3$, $\Z_2^5\times\Z_3$, $\Z_2^4\times\Z_{11}$, $\Z_2^2\times\Z_3\times\Z_3$ and $\Z_2^2\times\Z_{11}\times\Z_3$, which use Lemmas \ref{odd} and \ref{klein}.
+
+\smallskip
+\noindent\textbf{Literature.} On 2 January 2027 we searched arXiv, the web, and public code, issues and pull requests on GitHub for the conjecture, its arXiv number and the terms used here. Besides \cite{K} and \cite{H} we found no work that settles further cases. Such a search can miss things, and we make no claim of priority.
+
+\smallskip
+\noindent\textbf{Use of AI.} The construction, the computer search for the tables, the proof, the Lean formalization, the literature search and the text of this paper were produced by an AI system, Claude Code (Anthropic). A separate instance of the same system reviewed a draft against the argument, the tables and the Lean statement. It found no mathematical error, and its corrections of wording have been included. Where the text says ``we'', it describes work done by that system. No human mathematician has yet reviewed the proof or the correspondence between the formal and the informal statement.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{CW} N. J. Cavenagh and I. M. Wanless, \emph{Partitions of Latin squares into symmetric $2$-plexes}, \href{https://arxiv.org/abs/2612.50637v1}{arXiv:2612.50637v1} (30 December 2026).
+\bibitem{H} Z. Huang, X. Wang, T. Feng and H. Liu, \emph{Existence of skew starters in cyclic groups}, \href{https://arxiv.org/abs/2612.48446v1}{arXiv:2612.48446v1} (30 December 2026).
+\bibitem{K} Kelvin Research, \emph{Symmetric two-plex partitions in abelian groups with noncyclic, nonelementary Sylow two-subgroups}, \href{https://github.com/blakestone-x/math/tree/1390e1357fbf21833d3f692bb8c21c24495ad36a/Combinatorics/Kelvin-Cavenagh-Wanless-Noncyclic-Nonelementary-Sylow2-Symmetric-Two-Plex-Partitions-20270101}{public manuscript, repository \texttt{blakestone-x/math}, commit \texttt{1390e13}} (1 January 2027).
+\end{thebibliography}
+\end{document}

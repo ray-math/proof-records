@@ -1,0 +1,17 @@
+{
+  "challenge_sha256": "bf98130f4be69ffc5289df41621c67a467220f57e6e7d5791b66b88791234c1d",
+  "checks": {
+    "con-leche": [
+      "ProofLab.Claims.symmetric_plexes_elementary_sylow"
+    ],
+    "con-ron": [
+      "ProofLab.Claims.symmetric_plexes_elementary_sylow"
+    ]
+  },
+  "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "reference_manifest_sha256": "a09f81d330c0ab971e8c7dbc6646499e7c3c0db096524bff02f5c8cb1cd991cd",
+  "solution_sha256": "af4dca9971c21eef0ec7333ded0e4f3f80a7c1f9215d6e2224d768d7f255a286",
+  "targets": [
+    "ProofLab.Claims.symmetric_plexes_elementary_sylow"
+  ]
+}
