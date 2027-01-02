@@ -100,6 +100,12 @@ How many edges can a triangle-free graph have if it needs at least five colors? 
 
 | A365028 | Two parameterised binomial-sum identities proved in stronger arbitrary-parameter form (supercongruence not addressed) | 1 Jan 2027 | [Record](a365028/README.md) |
 
+| σ/φ jump 8 | No composite simultaneous jump of length 8 ($\varphi$ and $\sigma$ both increase by 8) when both numbers are squarefree or have at most three prime factors with multiplicity; unrestricted case open | 2 Jan 2027 | [Record](sigma-phi-jump8/README.md) |
+
+| A186372 | Permutations whose block leaders have exactly two inversions: count is $\binom{n+2}{6}$ | 2 Jan 2027 | [Record](a186372/README.md) |
+
+| A378145 | Both conjectured triangle identities proved (weighted row sums give a later row and Catalan numbers) | 2 Jan 2027 | [Record](a378145/README.md) |
+
 Each record states its own novelty level and verification scope. Novelty is generally at the level of "no proof found" in the sources checked on the record date; an unindexed prior proof may exist. See [CONTRIBUTING.md](CONTRIBUTING.md) for the record format.
 
 ## Checking the files
